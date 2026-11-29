@@ -16,15 +16,15 @@ class StandardsTests(unittest.TestCase):
     def test_catalog_complete(self):
         r=s.report(self.data)
         self.assertEqual(r['mapping_counts'],{'partial':105,'unmapped':40,'selected_controls':145})
-        self.assertEqual(len(r['references']),263)
+        self.assertEqual(len(r['references']),264)
         self.assertEqual(r['verification_status'],'NOT_VERIFIED')
         self.assertTrue(all(x['applicability_status']=='NOT_ASSESSED' and x['verification_status']=='NOT_VERIFIED' for x in r['controls']))
     def test_expanded_reference_edition(self):
         from collections import Counter
-        self.assertEqual(self.data['crosswalk_version'],4)
+        self.assertEqual(self.data['crosswalk_version'],5)
         self.assertEqual(Counter(r['standard'] for r in self.data['references'].values()),
-                         {'ASVS':172,'WSTG':23,'MASVS':17,'MASTG':15,'MASWE':15,'CWE':21})
-        self.assertEqual(sum(len(r['mappings']) for r in self.data['controls']),351)
+                         {'ASVS':172,'WSTG':23,'MASVS':17,'MASTG':15,'MASWE':15,'CWE':22})
+        self.assertEqual(sum(len(r['mappings']) for r in self.data['controls']),352)
         for cid,key in [('IAM-07','ASVS:6.5.1'),('IAM-04','WSTG:WSTG-v42-SESS-02'),
                         ('MOB-11','MASVS:MASVS-PLATFORM-3'),('MOB-10','MASTG:MASTG-TEST-0203'),
                         ('MOB-01','MASWE:MASWE-0001'),('OPS-01','CWE:CWE-532')]:
@@ -46,7 +46,7 @@ class StandardsTests(unittest.TestCase):
                 self.assertEqual(result['assessment_status'],'NOT_ASSESSED')
                 self.assertEqual(result['review_status'],'AUTHOR_REVIEWED_NOT_INDEPENDENTLY_APPROVED')
         previous=copy.deepcopy(self.data)
-        previous['crosswalk_version']=3
+        previous['crosswalk_version']=4
         with self.assertRaises(ValueError):s.validate(previous,self.ids,self.blob)
 
     def test_mobile_and_cwe_acceptance_batch(self):
@@ -58,6 +58,14 @@ class StandardsTests(unittest.TestCase):
                 self.assertEqual(result['assessment_status'],'NOT_ASSESSED')
         for ident in ('0237','0238','0239'):
             self.assertNotIn('MASTG:MASTG-TEST-'+ident,self.data['references'])
+
+    def test_session_lifecycle_mapping_uses_current_distinct_ids(self):
+        r=s.report(self.data,['IAM-09'])
+        self.assertNotIn('CWE:CWE-613',self.data['references'])
+        self.assertEqual({k for k in r['references'] if k.startswith('CWE:')},
+                         {'CWE:CWE-1463','CWE:CWE-1464'})
+        self.assertEqual(r['verification_status'],'NOT_VERIFIED')
+        self.assertEqual(r['assessment_status'],'NOT_ASSESSED')
 
     def test_selection(self):
         r=s.report(self.data,['API-07'])
