@@ -392,6 +392,117 @@ def fetch_mobile_tree(name,repo,revision):
     if not raw or len(raw)>16_000_000:raise ValueError('Publisher tree exceeds bound')
     return raw
 
+
+# Maintainer-delegated procedure review, at the pinned WSTG edition.
+# These are authored scope boundaries, not copies of publisher instructions.
+WSTG_REVIEW_SCOPE={
+    'APIT-01':'Review GraphQL configuration, input policy and resolver authorization; query-cost tests alone do not cover this procedure.',
+    'ATHN-03':'Review guessing limits and safe account recovery; require authorized lockout tests without harming other users.',
+    'ATHZ-04':'Review object ownership and role boundaries; use isolated cross-user read/write/delete tests.',
+    'BUSL-06':'Review allowed state transitions and rejection of skipped steps against approved business invariants.',
+    'BUSL-08':'Review file allowlist, batch enforcement and rejection behavior using harmless synthetic files.',
+    'BUSL-09':'Review file processing and isolation using authorized benign negative fixtures; broader parser safety remains separate.',
+    'CLNT-01':'Review untrusted sources and DOM sinks; require browser-context evidence for executable behavior.',
+    'CLNT-04':'Review redirect destinations and client routing against the approved destination policy.',
+    'CLNT-07':'Review browser origin and credential policy; use authorized response and browser checks.',
+    'CLNT-09':'Review framing policy and protected-view behavior in an authorized browser.',
+    'CLNT-10':'Review WebSocket identity, origin, transport and message authorization; require protocol-specific tests.',
+    'CONF-07':'Review HSTS policy and actual response behavior at the authorized edge.',
+    'CONF-11':'Review object storage access and signed URL policy; cloud-wide permissions need separate evidence.',
+    'CRYP-01':'Review TLS protocol, cipher and certificate policy at the authorized endpoint.',
+    'ERRH-01':'Review error disclosure in normal and failure paths; fail-closed authorization is separate.',
+    'IDNT-04':'Review identification response consistency using approved test accounts.',
+    'INPV-05':'Review SQL query construction and parameter binding; require bounded negative regression evidence.',
+    'INPV-17':'Review host and forwarded-host trust; SSR fixture covers only part of cache and host behavior.',
+    'INPV-19':'Review outbound destination policy and redirect handling using isolated authorized fixtures.',
+    'SESS-02':'Review cookie attributes, scope and prefixes against application policy and observed responses.',
+    'SESS-05':'Review state-changing request protections for browser-carried credentials; require authorized negative tests.',
+    'SESS-06':'Review logout and credential invalidation, including federated sessions where applicable.',
+    'SESS-07':'Review idle and absolute expiry with controlled time and expired-session checks.',
+}
+WSTG_FIXTURE_CASES={
+    'ATHZ-04':('scripts/fixtures/nest-http/api.test.mjs',
+                ('same tenant nonowner and foreign tenant cannot change or read records',
+                 'valid owners may read update and delete their own records')),
+    'INPV-17':('scripts/fixtures/angular-ssr/ssr.test.mjs',
+                ('invalid Host cannot populate a public cache',
+                 'untrusted proxy headers cannot change request view')),
+}
+
+def wstg_procedure_worklist(inventory,crosswalk,catalog,repo_root):
+    """Produce a bounded review plan, never an execution or compliance verdict."""
+    import hashlib
+    rows=inventory['rows']
+    by_id={r['id']:r for r in rows}
+    if len(by_id)!=len(rows) or len(rows)!=97:
+        raise ValueError('Unexpected WSTG checklist identity count')
+    refs={r['id']:r for r in crosswalk['references'].values() if r['standard']=='WSTG'}
+    expected={'WSTG-v42-'+suffix for suffix in WSTG_REVIEW_SCOPE}
+    if set(refs)!=expected:
+        raise ValueError('WSTG procedure review requires explicit revision for mapping drift')
+    pages={p['path']:p for p in inventory['page_inventory']['rows']}
+    controls={c['id']:c for c in catalog['controls']}
+    if len(controls)!=len(catalog['controls']):
+        raise ValueError('Duplicate handbook controls')
+    relations=defaultdict(list)
+    for c in crosswalk['controls']:
+        for m in c['mappings']:
+            if not m['reference'].startswith('WSTG:'):continue
+            ident=m['reference'].split(':',1)[1]
+            if ident not in refs or m['relationship']!='RELATED_TEST':
+                raise ValueError('Unknown WSTG relationship')
+            ctrl=controls[c['control_id']]
+            playbook=ctrl['playbook']
+            if not re.fullmatch(r'[a-z0-9-]+',playbook):
+                raise ValueError('Invalid handbook playbook')
+            path='plugins/security-guardian/skills/security-guardian/references/playbooks/'+playbook+'.md'
+            if not (repo_root/path).is_file():
+                raise ValueError('Missing handbook playbook')
+            relations[ident].append({'control_id':c['control_id'],'playbook':path,
+                                     'relationship':'RELATED_TEST'})
+    if set(relations)!=expected:
+        raise ValueError('Incomplete WSTG relationship plan')
+    output=[]
+    for ident,row in sorted(by_id.items()):
+        item={'id':ident,'mapping_status':row['mapping_status'],'execution_status':'NOT_RUN',
+              'project_applicability':'NOT_ASSESSED','independent_review':'NOT_RUN',
+              'publisher_procedure_validation':'NOT_RUN','fixture_candidates':[]}
+        if ident not in refs:
+            if row['control_ids'] or row['mapping_status']!='UNMAPPED':
+                raise ValueError('Inconsistent unmapped WSTG row')
+            item.update(review_mode='UNSUPPORTED_UNMAPPED',control_procedures=[])
+        else:
+            ref=refs[ident]
+            page=pages.get(ref['source_path'])
+            if (not page or page['id']!=ident or page['blob_sha']!=ref['source_blob_sha']
+                or page['publisher_removal_marker'] or row['publisher_identity_conflict']
+                or not page['procedure_heading_present']):
+                raise ValueError('Mapped WSTG procedure source needs review: '+ident)
+            linked=relations[ident]
+            if sorted(set(r['control_id'] for r in linked))!=row['control_ids']:
+                raise ValueError('WSTG procedure reverse link drift')
+            suffix=ident.removeprefix('WSTG-v42-')
+            item.update(review_mode='MANUAL_REVIEW_REQUIRED',scope=WSTG_REVIEW_SCOPE[suffix],
+                        source_path=ref['source_path'],source_blob_sha=ref['source_blob_sha'],
+                        control_procedures=sorted(linked,key=lambda x:x['control_id']))
+            if suffix in WSTG_FIXTURE_CASES:
+                path,cases=WSTG_FIXTURE_CASES[suffix]
+                raw=(repo_root/path).read_bytes()
+                if not raw or len(raw)>1_000_000:raise ValueError('Invalid fixture source')
+                source=raw.decode('utf-8')
+                if any("test('"+case+"'," not in source for case in cases):
+                    raise ValueError('Missing referenced fixture case')
+                item['review_mode']='MANUAL_WITH_BOUNDED_AUTOMATED_FIXTURE'
+                item['fixture_candidates']=[{'path':path,'sha256':hashlib.sha256(raw).hexdigest(),
+                                              'cases':list(cases),'execution_status':'NOT_RUN',
+                                              'scope':'RELATED_FIXTURE_ONLY'}]
+        output.append(item)
+    from collections import Counter
+    return {'scope':'ALL_PINNED_CHECKLIST_IDS','rows':output,
+            'review_mode_counts':dict(sorted(Counter(r['review_mode'] for r in output).items())),
+            'relationship_count':sum(len(r['control_procedures']) for r in output),
+            'independent_review':'NOT_RUN','runtime':'NOT_RUN'}
+
 def main():
     data=s.load()
     out={}
@@ -402,6 +513,9 @@ def main():
     wstg_tree=json.loads(fetch_mobile_tree('WSTG','wstg',rev),object_pairs_hook=s.unique_object)
     out['WSTG']['page_inventory']=wstg_page_inventory(wstg_tree,out['WSTG'],data,lambda row:fetch(
         'https://raw.githubusercontent.com/OWASP/wstg/'+rev+'/'+row['path'],1_000_000))
+    root=Path(__file__).resolve().parents[1]
+    catalog=json.loads((root/'plugins/security-guardian/skills/security-guardian/references/controls.json').read_bytes(),object_pairs_hook=s.unique_object)
+    out['WSTG']['procedure_worklist']=wstg_procedure_worklist(out['WSTG'],data,catalog,root)
     for name,repo in REPOS.items():
         rev=s.REVISIONS[name]
         raw=fetch_mobile_tree(name,repo,rev)

@@ -248,3 +248,59 @@ class ReferenceInventoryTests(unittest.TestCase):
                 with self.assertRaises(ValueError):source.fetch(url,10)
                 self.assertEqual(request.call_count,1)
                 sleep.assert_not_called()
+
+    def test_wstg_procedure_worklist_preserves_gaps_and_bounded_fixture(self):
+        import copy
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        # Exercise the exact plan boundary with a synthetic complete 97-row checklist.
+        names=list(inv.WSTG_REVIEW_SCOPE)
+        ids=['WSTG-v42-'+suffix for suffix in names]
+        refs={ident:{'standard':'WSTG','id':ident,'source_path':'publisher/'+ident+'.md',
+                     'source_blob_sha':'a'*40} for ident in ids}
+        rows=[{'id':ident,'mapping_status':'PARTIAL','control_ids':['API-01'],
+               'publisher_identity_conflict':False} for ident in ids]
+        rows.extend({'id':'WSTG-v42-FAKE-%02d'%i,'mapping_status':'UNMAPPED',
+                     'control_ids':[],'publisher_identity_conflict':False} for i in range(97-len(ids)))
+        pages=[{'id':ident,'path':ref['source_path'],'blob_sha':'a'*40,
+                'publisher_removal_marker':False,'procedure_heading_present':True,
+                'publisher_body':'PRIVATE_CANARY'} for ident,ref in refs.items()]
+        data={'references':refs,'controls':[{'control_id':'API-01','mappings':[
+            {'reference':'WSTG:'+ident,'relationship':'RELATED_TEST'} for ident in ids]}]}
+        catalog={'controls':[{'id':'API-01','playbook':'test-playbook'}]}
+        inventory={'rows':rows,'page_inventory':{'rows':pages}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            path=root/'plugins/security-guardian/skills/security-guardian/references/playbooks/test-playbook.md'
+            path.parent.mkdir(parents=True)
+            path.write_text('PRIVATE_CANARY')
+            for path,cases in inv.WSTG_FIXTURE_CASES.values():
+                fixture=root/path
+                fixture.parent.mkdir(parents=True,exist_ok=True)
+                fixture.write_text('\n'.join("test('"+case+"',()=>{});" for case in cases))
+            result=inv.wstg_procedure_worklist(inventory,data,catalog,root)
+            self.assertEqual(result['review_mode_counts'],{
+                'MANUAL_REVIEW_REQUIRED':21,'MANUAL_WITH_BOUNDED_AUTOMATED_FIXTURE':2,
+                'UNSUPPORTED_UNMAPPED':74})
+            self.assertEqual(result['relationship_count'],23)
+            self.assertNotIn('PRIVATE_CANARY',str(result))
+            self.assertTrue(all(row['execution_status']=='NOT_RUN' for row in result['rows']))
+            for key,value in [('publisher_removal_marker',True),('blob_sha','b'*40),
+                              ('procedure_heading_present',False)]:
+                bad=copy.deepcopy(inventory)
+                bad['page_inventory']['rows'][0][key]=value
+                with self.subTest(key=key),self.assertRaises(ValueError):
+                    inv.wstg_procedure_worklist(bad,data,catalog,root)
+            bad=copy.deepcopy(inventory)
+            bad['rows'].pop()
+            with self.assertRaises(ValueError):inv.wstg_procedure_worklist(bad,data,catalog,root)
+            bad=copy.deepcopy(data)
+            bad['references'].pop(ids[0])
+            with self.assertRaises(ValueError):inv.wstg_procedure_worklist(inventory,bad,catalog,root)
+            bad=copy.deepcopy(inventory)
+            bad['rows'][0]['control_ids']=['OTHER']
+            with self.assertRaises(ValueError):inv.wstg_procedure_worklist(bad,data,catalog,root)
+            fixture=root/next(iter(inv.WSTG_FIXTURE_CASES.values()))[0]
+            fixture.write_text('no referenced test')
+            with self.assertRaises(ValueError):inv.wstg_procedure_worklist(inventory,data,catalog,root)
