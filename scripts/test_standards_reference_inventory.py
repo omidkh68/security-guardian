@@ -109,6 +109,54 @@ class ReferenceInventoryTests(unittest.TestCase):
         self.assertEqual(inventory['mapped_metadata_review']['not_inspected'],1)
         with self.assertRaises(ValueError):inv.annotate_mapped_mastg({'rows':[other]},data,lambda _:raw)
 
+    def test_full_mobile_metadata_preserves_legacy_and_unknown_status(self):
+        from unittest.mock import patch
+        legacy=b'---\nplatform: android\nstatus: deprecated\n---\nBODY_CANARY\n'
+        modern=b'---\nid: MASTG-TEST-0266\nplatform: ios\ntype: [static, code]\n---\n'
+        unusual=b'---\nid: MASTG-TEST-0999\nplatform: [other]\ntype: [future]\n---\n'
+        rows=[]
+        raw_by_path={}
+        for ident,platform,raw in [('0017','android',legacy),('0266','ios',modern),('0999','ios',unusual)]:
+            path='tests/'+platform+'/MASVS-AUTH/MASTG-TEST-'+ident+'.md'
+            rows.append({'id':'MASTG-TEST-'+ident,'path':path,'blob_sha':inv.s.git_blob(raw)})
+            raw_by_path[path]=raw
+        inventory={'rows':rows}
+        with patch.dict(inv.MOBILE_EXPECTED_COUNTS,{'MASTG':3}):
+            inv.annotate_full_mobile('MASTG',inventory,{'references':{}},lambda row:raw_by_path[row['path']])
+            self.assertEqual(inventory['full_metadata_review']['inspected'],3)
+            self.assertEqual(rows[0]['full_publisher_metadata']['identity_status'],'PATH_ONLY')
+            self.assertEqual(rows[0]['full_publisher_metadata']['publisher_status'],'deprecated')
+            self.assertEqual(rows[1]['full_publisher_metadata']['publisher_type_tags'],['static','code'])
+            self.assertEqual(rows[2]['full_publisher_metadata']['platform_status'],'UNSUPPORTED_SYNTAX')
+            self.assertEqual(rows[2]['full_publisher_metadata']['type_status'],'UNSUPPORTED_SYNTAX')
+            self.assertNotIn('BODY_CANARY',str(inventory))
+            self.assertTrue(all(r['full_publisher_metadata']['execution_status']=='NOT_RUN' for r in rows))
+            with self.assertRaises(ValueError):
+                inv.annotate_full_mobile('MASTG',{'rows':rows[:2]},{'references':{}},lambda row:legacy)
+        with self.assertRaises(ValueError):
+            inv.full_mobile_metadata('MASTG',rows[0],legacy+b'changed')
+        bad=modern.replace(b'0266',b'0267')
+        with self.assertRaises(ValueError):
+            inv.full_mobile_metadata('MASTG',{**rows[1],'blob_sha':inv.s.git_blob(bad)},bad)
+
+    def test_full_masvs_and_maswe_metadata_are_not_verification(self):
+        raw=b'# MASVS-AUTH-2\n\n## Control\nPRIVATE_CANARY\n## Description\n'
+        row={'id':'MASVS-AUTH-2','blob_sha':inv.s.git_blob(raw)}
+        result=inv.full_mobile_metadata('MASVS',row,raw)
+        self.assertTrue(result['control_heading_present'])
+        self.assertEqual(result['execution_status'],'NOT_RUN')
+        self.assertNotIn('PRIVATE_CANARY',str(result))
+        with self.assertRaises(ValueError):
+            inv.full_mobile_metadata('MASVS',{**row,'id':'MASVS-AUTH-1'},raw)
+        weakness=b'---\nid: MASWE-0018\nplatform: [android, ios]\n---\n'
+        result=inv.full_mobile_metadata('MASWE',{'id':'MASWE-0018','blob_sha':inv.s.git_blob(weakness)},weakness)
+        self.assertEqual(result['publisher_platforms'],['android','ios'])
+        self.assertEqual(result['publisher_status'],'NOT_DECLARED')
+        self.assertEqual(result['project_applicability'],'NOT_ASSESSED')
+        ambiguous=weakness.replace(b'platform:',b'id: MASWE-0018\nplatform:')
+        with self.assertRaises(ValueError):
+            inv.full_mobile_metadata('MASWE',{'id':'MASWE-0018','blob_sha':inv.s.git_blob(ambiguous)},ambiguous)
+
     def test_maswe_metadata_platform_status_and_integrity(self):
         raw=b'---\nid: MASWE-0032\nplatform: [android]\n---\nWeakness description\n'
         ref={'standard':'MASWE','id':'MASWE-0032','source_path':'weaknesses/MASVS-PLATFORM/MASWE-0032.md','source_blob_sha':inv.s.git_blob(raw)}

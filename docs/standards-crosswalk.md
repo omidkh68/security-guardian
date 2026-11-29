@@ -204,3 +204,17 @@ flowchart LR
  D --> E[Duplicate and missing ID worklist]
  E --> F[Separate procedure and execution review]
 ```
+
+## Full pinned mobile metadata inventory (#151–153)
+
+The standards CI now reads all 24 MASVS controls, 292 MASTG test/test-beta files and 78 MASWE weakness files at their pinned tree revisions. Every page is blob-verified and bounded; existing strict mapped MASTG/MASWE metadata checks and MASVS gap dispositions remain unchanged. The additional full inventory distinguishes declared IDs from legacy path-only IDs, declared platform/status/type tags from absent or unsupported syntax, and records MASVS control/description heading presence. Publisher metadata is not a lifecycle, applicability, automation or execution verdict. Legacy tests may lack an explicit ID/type; deprecated and placeholder statuses must not be inferred as executable. No publisher prose or new mapping is emitted; actual CI evidence, device testing and independent semantic review remain required.
+
+```mermaid
+flowchart LR
+ A[Pinned mobile trees] --> B[Exact blob verification]
+ B --> C[Bounded metadata for every row]
+ C --> D[Existing mapped checks and MASVS gap review]
+ C --> E[Unknown and legacy metadata worklist]
+ D --> F[Separate authorized device and semantic review]
+ E --> F
+```
