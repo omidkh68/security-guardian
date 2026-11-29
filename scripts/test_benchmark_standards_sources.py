@@ -43,4 +43,36 @@ class StandardsSourceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 v.asvs_review_evidence({**report,'requirements':[report['requirements'][0]]*3},'a'*40)
 
+    def test_asvs_relationship_worklist_preserves_rationale_and_gaps(self):
+        import tempfile
+        import copy
+        from pathlib import Path
+        report={'crosswalk_version':4,'requirements':[
+            {'requirement_id':'1.1.1','mapping_status':'PARTIAL','controls':[
+                {'control_id':'API-07','relationship':'PARTIAL_REQUIREMENT'}]},
+            {'requirement_id':'1.1.2','mapping_status':'UNMAPPED','controls':[]}]}
+        data={'crosswalk_version':4,'controls':[{'control_id':'API-07','mappings':[
+            {'reference':'ASVS:1.1.1','relationship':'PARTIAL_REQUIREMENT',
+             'rationale':'Bounded query review','applicability':'WEB_OR_API_WHERE_RELEVANT'}]}]}
+        catalog={'controls':[{'id':'API-07','playbook':'example'}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            book=root/'plugins/security-guardian/skills/security-guardian/references/playbooks/example.md'
+            book.parent.mkdir(parents=True)
+            book.write_text('PRIVATE_CANARY')
+            result=v.asvs_relationship_worklist(report,data,catalog,root)
+            self.assertEqual(result['relationship_count'],1)
+            self.assertEqual(result['rows'][0]['relationships'][0]['rationale'],'Bounded query review')
+            self.assertEqual(result['rows'][1]['relationships'],[])
+            self.assertNotIn('PRIVATE_CANARY',str(result))
+            self.assertEqual(result['runtime'],'NOT_RUN')
+            for field,value in [('rationale',''),('reference','ASVS:9.9.9'),
+                                ('relationship','CERTIFIED'),('applicability','ALL_PROJECTS')]:
+                bad=copy.deepcopy(data)
+                bad['controls'][0]['mappings'][0][field]=value
+                with self.subTest(field=field),self.assertRaises(ValueError):
+                    v.asvs_relationship_worklist(report,bad,catalog,root)
+            book.unlink()
+            with self.assertRaises(ValueError):v.asvs_relationship_worklist(report,data,catalog,root)
+
 if __name__=='__main__':unittest.main()

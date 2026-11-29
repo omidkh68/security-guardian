@@ -304,3 +304,28 @@ class ReferenceInventoryTests(unittest.TestCase):
             fixture=root/next(iter(inv.WSTG_FIXTURE_CASES.values()))[0]
             fixture.write_text('no referenced test')
             with self.assertRaises(ValueError):inv.wstg_procedure_worklist(inventory,data,catalog,root)
+
+    def test_mobile_publisher_link_chains_are_context_not_mappings(self):
+        from unittest.mock import patch
+        def meta(name,ident,raw):
+            return inv.full_mobile_metadata(name,{'id':ident,'blob_sha':inv.s.git_blob(raw)},raw)
+        test=meta('MASTG','MASTG-TEST-0203',b'---\nid: MASTG-TEST-0203\nplatform: android\ntype: [dynamic, hooks]\nweakness: MASWE-0001\n---\nPRIVATE_CANARY')
+        weak=meta('MASWE','MASWE-0001',b'---\nid: MASWE-0001\nplatform: [android, ios]\nmappings:\n  masvs-v2: [MASVS-STORAGE-1, MASVS-STORAGE-2]\n---\n')
+        rows=[{'id':'MASTG-TEST-0203','mapping_status':'PARTIAL','control_ids':['MOB-01'],'full_publisher_metadata':test},
+              {'id':'MASTG-TEST-0001','mapping_status':'UNMAPPED','control_ids':[],
+               'full_publisher_metadata':{**test,'publisher_status':'deprecated','publisher_weakness_ids':[]}}]
+        with patch.dict(inv.MOBILE_EXPECTED_COUNTS,{'MASTG':2,'MASWE':1,'MASVS':1}):
+            result=inv.mastg_procedure_worklist({'rows':rows},{'rows':[{'id':'MASWE-0001','full_publisher_metadata':weak}]},
+                                              {'rows':[{'id':'MASVS-STORAGE-1'}]})
+            self.assertEqual(result['rows'][0]['publisher_link_chains'][0]['masvs'][1]['identity_status'],'OUTSIDE_PINNED_INVENTORY')
+            self.assertEqual(result['rows'][0]['control_ids'],['MOB-01'])
+            self.assertEqual(result['rows'][0]['automation_status'],'NOT_ASSESSED')
+            self.assertEqual(result['rows'][1]['review_disposition'],'NON_CURRENT_OR_PLACEHOLDER')
+            self.assertNotIn('PRIVATE_CANARY',str(result))
+            self.assertEqual(result['runtime'],'NOT_RUN')
+            with self.assertRaises(ValueError):inv.mastg_procedure_worklist({'rows':rows[:1]},{'rows':[]},{'rows':[]})
+        unknown=meta('MASTG','MASTG-TEST-0203',b'---\nid: MASTG-TEST-0203\nweakness: other\n---\n')
+        self.assertEqual(unknown['weakness_link_status'],'UNSUPPORTED_SYNTAX')
+        self.assertEqual(unknown['publisher_weakness_ids'],[])
+        with self.assertRaises(ValueError):
+            meta('MASWE','MASWE-0001',b'---\nid: MASWE-0001\nmappings:\n  masvs-v2: [MASVS-STORAGE-1, MASVS-STORAGE-1]\n---\n')
