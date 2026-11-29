@@ -277,6 +277,105 @@ def annotate_mapped_maswe(inventory,crosswalk,read_artifact):
                                          'scope':'MAPPED_REFERENCES_ONLY','semantic_review':'NOT_RUN'}
 
 
+MOBILE_EXPECTED_COUNTS={'MASVS':24,'MASTG':292,'MASWE':78}
+
+def full_mobile_metadata(name,row,raw):
+    """Inspect pinned metadata only; unknown syntax is an explicit review gap."""
+    if not raw or len(raw)>1_000_000 or s.git_blob(raw)!=row['blob_sha']:
+        raise ValueError('Mobile metadata blob mismatch')
+    lines=raw.decode('utf-8').splitlines()
+    base={'semantic_review':'NOT_RUN','project_applicability':'NOT_ASSESSED',
+          'execution_status':'NOT_RUN','automation_status':'NOT_ASSESSED'}
+    if name=='MASVS':
+        headings=[m.group(1) for line in lines
+                  if (m:=re.fullmatch(r'# (MASVS-[A-Z]+-\d+)\s*',line))]
+        if headings!=[row['id']]:
+            raise ValueError('MASVS heading identity mismatch')
+        return {**base,'identity_status':'DECLARED_MATCHED',
+                'control_heading_present':any(line.strip()=='## Control' for line in lines),
+                'description_heading_present':any(line.strip()=='## Description' for line in lines)}
+    if name not in ('MASTG','MASWE'):
+        raise ValueError('Unexpected mobile metadata standard')
+    if not lines or lines[0]!='---':
+        return {**base,'identity_status':'PATH_ONLY','metadata_status':'NO_FRONT_MATTER',
+                'publisher_platforms':[],'platform_status':'NOT_DECLARED',
+                'publisher_status':'NOT_DECLARED','publisher_type_tags':[],
+                'type_status':'NOT_DECLARED'}
+    if '---' not in lines[1:]:
+        raise ValueError('Unterminated mobile front matter')
+    end=lines.index('---',1)
+    if end>400:
+        raise ValueError('Mobile front matter exceeds bound')
+    fields={}
+    for line in lines[1:end]:
+        match=re.fullmatch(r'(id|platform|status|type):\s*(.*)',line)
+        if not match:continue
+        key,value=match.groups()
+        if key in fields:raise ValueError('Duplicate mobile metadata field')
+        fields[key]=value
+    if 'id' in fields and fields['id']!=row['id']:
+        raise ValueError('Mobile declared identity mismatch')
+    platform=fields.get('platform')
+    platforms=[]
+    platform_status='NOT_DECLARED' if platform is None else 'UNSUPPORTED_SYNTAX'
+    if platform in ('android','ios'):
+        platforms=[platform]
+    elif platform is not None and re.fullmatch(r'\[(?:android|ios)(?:,\s*(?:android|ios))*\]',platform):
+        platforms=[v.strip() for v in platform[1:-1].split(',')]
+        if len(platforms)!=len(set(platforms)):
+            raise ValueError('Duplicate mobile platform')
+    if platforms:platform_status='DECLARED'
+    status=fields.get('status')
+    status=('NOT_DECLARED' if status is None else status
+            if re.fullmatch(r'[a-z][a-z-]{0,39}',status) else 'UNSUPPORTED_SYNTAX')
+    kind=fields.get('type')
+    tags=[]
+    type_status='NOT_DECLARED' if kind is None else 'UNSUPPORTED_SYNTAX'
+    if kind is not None and re.fullmatch(r'\[[a-z]+(?:,\s*[a-z]+)*\]',kind):
+        parsed=[v.strip() for v in kind[1:-1].split(',')]
+        if len(parsed)!=len(set(parsed)):
+            raise ValueError('Duplicate mobile method tag')
+        allowed={'static','dynamic','code','hooks','network','filesystem','manual'}
+        if set(parsed)<=allowed:
+            tags=parsed
+            type_status='DECLARED'
+    return {**base,'identity_status':'DECLARED_MATCHED' if 'id' in fields else 'PATH_ONLY',
+            'metadata_status':'INSPECTED_NOT_ADJUDICATED','publisher_platforms':platforms,
+            'platform_status':platform_status,'publisher_status':status,
+            'publisher_type_tags':tags,'type_status':type_status,
+            'body_present':any(line.strip() for line in lines[end+1:])}
+
+def annotate_full_mobile(name,inventory,crosswalk,read_artifact):
+    rows=inventory['rows']
+    if len(rows)!=MOBILE_EXPECTED_COUNTS[name] or len({r['id'] for r in rows})!=len(rows):
+        raise ValueError('Incomplete or duplicate mobile inventory')
+    for row in rows:
+        match=re.fullmatch(PATTERNS[name],row['path'])
+        if (not match or match.groups()[-1]!=row['id']
+            or not re.fullmatch(r'[A-Za-z0-9_/-]+\.md',row['path'])
+            or not re.fullmatch(r'[a-f0-9]{40}',row['blob_sha'])):
+            raise ValueError('Invalid pinned mobile page identity')
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        artifacts=list(pool.map(read_artifact,rows))
+    # Preserve existing strict mapped-reference validation and report shape.
+    by_path={row['path']:raw for row,raw in zip(rows,artifacts)}
+    if name=='MASTG':
+        annotate_mapped_mastg(inventory,crosswalk,lambda ref:by_path[ref['source_path']])
+    elif name=='MASWE':
+        annotate_mapped_maswe(inventory,crosswalk,lambda ref:by_path[ref['source_path']])
+    for row,raw in zip(rows,artifacts):
+        row['full_publisher_metadata']=full_mobile_metadata(name,row,raw)
+    metadata=[row['full_publisher_metadata'] for row in rows]
+    from collections import Counter
+    inventory['full_metadata_review']={
+        'scope':'ALL_PINNED_INVENTORY_ROWS','inspected':len(metadata),
+        'identity_status_counts':dict(sorted(Counter(x['identity_status'] for x in metadata).items())),
+        'publisher_status_counts':dict(sorted(Counter(x.get('publisher_status','NOT_APPLICABLE') for x in metadata).items())),
+        'platform_status_counts':dict(sorted(Counter(x.get('platform_status','NOT_APPLICABLE') for x in metadata).items())),
+        'type_status_counts':dict(sorted(Counter(x.get('type_status','NOT_APPLICABLE') for x in metadata).items())),
+        'semantic_review':'NOT_RUN','runtime':'NOT_RUN','independent_review':'NOT_RUN'}
+
+
 def fetch_mobile_tree(name,repo,revision):
     # Fixed publisher endpoint only; never attach credentials to raw files,
     # MITRE or caller-provided URLs, and never forward them on redirects.
@@ -304,21 +403,22 @@ def main():
     for name,repo in REPOS.items():
         rev=s.REVISIONS[name]
         raw=fetch_mobile_tree(name,repo,rev)
-        out[name]=reconcile(name,mobile(name,json.loads(raw,object_pairs_hook=s.unique_object)),data)
+        tree=json.loads(raw,object_pairs_hook=s.unique_object)
+        if tree.get('sha')!=rev:raise ValueError('Unexpected mobile publisher tree revision')
+        out[name]=reconcile(name,mobile(name,tree),data)
     out['MASVS']=masvs.enrich(out['MASVS'],data,masvs.load())
     raw=require_cwe_xml_pin(cwe_xml_from_zip(fetch(CWE_URL,MAX_CWE)))
     out['CWE']=reconcile('CWE',cwe(raw),data)
     for name,inventory in out.items():
         inventory['reference_identity_review']=validate_reference_inventory(name,inventory,data)
-    annotate_mapped_mastg(out['MASTG'],data,lambda ref:fetch(
-        'https://raw.githubusercontent.com/OWASP/mastg/'+s.REVISIONS['MASTG']+'/'+ref['source_path'],1_000_000))
-    annotate_mapped_maswe(out['MASWE'],data,lambda ref:fetch(
-        'https://raw.githubusercontent.com/OWASP/maswe/'+s.REVISIONS['MASWE']+'/'+ref['source_path'],1_000_000))
+    for name,repo in REPOS.items():
+        annotate_full_mobile(name,out[name],data,lambda row:fetch(
+            'https://raw.githubusercontent.com/OWASP/'+repo+'/'+s.REVISIONS[name]+'/'+row['path'],1_000_000))
     import hashlib
     out['CWE']['source_xml_sha256']=hashlib.sha256(raw).hexdigest()
     print(json.dumps({'schema_version':1,'kind':'STANDARD_IDENTITY_INVENTORIES','standards':out,
                       'independent_semantic_review':'NOT_RUN',
                       'limitations':['WSTG checklist and pinned chapter 4 Markdown page identities/headings; mobile pinned file identities and CWE Weakness elements.',
-                                     'Only mapped MASTG/MASWE front matter is inspected; no lifecycle adjudication or test execution.',
+                                     'All pinned mobile pages are inspected for bounded metadata; absent/unsupported fields remain explicit. No lifecycle adjudication or test execution.',
                                      'No new mapping, project assessment, compliance or coverage guarantee.']},indent=2,sort_keys=True))
 if __name__=='__main__':main()
