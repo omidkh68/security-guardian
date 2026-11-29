@@ -7,7 +7,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from verify_sbom_preview import archive_inventory, validate_preview_receipt, s
+from verify_sbom_preview import archive_inventory, validate_preview_receipt, validate_sbom_identity, s
 
 WORKFLOW='.github/workflows/private-preview-provenance.yml'
 REF='refs/heads/main'
@@ -113,6 +113,45 @@ def evidence(raw,receipt_raw,archive,sha,run_id):
             'verification':'NOT_PERFORMED_BY_BINDING_HELPER',
             'statement_binding':'MATCHED',
             'negative_controls':dict.fromkeys(NEGATIVES,'NOT_RUN_BY_BINDING_HELPER'),
+            'slsa_level':'NOT_ASSESSED','publication':'NOT_PERFORMED'}
+
+def combined_evidence(folder,verification_raw,workflow_raw,sbom_raw,sha,run_id):
+    """Reconcile workflow-reported verification and SBOM evidence for the same bytes.
+
+    This is not a signature verifier, a signature over the SBOM documents,
+    or a release/level decision. Schema validation occurs in the caller.
+    """
+    archive=folder/'preview.tgz'
+    receipt_raw=(folder/'tested-artifact.json').read_bytes()
+    expected=evidence(verification_raw,receipt_raw,archive,sha,run_id)
+    expected['verification']='GH_ATTESTATION_VERIFY_SUCCEEDED'
+    expected['negative_controls']=dict.fromkeys(NEGATIVES,'REJECTED')
+    if bounded_json(workflow_raw)!=expected:
+        raise ValueError('Workflow provenance evidence mismatch')
+    manifest,inventory=archive_inventory(archive)
+    spdx_raw=(folder/'spdx-sbom.json').read_bytes()
+    cdx_raw=(folder/'cyclonedx-sbom.json').read_bytes()
+    identity=validate_sbom_identity(manifest,bounded_json(spdx_raw),bounded_json(cdx_raw))
+    sbom=bounded_json(sbom_raw)
+    digest=lambda raw:hashlib.sha256(raw).hexdigest()
+    fields={'kind':'PRIVATE_PREVIEW_SBOM_EVIDENCE','package':manifest['name'],
+            'version':manifest['version'],'source_commit':sha,
+            'tested_artifact_receipt_sha256':digest(receipt_raw),
+            'tarball_sha256':expected['artifact_sha256'],'spdx_sha256':digest(spdx_raw),
+            'cyclonedx_sha256':digest(cdx_raw),'schemas':'VALIDATED',
+            'dependency_scope':'NPM_PACKAGE_ONLY','semantic_validation':identity,
+            'declared_package_license':manifest['license'],'shipped_file_inventory':inventory}
+    if not isinstance(sbom,dict) or any(sbom.get(k)!=v for k,v in fields.items()):
+        raise ValueError('SBOM receipt does not match exact verified preview')
+    return {'schema_version':1,'kind':'COMBINED_PRIVATE_PREVIEW_EVIDENCE',
+            'repository':REPO,'source_commit':sha,'workflow_run_id':run_id,
+            'artifact_sha256':fields['tarball_sha256'],'receipt_sha256':digest(receipt_raw),
+            'spdx_sha256':fields['spdx_sha256'],'cyclonedx_sha256':fields['cyclonedx_sha256'],
+            'sbom_evidence_sha256':digest(sbom_raw),'provenance_evidence_sha256':digest(workflow_raw),
+            'verification_json_sha256':digest(verification_raw),'file_count':inventory['file_count'],
+            'binding':'MATCHED','signature_verification':'WORKFLOW_REPORTED_SUCCESS',
+            'sbom_schema_validation':'WORKFLOW_REPORTED_SUCCESS',
+            'sbom_signature':'NOT_VERIFIED','independent_review':'NOT_RUN',
             'slsa_level':'NOT_ASSESSED','publication':'NOT_PERFORMED'}
 
 def main():

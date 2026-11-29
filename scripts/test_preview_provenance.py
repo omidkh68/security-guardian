@@ -19,7 +19,7 @@ class PreviewProvenanceTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.archive=Path(self.tmp.name)/'preview.tgz'
-        manifest={'name':'@omidkh68/security-guardian','version':'1.2.1','private':True}
+        manifest={'name':'@omidkh68/security-guardian','version':'1.2.1','private':True,'license':'MIT'}
         raw=json.dumps(manifest).encode()
         with tarfile.open(self.archive,'w:gz') as t:
             m=tarfile.TarInfo('package/package.json')
@@ -97,3 +97,51 @@ class PreviewProvenanceTests(unittest.TestCase):
         for k,value in [('sha256','0'*64),('private',False),('smoke','NOT_RUN'),('source_commit','b'*40)]:
             with self.assertRaises(ValueError):
                 v.evidence(json.dumps(self.result()).encode(),json.dumps(dict(self.receipt,**{k:value})).encode(),self.archive,self.sha,self.run)
+
+    def test_combined_evidence_exact_archive_and_documents(self):
+        from verify_sbom_preview import archive_inventory,validate_sbom_identity
+        folder=self.archive.parent
+        raw=json.dumps(self.result()).encode()
+        receipt=json.dumps(self.receipt).encode()
+        (folder/'tested-artifact.json').write_bytes(receipt)
+        workflow=v.evidence(raw,receipt,self.archive,self.sha,self.run)
+        workflow['verification']='GH_ATTESTATION_VERIFY_SUCCEEDED'
+        workflow['negative_controls']=dict.fromkeys(v.NEGATIVES,'REJECTED')
+        manifest,inventory=archive_inventory(self.archive)
+        name=manifest['name'];version=manifest['version'];ref=name+'@'+version
+        purl='pkg:npm/%40omidkh68/security-guardian@'+version
+        spdx={'spdxVersion':'SPDX-2.3','SPDXID':'SPDXRef-DOCUMENT',
+              'documentDescribes':['SPDXRef-Package'],
+              'packages':[{'name':name,'versionInfo':version,'SPDXID':'SPDXRef-Package',
+                           'filesAnalyzed':False,'licenseDeclared':'MIT',
+                           'externalRefs':[{'referenceCategory':'PACKAGE-MANAGER','referenceType':'purl','referenceLocator':purl}]}],
+              'relationships':[{'spdxElementId':'SPDXRef-DOCUMENT','relatedSpdxElement':'SPDXRef-Package','relationshipType':'DESCRIBES'}]}
+        cdx={'specVersion':'1.5','metadata':{'component':{'bom-ref':ref,'version':version,
+             'purl':purl,'licenses':[{'license':{'id':'MIT'}}]}},'components':[],
+             'dependencies':[{'ref':ref,'dependsOn':[]}]}
+        digest=lambda b:hashlib.sha256(b).hexdigest()
+        for filename,value in [('spdx-sbom.json',spdx),('cyclonedx-sbom.json',cdx)]:
+            (folder/filename).write_bytes(json.dumps(value).encode())
+        sbom={'kind':'PRIVATE_PREVIEW_SBOM_EVIDENCE','package':name,'version':version,'source_commit':self.sha,
+              'tested_artifact_receipt_sha256':digest(receipt),'tarball_sha256':self.digest,
+              'spdx_sha256':digest((folder/'spdx-sbom.json').read_bytes()),
+              'cyclonedx_sha256':digest((folder/'cyclonedx-sbom.json').read_bytes()),
+              'schemas':'VALIDATED','dependency_scope':'NPM_PACKAGE_ONLY',
+              'semantic_validation':validate_sbom_identity(manifest,spdx,cdx),
+              'declared_package_license':'MIT','shipped_file_inventory':inventory,'extra':'PRIVATE_CANARY'}
+        def combined(w=workflow,b=sbom):
+            return v.combined_evidence(folder,raw,json.dumps(w).encode(),json.dumps(b).encode(),self.sha,self.run)
+        result=combined()
+        self.assertEqual(result['binding'],'MATCHED')
+        self.assertEqual(result['file_count'],1)
+        self.assertEqual(result['slsa_level'],'NOT_ASSESSED')
+        self.assertEqual(result['sbom_signature'],'NOT_VERIFIED')
+        self.assertNotIn('PRIVATE_CANARY',str(result))
+        for k,val in [('source_commit','b'*40),('tarball_sha256','0'*64),('spdx_sha256','0'*64),
+                      ('tested_artifact_receipt_sha256','0'*64),('schemas','NOT_RUN'),('shipped_file_inventory',{})]:
+            with self.subTest(field=k),self.assertRaises(ValueError):combined(b=dict(sbom,**{k:val}))
+        for k,val in [('verification','NOT_PERFORMED_BY_BINDING_HELPER'),('workflow_run_id','124'),
+                      ('negative_controls',{}),('publication','PUBLISHED')]:
+            with self.subTest(field=k),self.assertRaises(ValueError):combined(w=dict(workflow,**{k:val}))
+        (folder/'spdx-sbom.json').write_bytes(json.dumps(spdx).encode()+b' ')
+        with self.assertRaises(ValueError):combined()

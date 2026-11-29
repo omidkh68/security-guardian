@@ -8,6 +8,9 @@ on:
       - 'scripts/test_slsa_sources.py'
       - 'scripts/verify_preview_provenance.py'
       - 'scripts/test_preview_provenance.py'
+      - 'scripts/verify_sbom_preview.py'
+      - 'scripts/test_sbom_preview.py'
+      - 'scripts/requirements-standards-linux-py312.lock'
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,6 +46,28 @@ jobs:
           file="$(node -p 'require("./tested-artifact.json").tarball')"
           mv -- "$file" preview.tgz
           sha256sum preview.tgz > SHA256SUMS
+      - name: Generate SBOMs from the exact tested preview
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/sg-provenance"
+          python - "$dir" "$GITHUB_SHA" <<'PY'
+          import sys,json
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from verify_sbom_preview import archive_inventory,validate_preview_receipt
+          folder=Path(sys.argv[1])
+          archive=folder/'preview.tgz'
+          manifest,_=archive_inventory(archive)
+          validate_preview_receipt(json.loads((folder/'tested-artifact.json').read_bytes()),archive,manifest,sys.argv[2])
+          PY
+          tar -xzf "$dir/preview.tgz" -C "$dir"
+          (
+            cd "$dir/package"
+            npm install --package-lock-only --ignore-scripts --offline --no-audit --no-fund
+            npm sbom --package-lock-only --sbom-format=spdx > "$dir/spdx-sbom.json"
+            npm sbom --package-lock-only --sbom-format=cyclonedx > "$dir/cyclonedx-sbom.json"
+          )
+          (cd "$dir" && sha256sum --check SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: private-preview
@@ -50,6 +75,8 @@ jobs:
             ${{ runner.temp }}/sg-provenance/preview.tgz
             ${{ runner.temp }}/sg-provenance/SHA256SUMS
             ${{ runner.temp }}/sg-provenance/tested-artifact.json
+            ${{ runner.temp }}/sg-provenance/spdx-sbom.json
+            ${{ runner.temp }}/sg-provenance/cyclonedx-sbom.json
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -139,6 +166,30 @@ jobs:
               json.dump(data,h,indent=2,sort_keys=True)
           print(json.dumps(data,sort_keys=True))
           PY
+      - name: Validate both official SBOM schemas and bind to verified preview
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          test "$(python -c 'import sys; print(str(sys.version_info.major)+str(sys.version_info.minor))')" = 312
+          python -m venv "$RUNNER_TEMP/sg-preview-sbom"
+          PY="$RUNNER_TEMP/sg-preview-sbom/bin/python"
+          echo 'b519758f80ff327b116a2deb19e77b8d33f64fce9f94bc1cc96a90ded87609cb  scripts/requirements-standards-linux-py312.lock' | sha256sum --check
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --no-deps --require-hashes -r scripts/requirements-standards-linux-py312.lock
+          "$PY" -m pip check
+          "$PY" -m unittest discover -s scripts -p test_sbom_preview.py -v
+          "$PY" scripts/verify_sbom_preview.py preview --preview-source-commit "$GITHUB_SHA" > sbom-evidence.json
+          python - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from verify_preview_provenance import combined_evidence
+          result=combined_evidence(Path('preview'),Path('verification.json').read_bytes(),
+              Path('verification-evidence.json').read_bytes(),Path('sbom-evidence.json').read_bytes(),
+              os.environ['GITHUB_SHA'],os.environ['GITHUB_RUN_ID'])
+          with Path('combined-preview-evidence.json').open('x',encoding='utf-8') as h:
+              json.dump(result,h,indent=2,sort_keys=True)
+          print(json.dumps(result,sort_keys=True))
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: preview-provenance-verification
@@ -147,5 +198,7 @@ jobs:
             verification-evidence.json
             statement-binding.json
             preview/tested-artifact.json
+            sbom-evidence.json
+            combined-preview-evidence.json
           if-no-files-found: error
           retention-days: 7
