@@ -1,0 +1,77 @@
+name: npm tool lock candidate evidence
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/npm-lock-candidates.yml'
+      - 'scripts/verify_npm_lock_candidate.py'
+      - 'scripts/test_npm_lock_candidate.py'
+      - 'scripts/fixtures/**/package.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    name: npm lock candidate (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [typescript, mermaid, angular-ssr, nest-http]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Resolve review-only lock and check exact registry integrity
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s scripts -p test_npm_lock_candidate.py -v
+          root="$RUNNER_TEMP/sg-npm-candidate"
+          mkdir -p "$root/app" "$root/evidence"
+          cp "scripts/fixtures/$GROUP/package.json" "$root/app/package.json"
+          (
+            cd "$root/app"
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+          )
+          python scripts/verify_npm_lock_candidate.py "$root/app" "$root/evidence/candidate.json"
+          cp "$root/app/package.json" "$root/app/package-lock.json" "$root/evidence/"
+          (
+            cd "$root/app"
+            npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+          )
+          cmp "$root/app/package-lock.json" "$root/evidence/package-lock.json"
+          cmp "$root/app/package.json" "$root/evidence/package.json"
+      - name: Exercise existing fixture or parser
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/sg-npm-candidate"
+          case "$GROUP" in
+            angular-ssr) python scripts/test_angular_ssr_verification.py "$root" -v ;;
+            nest-http) python scripts/test_nest_http_verification.py "$root" -v ;;
+            typescript)
+              SG_TEST_TYPESCRIPT="$root/app/node_modules/typescript/lib/typescript.js" npm test
+              python scripts/benchmark_holdout.py --synthetic js --require-synthetic-regression --typescript-module "$root/app/node_modules/typescript/lib/typescript.js"
+              ;;
+            mermaid)
+              python scripts/audit_documentation.py --require-clean > "$root/documentation-audit.json"
+              python scripts/export_mermaid_inventory.py > "$root/mermaid-input.json"
+              node scripts/validate_mermaid_browser.mjs "$root/mermaid-input.json" "$root/app" "$root/documentation-audit.json"
+              ;;
+          esac
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: npm-lock-candidate-${{ matrix.group }}
+          path: ${{ runner.temp }}/sg-npm-candidate/evidence/
+          if-no-files-found: error
+          retention-days: 7
