@@ -191,3 +191,16 @@ The inventory checks the exact pinned blob of each mapped MASWE source and reads
 ### CWE source integrity and terms (#154)
 
 The official CWE 5.0 XML digest `47165a9593def89c69b9ef50c34d99ac68db55df8373613e85e9cc9ceecefb1d` was observed in two successful CI reference-validation runs, including [CI #409](https://github.com/omidkh68/security-guardian/actions/runs/46134751371/job/140947431822). Both production CLI entry points now reject XML that differs from that digest before parsing; synthetic pure-function tests remain separate. [MITRE terms of use](https://cwe.mitre.org/about/termsofuse.html) permit research, development and commercial use under a royalty-free license, requiring copyright and license notices when reproducing CWE material. The package references identifiers and authored relationships rather than shipping the full publisher catalog. Do not infer project weakness status or compliance from catalog identity. Publisher changes require an explicit reviewed pin update. Fresh CI pending.
+
+## WSTG pinned test-page reconciliation (#150)
+
+The pinned WSTG 4.2 chapter 4 tree has 123 Markdown files, including 14 README files, based on direct tree inspection. The new CI inventory independently reads every candidate page (bounded concurrency, size and count), checks its exact publisher blob, extracts only a declared one-column WSTG ID table row, and records objective/procedure heading presence and explicit removal markers. It preserves pages without a declared ID and duplicate IDs, and reconciles checklist-only and page-only IDs separately. Every existing mapped test must match its exact page path, blob and ID. A heading is not a validated procedure; manual/automated execution capability remains NOT_ASSESSED and runtime NOT_RUN. No publisher procedure prose, project data, automated mappings or compliance verdict is emitted. Actual page reconciliation results and fresh CI remain pending.
+
+```mermaid
+flowchart LR
+ A[Pinned checklist] --> D[Identity reconciliation]
+ B[Pinned chapter tree] --> C[Verified page metadata]
+ C --> D
+ D --> E[Duplicate and missing ID worklist]
+ E --> F[Separate procedure and execution review]
+```

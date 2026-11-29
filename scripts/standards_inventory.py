@@ -4,6 +4,7 @@ import json
 import os
 import re
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
@@ -32,6 +33,67 @@ def wstg(raw):
     return [{'id':ident,'source_kind':'PUBLISHER_CHECKLIST',
              'publisher_occurrences':count,'publisher_identity_conflict':count>1}
             for ident,count in sorted(occurrences.items())]
+
+WSTG_PAGE_PREFIX='document/4-Web_Application_Security_Testing/'
+WSTG_PAGE_PATTERN=re.compile(r'document/4-Web_Application_Security_Testing/(?:README\.md|[A-Za-z0-9_-]+/[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\.md)')
+
+def wstg_page_candidates(tree):
+    if tree.get('truncated') is not False or tree.get('sha')!=s.REVISIONS['WSTG']:
+        raise ValueError('Incomplete or unexpected WSTG publisher tree')
+    candidates=[]
+    seen=set()
+    for entry in tree['tree']:
+        path=entry['path']
+        if entry['type']!='blob' or not path.startswith(WSTG_PAGE_PREFIX) or not path.endswith('.md'):
+            continue
+        if not WSTG_PAGE_PATTERN.fullmatch(path) or path in seen or not re.fullmatch(r'[a-f0-9]{40}',entry['sha']):
+            raise ValueError('Invalid WSTG publisher page identity')
+        seen.add(path)
+        candidates.append({'path':path,'blob_sha':entry['sha']})
+    if not 1<=len(candidates)<=160:
+        raise ValueError('Unexpected WSTG page inventory size')
+    return sorted(candidates,key=lambda x:x['path'])
+
+def wstg_page_metadata(row,raw):
+    if not raw or len(raw)>1_000_000 or s.git_blob(raw)!=row['blob_sha']:
+        raise ValueError('WSTG page blob mismatch')
+    lines=raw.decode('utf-8').splitlines()
+    # The publisher declares the test ID in a one-column Markdown table.
+    # Do not count cross-references in prose or derive IDs from filenames.
+    ids=[match.group(1).replace('WSTG-','WSTG-v42-',1) for line in lines
+         if (match:=re.fullmatch(r'\|\s*(WSTG-[A-Z]{4}-\d{2})\s*\|',line))]
+    if len(ids)>1:
+        raise ValueError('Ambiguous WSTG page identifier')
+    removed=any(line.strip().rstrip('.').lower()=='this content has been removed' for line in lines)
+    return {**row,'id':ids[0] if ids else None,
+            'identity_status':'DECLARED' if ids else 'NO_DECLARED_ID',
+            'publisher_removal_marker':removed,
+            'procedure_heading_present':any(re.fullmatch(r'#{1,6}\s+How to Test\s*',line,re.I) for line in lines),
+            'objective_heading_present':any(re.fullmatch(r'#{1,6}\s+Test Objectives\s*',line,re.I) for line in lines),
+            'execution_status':'NOT_RUN','automation_status':'NOT_ASSESSED'}
+
+def wstg_page_inventory(tree,checklist,crosswalk,read_artifact):
+    candidates=wstg_page_candidates(tree)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        rows=list(pool.map(lambda row:wstg_page_metadata(row,read_artifact(row)),candidates))
+    by_id=defaultdict(list)
+    by_path={row['path']:row for row in rows}
+    for row in rows:
+        if row['id'] is not None:by_id[row['id']].append(row['path'])
+    checklist_ids={row['id'] for row in checklist['rows']}
+    for ref in crosswalk['references'].values():
+        if ref['standard']!='WSTG':continue
+        row=by_path.get(ref['source_path'])
+        if row is None or row['id']!=ref['id'] or row['blob_sha']!=ref['source_blob_sha']:
+            raise ValueError('Mapped WSTG page identity mismatch')
+    return {'scope':'PINNED_CHAPTER_4_MARKDOWN_PAGES','page_count':len(rows),
+            'declared_unique_ids':len(by_id),'pages_without_declared_id':sum(row['id'] is None for row in rows),
+            'publisher_duplicate_ids':{k:v for k,v in sorted(by_id.items()) if len(v)>1},
+            'checklist_only_ids':sorted(checklist_ids-set(by_id)),
+            'page_only_ids':sorted(set(by_id)-checklist_ids),
+            'removed_page_paths':[row['path'] for row in rows if row['publisher_removal_marker']],
+            'rows':rows,'procedure_review':'NOT_RUN','semantic_review':'NOT_RUN','runtime':'NOT_RUN'}
+
 
 def mobile(name,tree):
     if tree.get('truncated') is not False:raise ValueError('Incomplete upstream tree')
@@ -218,7 +280,7 @@ def annotate_mapped_maswe(inventory,crosswalk,read_artifact):
 def fetch_mobile_tree(name,repo,revision):
     # Fixed publisher endpoint only; never attach credentials to raw files,
     # MITRE or caller-provided URLs, and never forward them on redirects.
-    if REPOS.get(name)!=repo or s.REVISIONS.get(name)!=revision:
+    if {**REPOS,'WSTG':'wstg'}.get(name)!=repo or s.REVISIONS.get(name)!=revision:
         raise ValueError('Unexpected publisher tree identity')
     url='https://api.github.com/repos/OWASP/'+repo+'/git/trees/'+revision+'?recursive=1'
     request=Request(url,headers={'User-Agent':'Security-Guardian-Standards-Inventory'})
@@ -236,6 +298,9 @@ def main():
     out['WSTG']=reconcile('WSTG',wstg(fetch('https://raw.githubusercontent.com/OWASP/wstg/'+rev+'/checklist/checklist.json',8_000_000)),data)
     out['WSTG']['publisher_duplicate_ids']=[r['id'] for r in out['WSTG']['rows'] if r['publisher_identity_conflict']]
     out['WSTG']['publisher_checklist_entries']=sum(r['publisher_occurrences'] for r in out['WSTG']['rows'])
+    wstg_tree=json.loads(fetch_mobile_tree('WSTG','wstg',rev),object_pairs_hook=s.unique_object)
+    out['WSTG']['page_inventory']=wstg_page_inventory(wstg_tree,out['WSTG'],data,lambda row:fetch(
+        'https://raw.githubusercontent.com/OWASP/wstg/'+rev+'/'+row['path'],1_000_000))
     for name,repo in REPOS.items():
         rev=s.REVISIONS[name]
         raw=fetch_mobile_tree(name,repo,rev)
@@ -253,7 +318,7 @@ def main():
     out['CWE']['source_xml_sha256']=hashlib.sha256(raw).hexdigest()
     print(json.dumps({'schema_version':1,'kind':'STANDARD_IDENTITY_INVENTORIES','standards':out,
                       'independent_semantic_review':'NOT_RUN',
-                      'limitations':['WSTG checklist, mobile pinned file identities and CWE Weakness elements only.',
+                      'limitations':['WSTG checklist and pinned chapter 4 Markdown page identities/headings; mobile pinned file identities and CWE Weakness elements.',
                                      'Only mapped MASTG/MASWE front matter is inspected; no lifecycle adjudication or test execution.',
                                      'No new mapping, project assessment, compliance or coverage guarantee.']},indent=2,sort_keys=True))
 if __name__=='__main__':main()
