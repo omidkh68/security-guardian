@@ -92,7 +92,7 @@ flowchart TD
 | فناوری | نسخه نمونه مرجع | سناریو |
 |---|---|---|
 | Angular | 20.3.34 | Angular SSR |
-| NestJS | 11.1.6 | NestJS HTTP |
+| NestJS | 11.2.12 | NestJS HTTP |
 | Flask | 3.1.2 | Flask SQLite HTTP |
 
 موجودی حتی برای Component انتخاب‌شده، وضعیت نمونه مرجع را `NOT_RUN_BY_INVENTORY` و وضعیت راستی‌آزمایی هدف را `NOT_RUN` گزارش می‌کند. CI مخزن این مجموعه تست‌ها را جداگانه اجرا می‌کند؛ [CI شماره ۲۴۶ شاخه اصلی](https://github.com/omidkh68/security-guardian/actions/runs/45898734410) شاهد تاریخی برای همان نمونه‌ها است. تست رگرسیون تطابق Metadata با Manifest نمونه‌ها در Checkout کامل و عدم افشای رشته نسخه وابستگی هدف را بررسی می‌کند. این تغییر افزوده به Schema نسخه ۱ است و پوشش اسکنر را گسترش نمی‌دهد. ادعای تأیید نسخه فریم‌ورک، Benchmark مستقل یا اصلاح خودکار وجود ندارد.
