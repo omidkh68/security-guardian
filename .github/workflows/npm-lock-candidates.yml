@@ -69,7 +69,52 @@ jobs:
               node scripts/validate_mermaid_browser.mjs "$root/mermaid-input.json" "$root/app" "$root/documentation-audit.json"
               ;;
           esac
+      - name: Record exact candidate lock and registry advisory evidence
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/sg-npm-candidate"
+          python - "$root" "$GROUP" <<'PY'
+          import base64, hashlib, sys
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          lock=(root/'evidence/package-lock.json').read_bytes()
+          if sys.argv[2] in ('mermaid','nest-http'):
+              if len(lock)>1_000_000: raise ValueError('Lock too large')
+              encoded=base64.b64encode(lock).decode('ascii')
+              for i in range(0,len(encoded),2048):
+                  print(f'SG_LOCK_CHUNK {i//2048:04d} {encoded[i:i+2048]}')
+              print(f'SG_LOCK_SHA256 {hashlib.sha256(lock).hexdigest()}')
+          PY
+          (
+            cd "$root/app"
+            rc=0
+            npm audit --package-lock-only --ignore-scripts --json --registry=https://registry.npmjs.org/ > "$root/evidence/audit.json" || rc=$?
+            python - "$rc" "$root/evidence" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          folder=Path(sys.argv[2])
+          raw=(folder/'audit.json').read_bytes()
+          report=json.loads(raw)
+          counts=report.get('metadata',{}).get('vulnerabilities',{})
+          total=counts.get('total')
+          if 'error' in report or type(total) is not int or total<0 or int(sys.argv[1]) not in (0,1) or (int(sys.argv[1])==0)!=(total==0):
+              raise ValueError('Invalid advisory response')
+          result={'status':'REVIEW_REQUIRED' if total else 'NO_ADVISORIES_REPORTED',
+                  'counts':counts,'audit_exit_code':int(sys.argv[1]),
+                  'lock_sha256':hashlib.sha256((folder/'package-lock.json').read_bytes()).hexdigest(),
+                  'audit_sha256':hashlib.sha256(raw).hexdigest()}
+          (folder/'audit-evidence.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,sort_keys=True))
+          for name,row in sorted(report.get('vulnerabilities',{}).items()):
+              print(json.dumps({'package':name,'severity':row.get('severity'),'range':row.get('range'),
+                                'fixAvailable':row.get('fixAvailable')},sort_keys=True))
+          if total: sys.exit(1)
+          PY
+          )
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
         with:
           name: npm-lock-candidate-${{ matrix.group }}
           path: ${{ runner.temp }}/sg-npm-candidate/evidence/
