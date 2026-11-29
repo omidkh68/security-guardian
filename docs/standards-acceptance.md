@@ -108,3 +108,44 @@ The pinned Scorecard v5.7.0 report is validated for the canonical repository, ex
 ## Bounded publisher download retry
 
 CI #424 attempt 1 failed during retrieval of the official CWE ZIP with `RemoteDisconnected`; attempt 2 passed unchanged. The shared official-source downloader now permits at most three attempts (1s/2s backoff) for transient connection failures, timeouts, incomplete HTTP reads and selected temporary HTTP responses. TLS failures, permanent HTTP errors, empty/oversized responses and all source digest/identity failures remain hard errors; no fallback or unverified bytes are accepted. Regression tests cover recovery, retry exhaustion and fail-closed cases. Fresh CI pending.
+
+
+## CWE 5.0 bounded relationship review (2026-11-29)
+
+Issue #154. The [actual standards inventory job](https://github.com/omidkh68/security-guardian/actions/runs/46238354629/job/141269332729) passed eight inventory tests and identified 984 publisher Weakness entries, 21 partially related IDs, 963 unmapped IDs and no crosswalk IDs outside the inventory. The existing pinned XML SHA-256 is unchanged. These counts include weakness identities, not categories/views, and are not scanner recall or vulnerability coverage.
+
+At revision `2a886cd84c3c42c64183ded1635cdea1238e5046`, the crosswalk has 26 CWE relationship rows (23 controls, 21 distinct CWE IDs). The following is a maintainer-delegated AI review of their control-level relevance, not an independent human approval or a claim of exact vulnerability mapping. All rows remain conditional `RELATED_WEAKNESS` associations.
+
+| Handbook controls | CWE IDs | Review boundary |
+| --- | --- | --- |
+| IAM-01, ANG-07 | 862 | Missing server-side authorization is related; frontend guards alone do not establish a server-side defect. |
+| IAM-04, ANG-05 | 352 | Cookie-backed state-changing request protection; not every session weakness is CSRF. |
+| IAM-06 | 307 | Guessing attempt limits; does not cover all account enumeration. |
+| IAM-09 | 613 | Session expiration; immediate revocation requires separate evidence. |
+| ANG-01, ANG-13 | 79 | Untrusted browser rendering; not every URL or rendering issue is XSS. |
+| ANG-11 | 601 | Untrusted redirect destinations; unsafe executable URLs may need a different weakness. |
+| API-01 | 915 | Unauthorized attribute modification; not all validation failures. |
+| API-04, API-12 | 400 | Broad resource-control topic only. MITRE discourages use of CWE-400 for real vulnerability mapping; select a specific root cause with evidence. |
+| API-07 | 89 | SQL injection only; other database languages and dynamic query mechanisms need separate analysis. |
+| API-08 | 918 | Server-side request destination control; not every egress policy violation is SSRF. |
+| API-09 | 434, 22 | Dangerous upload types and path traversal are distinct; neither covers all parser/processing risks. |
+| API-10 | 209 | Error-message disclosure; fail-open authorization is a separate root cause. |
+| BIZ-01, TEST-01 | 639 | User-controlled resource key and missing ownership check; a test control is not itself a weakness. Do not infer an HTTP path from a helper-only fixture. |
+| MOB-01 | 312 | Cleartext secret storage; not every keystore weakness. |
+| MOB-02 | 319, 295, 297 | Cleartext transport, certificate verification and host identity are distinct; avoid counting parent and child as separate findings for one root cause. |
+| MOB-09 | 321 | Hardcoded key risk only; hardware backing, exportability and CSR binding require other evidence. |
+| SDLC-03 | 798 | Hardcoded credentials; secret rotation and pipeline review are broader. |
+| OPS-01 | 532 | Sensitive log contents; logging quality and access controls are separate. |
+
+The reviewed official [root-cause guidance](https://cwe.mitre.org/documents/cwe_usage/guidance.html), [CWE-400](https://cwe.mitre.org/data/definitions/400.html), [CWE-639](https://cwe.mitre.org/data/definitions/639.html), [CWE-862](https://cwe.mitre.org/data/definitions/862.html), [CWE-295](https://cwe.mitre.org/data/definitions/295.html), [CWE-297](https://cwe.mitre.org/data/definitions/297.html) and [CWE-321](https://cwe.mitre.org/data/definitions/321.html) pages support the key specificity caveats. These live guidance pages are supplementary; pinned XML is the edition/identity authority. The remaining rows were reviewed against the handbook and crosswalk topics, not individually revalidated against all publisher descriptions in this checkpoint.
+
+```mermaid
+flowchart LR
+ A["Pinned CWE XML"] --> B["Weakness identity and abstraction"]
+ C["Handbook control"] --> D["Conditional relationship"]
+ B --> D
+ D --> E["Finding-specific evidence and root-cause review"]
+ E --> F["Specific CWE or unresolved mapping"]
+```
+
+Do not manufacture mappings for the 963 unmapped identities. Unmapped means no reviewed association in this edition, not a security verdict. Full publisher-description review, any additional relevant relationships, independent approval where required and release-candidate acceptance remain outstanding. No runtime code, crosswalk bytes, acceptance checklist or release scope changed by this documentation review.
