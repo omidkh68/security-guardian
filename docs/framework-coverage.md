@@ -88,7 +88,7 @@ Matrix v2 adds `version_evidence` to each framework row and to the scoped compon
 | Framework | Reference fixture version | Scenario |
 |---|---|---|
 | Angular | 20.3.34 | Angular SSR |
-| NestJS | 11.1.6 | NestJS HTTP |
+| NestJS | 11.2.12 | NestJS HTTP |
 | Flask | 3.1.2 | Flask SQLite HTTP |
 
 The inventory reports `NOT_RUN_BY_INVENTORY` for reference fixtures and `NOT_RUN` for target verification, even for a selected component. The repository CI runs these suites separately; [main CI #246](https://github.com/omidkh68/security-guardian/actions/runs/45898734410) is historical evidence for those exact fixtures. Regression tests compare the metadata with the fixture manifests in a full checkout and check that target dependency strings are not exposed. This is additive to schema v1 and does not expand scanner support. No framework-version certification, independent benchmark or automatic remediation claim.

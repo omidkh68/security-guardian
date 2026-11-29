@@ -12,6 +12,8 @@ if (!Array.isArray(blocks) || !blocks.length || blocks.length>1000 ||
     blocks.length!==audit.mermaid_blocks) throw Error('Mermaid inventory mismatch');
 const req=createRequire(path.join(path.resolve(deps),'package.json'));
 const puppeteer=req('puppeteer-core');
+const mermaidManifest=JSON.parse(fs.readFileSync(path.join(path.resolve(deps),'node_modules/mermaid/package.json'),'utf8'));
+const puppeteerManifest=JSON.parse(fs.readFileSync(path.join(path.resolve(deps),'node_modules/puppeteer-core/package.json'),'utf8'));
 const bundle=path.join(path.resolve(deps),'node_modules/mermaid/dist/mermaid.min.js');
 const browser=await puppeteer.launch({channel:'chrome',headless:true,
     env:{PATH:process.env.PATH,HOME:process.env.HOME,LANG:'C.UTF-8'}});
@@ -53,7 +55,7 @@ try {
 } finally { await browser.close(); }
 const passed=results.filter(x=>x.status==='PASS').length;
 console.log(JSON.stringify({schema_version:1,kind:'MERMAID_BROWSER_VALIDATION',
-    commit:audit.commit,browser:version,mermaid:'11.17.2',total:blocks.length,passed,
+    commit:audit.commit,browser:version,mermaid:mermaidManifest.version,puppeteer:puppeteerManifest.version,total:blocks.length,passed,
     results,limitations:['Strict configuration, no diagram directives or clicks, blocked page requests.',
         'Parser and SVG generation only; no visual quality or translation fidelity assessment.']},null,2));
 if (passed!==blocks.length) process.exitCode=1;

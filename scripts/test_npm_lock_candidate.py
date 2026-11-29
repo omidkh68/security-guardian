@@ -47,7 +47,9 @@ class NpmCandidateTests(unittest.TestCase):
         root=Path(__file__).resolve().parent/'fixtures'
         for group,digest,count in (
             ('angular-ssr','4fb7a37369b2d6570ea85c48f0dad879dae41062dba0b6b768e0097973fe3c09',8),
-            ('typescript','c71e4a178695d4be7d2a158ae0592aff05d31ed7c9701d0fd0ef52d92711d9ff',1)):
+            ('typescript','c71e4a178695d4be7d2a158ae0592aff05d31ed7c9701d0fd0ef52d92711d9ff',1),
+            ('mermaid','cbef1cc211c49eb7d8fe0d595f34a94b0becf7a5f5cabe9496daf7196212fc31',141),
+            ('nest-http','2f1424a825068aca2fc3ae710b1e1a0e9d50a66ac4541048356ec147a49d4dbc',97)):
             with self.subTest(group=group):
                 folder=root/group
                 evidence=v.validate((folder/'package.json').read_bytes(),(folder/'package-lock.json').read_bytes())
