@@ -586,6 +586,103 @@ def mastg_procedure_worklist(mastg,maswe,masvs):
             'method_counts':dict(sorted(Counter(x['method_review'] for x in result).items())),
             'publisher_links_are_transitive_context_only':True,'runtime':'NOT_RUN','independent_review':'NOT_RUN'}
 
+MASVS_GAP_TOOLS={
+    'MASVS-AUTH-2':'security_mobile_observations.py',
+    'MASVS-CODE-1':'security_mobile_policy.py',
+    'MASVS-CODE-2':'security_mobile_update.py',
+    'MASVS-PRIVACY-2':'security_mobile_observations.py',
+    'MASVS-PRIVACY-3':'security_mobile_observations.py',
+    'MASVS-PRIVACY-4':'security_mobile_control_review.py',
+    'MASVS-RESILIENCE-4':'security_mobile_control_review.py',
+}
+
+def masvs_platform_worklist(inventory,mastg,crosswalk,catalog,repo_root):
+    """Link existing review tools and publisher context, never assess device compliance."""
+    import hashlib
+    from collections import Counter
+    rows=inventory['rows']
+    ids={r['id'] for r in rows}
+    if len(ids)!=len(rows) or len(rows)!=MOBILE_EXPECTED_COUNTS['MASVS']:
+        raise ValueError('Incomplete MASVS inventory')
+    refs={v['id']:v for v in crosswalk['references'].values() if v['standard']=='MASVS'}
+    books={c['id']:c for c in catalog['controls']}
+    if len(books)!=len(catalog['controls']):
+        raise ValueError('Duplicate handbook controls')
+    gaps={g['id']:g for g in inventory['gap_review']['gaps']}
+    if (len(gaps)!=len(inventory['gap_review']['gaps']) or set(gaps)!=set(MASVS_GAP_TOOLS)
+        or set(gaps)!={r['id'] for r in rows if r['mapping_status']=='UNMAPPED'}
+        or set(refs)!=ids-set(gaps)):
+        raise ValueError('MASVS gap/reference review drift')
+    prefix='plugins/security-guardian/skills/security-guardian/'
+    def source(path):
+        raw=(repo_root/path).read_bytes()
+        if not raw or len(raw)>1_000_000:raise ValueError('Invalid review source')
+        return hashlib.sha256(raw).hexdigest()
+    links=defaultdict(dict)
+    for c in crosswalk['controls']:
+        for m in c['mappings']:
+            if not m['reference'].startswith('MASVS:'):continue
+            ident=m['reference'].split(':',1)[1]
+            cid=c['control_id']
+            if (ident not in refs or cid in links[ident] or m['relationship']!='PARTIAL_REQUIREMENT'
+                or m['applicability']!='MOBILE_WHERE_RELEVANT' or not isinstance(m['rationale'],str)
+                or not m['rationale'].strip() or len(m['rationale'])>2000):
+                raise ValueError('Invalid MASVS relationship')
+            book=books[cid]['playbook']
+            if not re.fullmatch(r'[a-z0-9-]+',book):raise ValueError('Invalid playbook')
+            path=prefix+'references/playbooks/'+book+'.md'
+            links[ident][cid]={'control_id':cid,'rationale':m['rationale'],
+                'relationship':'PARTIAL_REQUIREMENT','applicability_hint':m['applicability'],
+                'playbook':path,'playbook_sha256':source(path)}
+    if set(links)!=set(refs):raise ValueError('Missing MASVS relationships')
+    context=defaultdict(lambda:defaultdict(set))
+    tests=mastg['procedure_worklist']['rows']
+    if len(tests)!=MOBILE_EXPECTED_COUNTS['MASTG'] or len({t['id'] for t in tests})!=len(tests):
+        raise ValueError('Incomplete MASTG context')
+    for test in tests:
+        if test['publisher_status'] in ('deprecated','placeholder'):continue
+        for chain in test['publisher_link_chains']:
+            if chain['weakness_status']!='PINNED_ID_PRESENT':continue
+            for target in chain['masvs']:
+                if target['identity_status']!='PINNED_ID_PRESENT':continue
+                if target['id'] not in ids:raise ValueError('Invalid publisher target')
+                for platform in test['platforms']:
+                    if platform in ('android','ios','network'):
+                        context[target['id']][platform].add(test['id'])
+    output=[]
+    for row in sorted(rows,key=lambda r:r['id']):
+        ident=row['id']
+        related=links.get(ident,{})
+        if (sorted(related)!=row['control_ids']
+            or row['mapping_status']!=('PARTIAL' if related else 'UNMAPPED')):
+            raise ValueError('MASVS reverse link drift')
+        if ident in refs and (refs[ident]['source_path']!=row['path']
+                              or refs[ident]['source_blob_sha']!=row['blob_sha']):
+            raise ValueError('MASVS reference source drift')
+        item={'id':ident,'mapping_status':row['mapping_status'],
+              'relationships':[related[k] for k in sorted(related)],
+              'platform_review':[{'platform':p,'publisher_context_test_ids':sorted(context[ident][p]),
+                                  'applicability':'NOT_ASSESSED','device_execution':'NOT_RUN'}
+                                 for p in ('android','ios','network')],
+              'gap_tool':None,'verification':'NOT_VERIFIED','independent_review':'NOT_RUN'}
+        if ident in gaps:
+            gap=gaps[ident]
+            if gap['source_blob_sha']!=row['blob_sha']:raise ValueError('MASVS gap source drift')
+            script=prefix+'scripts/'+MASVS_GAP_TOOLS[ident]
+            contract=prefix+'tests/test_mobile_cli_contract.py'
+            if ident not in (repo_root/contract).read_text(encoding='utf-8'):
+                raise ValueError('Missing named gap contract')
+            item['gap_tool']={'script':script,'script_sha256':source(script),
+                              'contract':contract,'contract_sha256':source(contract),
+                              'scope':'BOUNDED_CONFIGURATION_OR_SYNTHETIC_OBSERVATIONS',
+                              'disposition':gap['disposition'],'acceptance_plan':gap['acceptance_plan'],
+                              'execution_status':'NOT_RUN','device_evidence':'NOT_RUN'}
+        output.append(item)
+    return {'rows':output,'relationship_count':sum(len(r['relationships']) for r in output),
+            'gap_tools_bound':sum(r['gap_tool'] is not None for r in output),
+            'mapping_counts':dict(sorted(Counter(r['mapping_status'] for r in output).items())),
+            'publisher_context_is_not_a_mapping':True,'runtime':'NOT_RUN','independent_review':'NOT_RUN'}
+
 def main():
     data=s.load()
     out={}
@@ -614,6 +711,7 @@ def main():
         annotate_full_mobile(name,out[name],data,lambda row:fetch(
             'https://raw.githubusercontent.com/OWASP/'+repo+'/'+s.REVISIONS[name]+'/'+row['path'],1_000_000))
     out['MASTG']['procedure_worklist']=mastg_procedure_worklist(out['MASTG'],out['MASWE'],out['MASVS'])
+    out['MASVS']['platform_worklist']=masvs_platform_worklist(out['MASVS'],out['MASTG'],data,catalog,root)
     import hashlib
     out['CWE']['source_xml_sha256']=hashlib.sha256(raw).hexdigest()
     print(json.dumps({'schema_version':1,'kind':'STANDARD_IDENTITY_INVENTORIES','standards':out,
