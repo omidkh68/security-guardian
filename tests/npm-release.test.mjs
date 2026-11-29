@@ -90,10 +90,33 @@ test('private preview upload keeps exact flat artifact layout and separate sourc
     '${{ runner.temp }}/sg-provenance/preview.tgz',
     '${{ runner.temp }}/sg-provenance/SHA256SUMS',
     '${{ runner.temp }}/sg-provenance/tested-artifact.json',
+    '${{ runner.temp }}/sg-provenance/spdx-sbom.json',
+    '${{ runner.temp }}/sg-provenance/cyclonedx-sbom.json',
   ]);
   assert.match(build,/name: slsa-normative-source-evidence\n\s+path: \$\{\{ runner.temp \}\}\/slsa-source-evidence\.json/);
   const consumers=workflow.split('  attest:\n')[1];
   assert.equal((consumers.match(/name: private-preview\n\s+path: preview/g)||[]).length,2);
   assert.equal((consumers.match(/cd preview && sha256sum --check SHA256SUMS/g)||[]).length,2);
   assert.match(workflow,/^  verify:\n    needs: \[build, attest\]$/m);
+});
+
+test('combined preview evidence stays private and follows signature and schema verification', () => {
+  const workflow=normalizeWorkflow(readFileSync(new URL('../.github/workflows/private-preview-provenance.yml',import.meta.url),'utf8'));
+  const build=workflow.split('  build:\n')[1].split('  attest:\n')[0];
+  const verify=workflow.split('  verify:\n')[1];
+  const generate=build.indexOf('Generate SBOMs from the exact tested preview');
+  assert.ok(generate>build.indexOf('Build and smoke-test exact preview without publishing'));
+  assert.ok(build.indexOf('name: private-preview\n')>generate);
+  for (const fragment of ['validate_preview_receipt','--sbom-format=spdx','--sbom-format=cyclonedx','--ignore-scripts --offline']) {
+    assert.ok(build.includes(fragment),fragment);
+  }
+  const bind=verify.indexOf('result=combined_evidence(');
+  assert.ok(bind>verify.indexOf('gh attestation verify'));
+  assert.ok(bind>verify.indexOf('scripts/verify_sbom_preview.py preview --preview-source-commit'));
+  assert.ok(verify.indexOf('name: preview-provenance-verification')>bind);
+  assert.match(verify,/^\s+combined-preview-evidence\.json$/m);
+  assert.match(verify,/attestations: read/);
+  assert.doesNotMatch(verify,/id-token: write|attestations: write/);
+  assert.equal((workflow.match(/if: github\.ref == 'refs\/heads\/main'/g)||[]).length,3);
+  assert.doesNotMatch(workflow,/^\s*npm (publish|stage publish|stage approve)\b/m);
 });
