@@ -31,6 +31,45 @@ class ReferenceInventoryTests(unittest.TestCase):
         self.assertEqual(result['outside_inventory'],[b])
         self.assertEqual(result['matched_identities'],1)
 
+    def test_wstg_page_inventory_preserves_conflicts_and_no_execution_claim(self):
+        prefix=inv.WSTG_PAGE_PREFIX+'07-Input_Validation_Testing/'
+        a=b'# Format string\n|ID|\n|---|\n|WSTG-INPV-13|\n## Test Objectives\n## How to Test\n'
+        b=b'# Removed\n|WSTG-INPV-13|\nThis content has been removed\n'
+        c=b'# Index\nSee WSTG-INPV-99 in prose.\n'
+        files={prefix+'01-A.md':a,prefix+'02-B.md':b,prefix+'README.md':c}
+        tree={'sha':inv.s.REVISIONS['WSTG'],'truncated':False,'tree':[
+            {'path':path,'type':'blob','sha':inv.s.git_blob(raw)} for path,raw in files.items()]}
+        ref={'standard':'WSTG','id':'WSTG-v42-INPV-13','source_path':prefix+'01-A.md','source_blob_sha':inv.s.git_blob(a)}
+        checklist={'rows':[{'id':ref['id']},{'id':'WSTG-v42-INPV-99'}]}
+        report=inv.wstg_page_inventory(tree,checklist,{'references':{'one':ref}},lambda row:files[row['path']])
+        self.assertEqual(report['page_count'],3)
+        self.assertEqual(report['declared_unique_ids'],1)
+        self.assertEqual(report['pages_without_declared_id'],1)
+        self.assertEqual(report['publisher_duplicate_ids'][ref['id']],[prefix+'01-A.md',prefix+'02-B.md'])
+        self.assertEqual(report['removed_page_paths'],[prefix+'02-B.md'])
+        self.assertEqual(report['checklist_only_ids'],['WSTG-v42-INPV-99'])
+        self.assertTrue(report['rows'][0]['procedure_heading_present'])
+        self.assertTrue(all(row['execution_status']=='NOT_RUN' and row['automation_status']=='NOT_ASSESSED' for row in report['rows']))
+        for bad in ({**tree,'truncated':True},{**tree,'sha':'0'*40},{**tree,'tree':tree['tree']*2}):
+            with self.assertRaises(ValueError):inv.wstg_page_candidates(bad)
+        with self.assertRaises(ValueError):inv.wstg_page_inventory(tree,checklist,{'references':{'one':{**ref,'id':'WSTG-v42-INPV-99'}}},lambda row:files[row['path']])
+        row={'path':prefix+'01-A.md','blob_sha':inv.s.git_blob(a)}
+        with self.assertRaises(ValueError):inv.wstg_page_metadata(row,a+b'changed')
+        ambiguous=a+b'|WSTG-INPV-99|\n'
+        with self.assertRaises(ValueError):inv.wstg_page_metadata({**row,'blob_sha':inv.s.git_blob(ambiguous)},ambiguous)
+
+    def test_wstg_page_paths_include_publisher_subtests_and_root_readme(self):
+        prefix=inv.WSTG_PAGE_PREFIX
+        paths=[prefix+'README.md',prefix+'07-Input_Validation_Testing/05.1-Testing_for_Oracle.md']
+        tree={'sha':inv.s.REVISIONS['WSTG'],'truncated':False,'tree':[
+            {'path':path,'type':'blob','sha':'a'*40} for path in paths]}
+        self.assertEqual({r['path'] for r in inv.wstg_page_candidates(tree)},set(paths))
+        for bad in (prefix+'../outside.md',prefix+'section/../outside.md',
+                    prefix+'section/a..b.md',prefix+'section/a%2fb.md',
+                    prefix+'section/deeper/file.md'):
+            with self.subTest(path=bad),self.assertRaises(ValueError):
+                inv.wstg_page_candidates({**tree,'tree':[{'path':bad,'type':'blob','sha':'a'*40}]})
+
     def test_cwe_unknown_id_and_duplicate_fail(self):
         data={'references':{'CWE:89':{'standard':'CWE','id':'CWE-89'}}}
         row={'id':'CWE-89'}
