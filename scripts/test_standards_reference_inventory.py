@@ -329,3 +329,55 @@ class ReferenceInventoryTests(unittest.TestCase):
         self.assertEqual(unknown['publisher_weakness_ids'],[])
         with self.assertRaises(ValueError):
             meta('MASWE','MASWE-0001',b'---\nid: MASWE-0001\nmappings:\n  masvs-v2: [MASVS-STORAGE-1, MASVS-STORAGE-1]\n---\n')
+
+    def test_masvs_platform_worklist_binds_gap_tools_without_device_claim(self):
+        import copy
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        mapped='MASVS-STORAGE-1'
+        gaps=list(inv.MASVS_GAP_TOOLS)
+        rows=[{'id':mapped,'mapping_status':'PARTIAL','control_ids':['MOB-01'],
+               'path':'controls/'+mapped+'.md','blob_sha':'a'*40}]
+        rows.extend({'id':i,'mapping_status':'UNMAPPED','control_ids':[],'blob_sha':'b'*40} for i in gaps)
+        inventory={'rows':rows,'gap_review':{'gaps':[
+            {'id':i,'source_blob_sha':'b'*40,'disposition':'EXTENSION_REQUIRED',
+             'acceptance_plan':'Authorized review'} for i in gaps]}}
+        data={'references':{'MASVS:'+mapped:{'id':mapped,'standard':'MASVS',
+                 'source_path':rows[0]['path'],'source_blob_sha':'a'*40}},
+              'controls':[{'control_id':'MOB-01','mappings':[{'reference':'MASVS:'+mapped,
+                 'relationship':'PARTIAL_REQUIREMENT','applicability':'MOBILE_WHERE_RELEVANT',
+                 'rationale':'Storage aspect'}]}]}
+        catalog={'controls':[{'id':'MOB-01','playbook':'storage'}]}
+        chain={'weakness_status':'PINNED_ID_PRESENT','masvs':[{'id':mapped,'identity_status':'PINNED_ID_PRESENT'}]}
+        tests=[{'id':'MASTG-TEST-0001','publisher_status':'NOT_DECLARED','platforms':['android'],
+                'publisher_link_chains':[chain]},
+               {'id':'MASTG-TEST-0002','publisher_status':'deprecated','platforms':['ios'],
+                'publisher_link_chains':[chain]}]
+        mastg={'procedure_worklist':{'rows':tests}}
+        with tempfile.TemporaryDirectory() as tmp,patch.dict(inv.MOBILE_EXPECTED_COUNTS,{'MASVS':8,'MASTG':2}):
+            root=Path(tmp)/'plugins/security-guardian/skills/security-guardian'
+            for file in ['references/playbooks/storage.md',*['scripts/'+v for v in inv.MASVS_GAP_TOOLS.values()]]:
+                path=root/file
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_text('PRIVATE_CANARY')
+            contract=root/'tests/test_mobile_cli_contract.py'
+            contract.parent.mkdir()
+            contract.write_text('\n'.join(gaps))
+            result=inv.masvs_platform_worklist(inventory,mastg,data,catalog,Path(tmp))
+            self.assertEqual(result['gap_tools_bound'],7)
+            self.assertEqual(result['relationship_count'],1)
+            row=next(r for r in result['rows'] if r['id']==mapped)
+            self.assertEqual(row['platform_review'][0]['publisher_context_test_ids'],['MASTG-TEST-0001'])
+            self.assertEqual(row['platform_review'][1]['publisher_context_test_ids'],[])
+            self.assertTrue(all(p['device_execution']=='NOT_RUN' for r in result['rows'] for p in r['platform_review']))
+            self.assertEqual(result['runtime'],'NOT_RUN')
+            self.assertNotIn('PRIVATE_CANARY',str(result))
+            bad=copy.deepcopy(inventory)
+            bad['rows'][0]['control_ids']=[]
+            with self.assertRaises(ValueError):inv.masvs_platform_worklist(bad,mastg,data,catalog,Path(tmp))
+            bad=copy.deepcopy(inventory)
+            bad['gap_review']['gaps'].pop()
+            with self.assertRaises(ValueError):inv.masvs_platform_worklist(bad,mastg,data,catalog,Path(tmp))
+            contract.unlink()
+            with self.assertRaises(FileNotFoundError):inv.masvs_platform_worklist(inventory,mastg,data,catalog,Path(tmp))
