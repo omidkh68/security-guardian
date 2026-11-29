@@ -15,11 +15,41 @@ REPO='omidkh68/security-guardian'
 PREDICATE='https://slsa.dev/provenance/v1'
 NEGATIVES=('tampered_artifact','incorrect_source_ref','incorrect_source_digest','incorrect_signer_workflow')
 
+MAX_JSON_DEPTH=64
+
+def reject_constant(value):
+    raise ValueError('Non-JSON numeric constant')
+
 def bounded_json(raw):
-    if not raw or len(raw)>8_000_000:
-        raise ValueError('Invalid evidence size')
+    if not isinstance(raw,bytes) or not raw or len(raw)>8_000_000:
+        raise ValueError('Invalid evidence size or type')
     try:
-        return json.loads(raw,object_pairs_hook=s.unique_object)
+        source=raw.decode('utf-8')
+        # Bound container nesting before parsing, independently of CPython's
+        # recursion limit. Delimiters inside escaped JSON strings do not count.
+        stack=[]
+        in_string=False
+        escaped=False
+        for char in source:
+            if in_string:
+                if escaped:
+                    escaped=False
+                elif char=='\\':
+                    escaped=True
+                elif char=='"':
+                    in_string=False
+            elif char=='"':
+                in_string=True
+            elif char in '[{':
+                stack.append(char)
+                if len(stack)>MAX_JSON_DEPTH:
+                    raise ValueError('Evidence JSON exceeds nesting bound')
+            elif char in ']}':
+                if not stack or stack.pop()!=('[' if char==']' else '{'):
+                    raise ValueError('Mismatched JSON container')
+        if stack or in_string:
+            raise ValueError('Unterminated JSON container or string')
+        return json.loads(source,object_pairs_hook=s.unique_object,parse_constant=reject_constant)
     except (ValueError,RecursionError,UnicodeError):
         raise ValueError('Malformed evidence JSON') from None
 

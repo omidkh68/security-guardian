@@ -74,12 +74,26 @@ class PreviewProvenanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             v.bind_statement(bad,self.digest,self.sha,self.run)
 
+    def test_json_nesting_bound_independent_of_runtime(self):
+        n=v.MAX_JSON_DEPTH
+        raw=b'['*n+b'0'+b']'*n
+        self.assertEqual(v.bounded_json(raw),json.loads(raw))
+        for raw in (b'['*(n+1)+b'0'+b']'*(n+1),
+                    b'{"x":'*(n+1)+b'0'+b'}'*(n+1)):
+            with self.subTest(case=raw[:20]),self.assertRaises(ValueError):
+                v.bounded_json(raw)
+        value={'text':'[{]} '*2000+'escaped " quote and backslash \\','items':[1,2]}
+        self.assertEqual(v.bounded_json(json.dumps(value).encode()),value)
+
     def test_malformed_and_receipt_mutation(self):
         for value in ([],[{}],None,[{'verificationResult':None}]):
             with self.assertRaises(ValueError):
                 v.bind_statement(value,self.digest,self.sha,self.run)
-        for raw in (b'{"a":1,"a":2}',b'{',b'',b'['*2000+b']'*2000):
-            with self.assertRaises(ValueError):v.bounded_json(raw)
+        for raw in (b'{"a":1,"a":2}',b'{',b'',b'['*2000+b']'*2000,
+                    b'{"n":NaN}',b'Infinity',b'-Infinity',b'\xff',b'[{]}',
+                    b'"unterminated',b' '*8_000_001):
+            with self.subTest(case=raw[:40]),self.assertRaises(ValueError):
+                v.bounded_json(raw)
         for k,value in [('sha256','0'*64),('private',False),('smoke','NOT_RUN'),('source_commit','b'*40)]:
             with self.assertRaises(ValueError):
                 v.evidence(json.dumps(self.result()).encode(),json.dumps(dict(self.receipt,**{k:value})).encode(),self.archive,self.sha,self.run)
