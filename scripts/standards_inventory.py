@@ -308,7 +308,7 @@ def full_mobile_metadata(name,row,raw):
         raise ValueError('Mobile front matter exceeds bound')
     fields={}
     for line in lines[1:end]:
-        match=re.fullmatch(r'(id|platform|status|type):\s*(.*)',line)
+        match=re.fullmatch(r'(id|platform|status|type|weakness):\s*(.*)',line)
         if not match:continue
         key,value=match.groups()
         if key in fields:raise ValueError('Duplicate mobile metadata field')
@@ -341,7 +341,44 @@ def full_mobile_metadata(name,row,raw):
         if set(parsed)<=allowed:
             tags=parsed
             type_status='DECLARED'
-    return {**base,'identity_status':'DECLARED_MATCHED' if 'id' in fields else 'PATH_ONLY',
+    publisher_links={}
+    if name=='MASTG':
+        weakness=fields.get('weakness')
+        weak_ids=[]
+        link_status='NOT_DECLARED' if weakness is None else 'UNSUPPORTED_SYNTAX'
+        if weakness is not None and re.fullmatch(r'MASWE-\d{4}',weakness):
+            weak_ids=[weakness]
+            link_status='DECLARED'
+        elif weakness is not None and re.fullmatch(r'\[MASWE-\d{4}(?:,\s*MASWE-\d{4})*\]',weakness):
+            weak_ids=[v.strip() for v in weakness[1:-1].split(',')]
+            if len(set(weak_ids))!=len(weak_ids):raise ValueError('Duplicate publisher weakness')
+            link_status='DECLARED'
+        publisher_links={'publisher_weakness_ids':weak_ids,'weakness_link_status':link_status}
+    elif name=='MASWE':
+        # Only an explicit inline masvs-v2 field in the top-level mappings block.
+        mapping=False
+        seen=False
+        control_ids=[]
+        status_link='NOT_DECLARED'
+        for line in lines[1:end]:
+            if re.fullmatch(r'mappings:\s*',line):
+                if seen:raise ValueError('Duplicate publisher mappings block')
+                seen=True
+                mapping=True
+                continue
+            if line and not line[0].isspace() and not line.startswith('#'):
+                mapping=False
+            match=re.fullmatch(r'  masvs-v2:\s*(.*)',line) if mapping else None
+            if match:
+                if status_link!='NOT_DECLARED':raise ValueError('Duplicate publisher MASVS links')
+                value=match.group(1)
+                status_link='UNSUPPORTED_SYNTAX'
+                if re.fullmatch(r'\[MASVS-[A-Z]+-\d+(?:,\s*MASVS-[A-Z]+-\d+)*\]',value):
+                    control_ids=[v.strip() for v in value[1:-1].split(',')]
+                    if len(set(control_ids))!=len(control_ids):raise ValueError('Duplicate publisher MASVS ID')
+                    status_link='DECLARED'
+        publisher_links={'publisher_masvs_ids':control_ids,'masvs_link_status':status_link}
+    return {**base,**publisher_links,'identity_status':'DECLARED_MATCHED' if 'id' in fields else 'PATH_ONLY',
             'metadata_status':'INSPECTED_NOT_ADJUDICATED','publisher_platforms':platforms,
             'platform_status':platform_status,'publisher_status':status,
             'publisher_type_tags':tags,'type_status':type_status,
@@ -503,6 +540,52 @@ def wstg_procedure_worklist(inventory,crosswalk,catalog,repo_root):
             'relationship_count':sum(len(r['control_procedures']) for r in output),
             'independent_review':'NOT_RUN','runtime':'NOT_RUN'}
 
+def mastg_procedure_worklist(mastg,maswe,masvs):
+    """Use only explicit pinned publisher links; retain unsupported/missing links."""
+    from collections import Counter
+    weakness={r['id']:r for r in maswe['rows']}
+    controls={r['id'] for r in masvs['rows']}
+    rows=mastg['rows']
+    if (len(rows)!=MOBILE_EXPECTED_COUNTS['MASTG']
+        or len({r['id'] for r in rows})!=len(rows)
+        or len(weakness)!=MOBILE_EXPECTED_COUNTS['MASWE']
+        or len(controls)!=MOBILE_EXPECTED_COUNTS['MASVS']):
+        raise ValueError('Incomplete mobile worklist identity inventory')
+    result=[]
+    for row in rows:
+        m=row['full_publisher_metadata']
+        platforms=m['publisher_platforms']
+        tags=m['publisher_type_tags']
+        state=m['publisher_status']
+        if state in ('deprecated','placeholder'):
+            disposition='NON_CURRENT_OR_PLACEHOLDER'
+        elif not row['control_ids']:
+            disposition='UNSUPPORTED_UNMAPPED'
+        else:
+            disposition='MANUAL_PROCEDURE_REVIEW_REQUIRED'
+        # Method tags do not certify automation. Preserve unknown methods.
+        mode=('MANUAL_TAG_DECLARED' if 'manual' in tags else
+              'METHOD_TAGS_DECLARED_AUTOMATION_UNKNOWN' if tags else 'METHOD_NOT_DECLARED_OR_UNSUPPORTED')
+        chains=[]
+        for ident in m.get('publisher_weakness_ids',[]):
+            target=weakness.get(ident)
+            w=target['full_publisher_metadata'] if target else {}
+            ids=w.get('publisher_masvs_ids',[])
+            chains.append({'weakness_id':ident,
+                           'weakness_status':'PINNED_ID_PRESENT' if target else 'OUTSIDE_PINNED_INVENTORY',
+                           'masvs_link_status':w.get('masvs_link_status','NOT_DECLARED'),
+                           'masvs':[{'id':cid,'identity_status':'PINNED_ID_PRESENT' if cid in controls else 'OUTSIDE_PINNED_INVENTORY'} for cid in ids]})
+        result.append({'id':row['id'],'platforms':platforms,'publisher_status':state,
+                       'method_tags':tags,'method_review':mode,'review_disposition':disposition,
+                       'mapping_status':row['mapping_status'],'control_ids':row['control_ids'],
+                       'weakness_link_status':m.get('weakness_link_status','NOT_DECLARED'),
+                       'publisher_link_chains':chains,'project_applicability':'NOT_ASSESSED',
+                       'automation_status':'NOT_ASSESSED','execution_status':'NOT_RUN',
+                       'independent_review':'NOT_RUN'})
+    return {'rows':result,'disposition_counts':dict(sorted(Counter(x['review_disposition'] for x in result).items())),
+            'method_counts':dict(sorted(Counter(x['method_review'] for x in result).items())),
+            'publisher_links_are_transitive_context_only':True,'runtime':'NOT_RUN','independent_review':'NOT_RUN'}
+
 def main():
     data=s.load()
     out={}
@@ -530,6 +613,7 @@ def main():
     for name,repo in REPOS.items():
         annotate_full_mobile(name,out[name],data,lambda row:fetch(
             'https://raw.githubusercontent.com/OWASP/'+repo+'/'+s.REVISIONS[name]+'/'+row['path'],1_000_000))
+    out['MASTG']['procedure_worklist']=mastg_procedure_worklist(out['MASTG'],out['MASWE'],out['MASVS'])
     import hashlib
     out['CWE']['source_xml_sha256']=hashlib.sha256(raw).hexdigest()
     print(json.dumps({'schema_version':1,'kind':'STANDARD_IDENTITY_INVENTORIES','standards':out,

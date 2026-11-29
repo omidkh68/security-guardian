@@ -152,6 +152,53 @@ def asvs_review_evidence(report, source_commit):
             'runtime':'NOT_RUN'}
 
 
+def asvs_relationship_worklist(report,crosswalk,catalog,repo_root):
+    """Bind every existing advisory link to its rationale and handbook procedure."""
+    import re
+    controls={c['id']:c for c in catalog['controls']}
+    if len(controls)!=len(catalog['controls']):
+        raise ValueError('Duplicate handbook control')
+    if report['crosswalk_version']!=crosswalk['crosswalk_version']:
+        raise ValueError('ASVS crosswalk edition drift')
+    links=defaultdict(dict)
+    for control in crosswalk['controls']:
+        for mapping in control['mappings']:
+            if not mapping['reference'].startswith('ASVS:'):continue
+            ident=mapping['reference'].split(':',1)[1]
+            cid=control['control_id']
+            if cid in links[ident] or mapping['relationship']!='PARTIAL_REQUIREMENT':
+                raise ValueError('Invalid ASVS relationship')
+            rationale=mapping['rationale']
+            if (not isinstance(rationale,str) or not rationale.strip() or len(rationale)>2000
+                or mapping['applicability']!='WEB_OR_API_WHERE_RELEVANT'):
+                raise ValueError('Invalid ASVS rationale/applicability')
+            book=controls[cid]
+            if not re.fullmatch(r'[a-z0-9-]+',book['playbook']):
+                raise ValueError('Invalid handbook playbook')
+            path='plugins/security-guardian/skills/security-guardian/references/playbooks/'+book['playbook']+'.md'
+            if not (repo_root/path).is_file():
+                raise ValueError('Missing handbook playbook')
+            links[ident][cid]={'control_id':cid,'relationship':'PARTIAL_REQUIREMENT',
+                               'rationale':rationale,'applicability_hint':mapping['applicability'],
+                               'playbook':path,'verification':'NOT_VERIFIED'}
+    rows=report['requirements']
+    ids={r['requirement_id'] for r in rows}
+    if len(ids)!=len(rows) or not set(links)<=ids:
+        raise ValueError('Incomplete ASVS relationship inventory')
+    result=[]
+    for row in rows:
+        ident=row['requirement_id']
+        related=links.get(ident,{})
+        expected=[(m['control_id'],m['relationship']) for m in row['controls']]
+        if (sorted(expected)!=sorted((cid,'PARTIAL_REQUIREMENT') for cid in related)
+            or row['mapping_status']!=('PARTIAL' if related else 'UNMAPPED')):
+            raise ValueError('ASVS relationship inventory drift')
+        result.append({'requirement_id':ident,'mapping_status':row['mapping_status'],
+                       'relationships':[related[k] for k in sorted(related)],
+                       'project_applicability':'NOT_ASSESSED','verification':'NOT_VERIFIED'})
+    return {'rows':result,'relationship_count':sum(len(r['relationships']) for r in result),
+            'semantic_review':'NOT_RUN','independent_review':'NOT_RUN','runtime':'NOT_RUN'}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--source-dir',type=Path)
@@ -192,6 +239,9 @@ def main():
         result['asvs_inventory_totals']=report['totals']
         if a.asvs_review_evidence_output:
             evidence=asvs_review_evidence(report,a.source_commit)
+            root=Path(__file__).resolve().parents[1]
+            catalog=json.loads((root/'plugins/security-guardian/skills/security-guardian/references/controls.json').read_bytes(),object_pairs_hook=s.unique_object)
+            evidence['relationship_worklist']=asvs_relationship_worklist(report,data,catalog,root)
             with a.asvs_review_evidence_output.open('x',encoding='utf-8') as h:
                 json.dump(evidence,h,indent=2,sort_keys=True)
                 h.write('\n')
