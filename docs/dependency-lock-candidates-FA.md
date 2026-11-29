@@ -31,3 +31,7 @@ Artifact شماره 15239106793 از Run 46085947291 دانلود و SHA-256 ه�
 ## کاندیدای Lock ابزارهای npm در CI (#159)
 
 چهار گروه جدا (TypeScript 5.9.3، Mermaid 11.17.2/Puppeteer Core 24.31.0 و Manifestهای موجود Angular SSR و Nest HTTP) Lock نسخه ۳ npm را فقط برای بازبینی و بدون Lifecycle Script ایجاد می‌کنند. هر ردیف غیرریشه باید نسخه دقیق، Tarball متعارف HTTPS رجیستری npm و Integrity SHA-512 داشته باشد؛ نسخه مستقیم و هویت ریشه تطبیق داده می‌شوند. npm ci --ignore-scripts نصب را بر اساس کاندیدا بررسی می‌کند و سپس تست‌های موجود Parser، نمودار و Fixture واقعی اجرا می‌شوند. شاهد فقط Manifest عمومی Fixture، Lock و Inventory هش است. پیش از Commit هر Lock یا جایگزینی نصب CI، Artifact واقعی بازبینی شود. وابستگی Production، Lock ابزار Native Agent، امضای ناشر، پذیرش نهایی یا بهبود امتیاز Scorecard ادعا نمی‌شود.
+
+### پذیرش Lock ابزارهای npm — دسته اول (2026-11-29)
+
+هر ۱۴ Check مربوط به #243 موفق شد. چهار ZIP کاندیدا (15308852598، 15308827649، 15308783784، 15308573107) دانلود و هش ZIP، Manifest و Lock و هر ۳۱۳ ردیف با Receipt تطبیق داده شدند. این دسته Lock دقیق Angular SSR (۸ ردیف) و TypeScript (۱ ردیف) را به کار می‌گیرد؛ سه نصب موجود CI با npm ci، Script غیرفعال، Registry صریح و تطبیق بایت انجام می‌شوند. هش Lockها تست می‌شود. Mermaid (۱۹۴ ردیف) و Nest HTTP (۱۱۰ ردیف، یک Lifecycle Script اعلام‌شده که در CI کاندیدا اجرا نشد) در سطح Receipt بررسی شده‌اند ولی انتقال دقیق Lock و بازبینی Advisory آنها باقی است. نسخه پکیج، وابستگی Production یا پلتفرم پشتیبانی‌شده تغییر نکرده است. Integrity رجیستری امضای ناشر یا حکم نبود آسیب‌پذیری نیست. CI تازه لازم است.
