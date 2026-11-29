@@ -50,7 +50,11 @@ jobs:
       - name: Validate and test release
         run: |
           python scripts/validate_package.py
-          python -m pip install -r requirements-pdf.txt
+          test "$(uname -m)" = x86_64
+          test "$(python -c 'import sys; print(str(sys.version_info.major)+str(sys.version_info.minor))')" = 312
+          python -m unittest discover -s scripts -p test_dependency_lock_candidate.py -v
+          python -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --no-deps --require-hashes -r scripts/requirements-pdf-linux-py312.lock
+          python -m pip check
           python -m unittest discover -s plugins/security-guardian/skills/security-guardian/tests -v
           npm test
           node --test tests/npm-artifact-evidence.test.mjs tests/release-gate.test.mjs tests/registry-artifact.test.mjs
@@ -92,7 +96,8 @@ jobs:
           )
           python -m venv "$RUNNER_TEMP/sg-release-sbom"
           PY="$RUNNER_TEMP/sg-release-sbom/bin/python"
-          "$PY" -m pip install 'jsonschema==4.25.1'
+          "$PY" -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --no-deps --require-hashes -r scripts/requirements-standards-linux-py312.lock
+          "$PY" -m pip check
           "$PY" -m unittest discover -s scripts -p test_sbom_preview.py -v
           "$PY" scripts/verify_sbom_preview.py "$dir" --release-version "$version" --source-commit "$GITHUB_SHA" > "$dir/sbom-evidence.json"
           cmp "${packages[0]}" "$dir/preview.tgz"
