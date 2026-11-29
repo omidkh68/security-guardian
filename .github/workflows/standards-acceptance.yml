@@ -12,6 +12,9 @@ on:
       - 'scripts/test_dependency_lock_candidate.py'
       - 'scripts/verify_scorecard_evidence.py'
       - 'scripts/test_scorecard_evidence.py'
+      - 'scripts/verify_preview_provenance.py'
+      - 'scripts/test_preview_provenance.py'
+      - '.github/workflows/private-preview-provenance.yml'
       - 'scripts/compare_first_cvss.py'
       - 'scripts/verify_sbom_preview.py'
       - 'scripts/test_sbom_preview.py'
@@ -42,6 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m unittest discover -s scripts -p test_standards_reference_inventory.py -v
+          python -m unittest discover -s scripts -p test_preview_provenance.py -v
           python scripts/standards_inventory.py > "$RUNNER_TEMP/standards-inventory.json"
           python - "$RUNNER_TEMP/standards-inventory.json" <<'PY'
           import json,sys
