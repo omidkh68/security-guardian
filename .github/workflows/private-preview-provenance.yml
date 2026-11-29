@@ -6,6 +6,8 @@ on:
       - '.github/workflows/private-preview-provenance.yml'
       - 'scripts/verify_slsa_sources.py'
       - 'scripts/test_slsa_sources.py'
+      - 'scripts/verify_preview_provenance.py'
+      - 'scripts/test_preview_provenance.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -83,6 +85,13 @@ jobs:
       contents: read
       attestations: read
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s scripts -p test_preview_provenance.py -v
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: private-preview
@@ -116,34 +125,19 @@ jobs:
             echo "ERROR: incorrect signer workflow accepted" >&2; exit 1
           fi
           echo "Tampered artifact, incorrect source ref/digest and incorrect signer workflow rejected"
+          python scripts/verify_preview_provenance.py --verification verification.json --preview preview/preview.tgz --receipt preview/tested-artifact.json --source-commit "$SHA" --run-id "$GITHUB_RUN_ID" --output statement-binding.json
+          # Only this fail-fast workflow can record the preceding actual gh checks.
           python - <<'PY'
-          import hashlib,json,os
+          import json
           from pathlib import Path
-          raw=Path('verification.json').read_bytes()
-          result=json.loads(raw)
-          if not isinstance(result,list) or not result:
-              raise ValueError('Missing successful verification result')
-          artifact=Path('preview/preview.tgz')
-          digest=hashlib.sha256(artifact.read_bytes()).hexdigest()
-          receipt_raw=Path('preview/tested-artifact.json').read_bytes()
-          receipt=json.loads(receipt_raw)
-          if (receipt.get('kind')!='TESTED_NPM_ARTIFACT' or receipt.get('private') is not True
-              or receipt.get('package')!='@omidkh68/security-guardian'
-              or receipt.get('source_commit')!=os.environ['SHA']
-              or receipt.get('sha256')!=digest or receipt.get('bytes')!=artifact.stat().st_size):
-              raise ValueError('Tested artifact receipt does not bind verified preview')
-          evidence={'schema_version':1,'kind':'PRIVATE_PREVIEW_PROVENANCE_VERIFICATION',
-                    'repository':os.environ['REPO'],'source_commit':os.environ['SHA'],
-                    'source_ref':'refs/heads/main','workflow_run_id':os.environ['GITHUB_RUN_ID'],
-                    'artifact_sha256':digest,
-                    'verification_sha256':hashlib.sha256(raw).hexdigest(),
-                    'tested_artifact_receipt_sha256':hashlib.sha256(receipt_raw).hexdigest(),
-                    'verification':'GH_ATTESTATION_VERIFY_SUCCEEDED',
-                    'negative_controls':{'tampered_artifact':'REJECTED','incorrect_source_ref':'REJECTED',
-                                         'incorrect_source_digest':'REJECTED','incorrect_signer_workflow':'REJECTED'},
-                    'slsa_level':'NOT_ASSESSED','publication':'NOT_PERFORMED'}
-          Path('verification-evidence.json').write_text(json.dumps(evidence,indent=2,sort_keys=True))
-          print(json.dumps(evidence,sort_keys=True))
+          data=json.loads(Path('statement-binding.json').read_bytes())
+          if data['statement_binding']!='MATCHED':
+              raise ValueError('Missing statement binding')
+          data['verification']='GH_ATTESTATION_VERIFY_SUCCEEDED'
+          data['negative_controls']={key:'REJECTED' for key in data['negative_controls']}
+          with Path('verification-evidence.json').open('x',encoding='utf-8') as h:
+              json.dump(data,h,indent=2,sort_keys=True)
+          print(json.dumps(data,sort_keys=True))
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -151,6 +145,7 @@ jobs:
           path: |
             verification.json
             verification-evidence.json
+            statement-binding.json
             preview/tested-artifact.json
           if-no-files-found: error
           retention-days: 7
