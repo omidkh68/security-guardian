@@ -139,6 +139,25 @@ class ReferenceInventoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             inv.full_mobile_metadata('MASTG',{**rows[1],'blob_sha':inv.s.git_blob(bad)},bad)
 
+    def test_mastg_pinned_extended_metadata_vocabulary(self):
+        for platform,tags in [('network','dynamic, network'),('android','dynamic, logs'),
+                              ('ios','static, developer'),('android','static, config, code, manual'),
+                              ('ios','static, package, manual')]:
+            raw=('---\nid: MASTG-TEST-0236\nplatform: '+platform+'\ntype: ['+tags+']\n---\n').encode()
+            row={'id':'MASTG-TEST-0236','blob_sha':inv.s.git_blob(raw)}
+            meta=inv.full_mobile_metadata('MASTG',row,raw)
+            self.assertEqual(meta['publisher_platforms'],[platform])
+            self.assertEqual(meta['publisher_type_tags'],tags.split(', '))
+            self.assertEqual(meta['platform_status'],'DECLARED')
+            self.assertEqual(meta['type_status'],'DECLARED')
+            self.assertEqual(meta['execution_status'],'NOT_RUN')
+            self.assertEqual(meta['automation_status'],'NOT_ASSESSED')
+            self.assertEqual(meta['project_applicability'],'NOT_ASSESSED')
+        raw=b'---\nid: MASWE-0001\nplatform: network\ntype: [static, developer]\n---\n'
+        meta=inv.full_mobile_metadata('MASWE',{'id':'MASWE-0001','blob_sha':inv.s.git_blob(raw)},raw)
+        self.assertEqual(meta['platform_status'],'UNSUPPORTED_SYNTAX')
+        self.assertEqual(meta['type_status'],'UNSUPPORTED_SYNTAX')
+
     def test_full_masvs_and_maswe_metadata_are_not_verification(self):
         raw=b'# MASVS-AUTH-2\n\n## Control\nPRIVATE_CANARY\n## Description\n'
         row={'id':'MASVS-AUTH-2','blob_sha':inv.s.git_blob(raw)}
