@@ -15,6 +15,8 @@ on:
       - 'scripts/compare_first_cvss.py'
       - 'scripts/verify_sbom_preview.py'
       - 'scripts/test_sbom_preview.py'
+      - 'scripts/verify-npm-package.mjs'
+      - 'scripts/npm-artifact-evidence.mjs'
       - 'plugins/security-guardian/skills/security-guardian/**'
       - 'package.json'
   workflow_dispatch:
@@ -77,17 +79,24 @@ jobs:
           set -euo pipefail
           dir="$RUNNER_TEMP/sg-preview"
           mkdir -p "$dir"
-          npm pack --ignore-scripts --pack-destination "$dir" --json > "$dir/pack.json"
-          file="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))[0]["filename"])' "$dir/pack.json")"
-          mv "$dir/$file" "$dir/preview.tgz"
-          # Validate every member and private manifest before extraction.
-          python - "$dir/preview.tgz" <<'PY'
-          import sys
+          tested="$RUNNER_TEMP/sg-standards-tested"
+          node scripts/verify-npm-package.mjs --artifact-dir "$tested"
+          (cd "$tested" && sha256sum --check SHA256SUMS)
+          shopt -s nullglob
+          packages=("$tested"/*.tgz)
+          test "${#packages[@]}" -eq 1
+          cp "${packages[0]}" "$dir/preview.tgz"
+          cp "$tested/tested-artifact.json" "$dir/tested-artifact.json"
+          # Validate every member and exact private receipt before extraction.
+          python - "$dir" "$GITHUB_SHA" <<'PY'
+          import json,sys
+          from pathlib import Path
           sys.path.insert(0,'scripts')
-          from verify_sbom_preview import archive_inventory
-          manifest, inventory=archive_inventory(sys.argv[1])
-          if manifest.get('name')!='@omidkh68/security-guardian' or manifest.get('private') is not True:
-              raise ValueError('Expected canonical private preview')
+          from verify_sbom_preview import archive_inventory,validate_preview_receipt
+          folder=Path(sys.argv[1])
+          archive=folder/'preview.tgz'
+          manifest, inventory=archive_inventory(archive)
+          validate_preview_receipt(json.loads((folder/'tested-artifact.json').read_text()),archive,manifest,sys.argv[2])
           print('Validated archive members before extraction:',inventory['file_count'])
           PY
           tar -xzf "$dir/preview.tgz" -C "$dir"
@@ -98,7 +107,8 @@ jobs:
             npm sbom --package-lock-only --sbom-format=cyclonedx > "$dir/cyclonedx-sbom.json"
           )
           "$RUNNER_TEMP/sg-standards/bin/python" -m unittest discover -s scripts -p test_sbom_preview.py -v
-          "$RUNNER_TEMP/sg-standards/bin/python" scripts/verify_sbom_preview.py "$dir" | tee "$dir/sbom-evidence.json"
+          "$RUNNER_TEMP/sg-standards/bin/python" scripts/verify_sbom_preview.py "$dir" --preview-source-commit "$GITHUB_SHA" | tee "$dir/sbom-evidence.json"
+          cmp "${packages[0]}" "$dir/preview.tgz"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: standards-preview-evidence
@@ -106,6 +116,7 @@ jobs:
             ${{ runner.temp }}/standards-inventory.json
             ${{ runner.temp }}/cvss-reference-evidence.json
             ${{ runner.temp }}/sg-preview/preview.tgz
+            ${{ runner.temp }}/sg-preview/tested-artifact.json
             ${{ runner.temp }}/sg-preview/spdx-sbom.json
             ${{ runner.temp }}/sg-preview/cyclonedx-sbom.json
             ${{ runner.temp }}/sg-preview/sbom-evidence.json

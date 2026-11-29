@@ -5,7 +5,7 @@ from pathlib import Path
 import tarfile
 import tempfile
 import unittest
-from verify_sbom_preview import archive_inventory, validate_manifest, validate_release_receipt, validate_sbom_identity
+from verify_sbom_preview import archive_inventory, validate_manifest, validate_release_receipt, validate_preview_receipt, validate_sbom_identity
 
 
 class PreviewInventoryTests(unittest.TestCase):
@@ -76,6 +76,34 @@ class PreviewInventoryTests(unittest.TestCase):
             validate_manifest(dict(actual,private=True))
             with self.assertRaises(ValueError):
                 validate_manifest(dict(actual,version='1.2.1'),'1.2.1')
+
+    def test_preview_receipt_exact_bytes_and_scope(self):
+        import hashlib
+        manifest={'name':'@omidkh68/security-guardian','version':'1.2.1','private':True}
+        commit='a'*40
+        with tempfile.TemporaryDirectory() as tmp:
+            archive=self.make(tmp,[('package/package.json',json.dumps(manifest).encode(),tarfile.REGTYPE)])
+            actual,_=archive_inventory(archive)
+            receipt={'schema_version':1,'kind':'TESTED_NPM_ARTIFACT','package':manifest['name'],
+                     'version':'1.2.1','private':True,'source_commit':commit,
+                     'tarball':'omidkh68-security-guardian-1.2.1.tgz',
+                     'bytes':archive.stat().st_size,'sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),
+                     'smoke':'OFFLINE_INSTALL_UPGRADE_RECOVERY_DISCOVERY_PARTIAL_REPORT',
+                     'native_agent_verification':'NOT_RUN','registry_publication':'NOT_PERFORMED'}
+            validate_preview_receipt(receipt,archive,actual,commit)
+            for key,value in [('schema_version',True),('private',False),('source_commit','b'*40),
+                              ('version','1.3.0'),('tarball','other.tgz'),('sha256','0'*64),
+                              ('bytes',0),('smoke','NOT_RUN'),('registry_publication','PUBLISHED'),
+                              ('native_agent_verification','PASS'),('package','other'),('kind','other')]:
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    validate_preview_receipt(dict(receipt,**{key:value}),archive,actual,commit)
+            with self.assertRaises(ValueError):
+                validate_preview_receipt(receipt,archive,dict(actual,private=False),commit)
+            with self.assertRaises(ValueError):
+                validate_preview_receipt(receipt,archive,actual,'invalid')
+            archive.write_bytes(archive.read_bytes()+b'tampered')
+            with self.assertRaises(ValueError):
+                validate_preview_receipt(receipt,archive,actual,commit)
 
     def test_sbom_semantic_identity_and_graph(self):
         import copy

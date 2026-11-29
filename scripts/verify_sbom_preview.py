@@ -76,6 +76,24 @@ def validate_manifest(manifest, release_version=None):
             raise ValueError('Expected dual-use declaration')
 
 
+def validate_preview_receipt(receipt, archive, manifest, source_commit):
+    """Bind private SBOM evidence to the exact smoke-tested preview, not a repack."""
+    validate_manifest(manifest)
+    if not isinstance(source_commit,str) or not re.fullmatch(r'[0-9a-f]{40}',source_commit):
+        raise ValueError('Invalid preview source commit')
+    expected={
+        'schema_version':1,'kind':'TESTED_NPM_ARTIFACT','package':manifest['name'],
+        'version':manifest['version'],'private':True,'source_commit':source_commit,
+        'tarball':'omidkh68-security-guardian-'+manifest['version']+'.tgz',
+        'sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),
+        'bytes':archive.stat().st_size,
+        'smoke':'OFFLINE_INSTALL_UPGRADE_RECOVERY_DISCOVERY_PARTIAL_REPORT',
+        'native_agent_verification':'NOT_RUN','registry_publication':'NOT_PERFORMED',
+    }
+    if not isinstance(receipt,dict) or any(type(receipt.get(k)) is not type(v) or receipt.get(k)!=v for k,v in expected.items()):
+        raise ValueError('Tested private preview receipt mismatch')
+
+
 def validate_release_receipt(receipt, archive, manifest, inventory, version, source_commit):
     validate_manifest(manifest,version)
     if not re.fullmatch(r'[0-9a-f]{40}',source_commit):
@@ -132,9 +150,12 @@ def main():
     parser.add_argument('folder',type=Path)
     parser.add_argument('--release-version')
     parser.add_argument('--source-commit')
+    parser.add_argument('--preview-source-commit')
     args=parser.parse_args()
     if (args.release_version is None)!=(args.source_commit is None):
         parser.error('release version and source commit must be supplied together')
+    if args.preview_source_commit is not None and args.release_version is not None:
+        parser.error('preview and release modes are mutually exclusive')
     folder=args.folder
     archive=folder/'preview.tgz'
     manifest,inventory=archive_inventory(archive)
@@ -142,6 +163,9 @@ def main():
     if args.release_version is not None:
         receipt=json.loads((folder/'tested-artifact.json').read_text(),object_pairs_hook=s.unique_object)
         validate_release_receipt(receipt,archive,manifest,inventory,args.release_version,args.source_commit)
+    if args.preview_source_commit is not None:
+        receipt=json.loads((folder/'tested-artifact.json').read_text(),object_pairs_hook=s.unique_object)
+        validate_preview_receipt(receipt,archive,manifest,args.preview_source_commit)
     name,version=manifest['name'],manifest['version']
     schemas={}
     for filename,(url,blob) in SCHEMAS.items():
@@ -163,7 +187,8 @@ def main():
     jsonschema.Draft7Validator(schemas['bom-1.5.schema.json'],registry=registry).validate(cdx)
     identity=validate_sbom_identity(manifest,spdx,cdx)
     print(json.dumps({'kind':'PRIVATE_PREVIEW_SBOM_EVIDENCE' if args.release_version is None else 'TESTED_RELEASE_SBOM_EVIDENCE','package':name,'version':version,
-                      'source_commit':args.source_commit,
+                      'source_commit':args.source_commit or args.preview_source_commit,
+                      'tested_artifact_receipt_sha256':hashlib.sha256((folder/'tested-artifact.json').read_bytes()).hexdigest() if args.source_commit or args.preview_source_commit else None,
                       'tarball_sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),
                       'spdx_sha256':hashlib.sha256((folder/'spdx-sbom.json').read_bytes()).hexdigest(),
                       'cyclonedx_sha256':hashlib.sha256((folder/'cyclonedx-sbom.json').read_bytes()).hexdigest(),
