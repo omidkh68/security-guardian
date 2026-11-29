@@ -318,7 +318,7 @@ def full_mobile_metadata(name,row,raw):
     platform=fields.get('platform')
     platforms=[]
     platform_status='NOT_DECLARED' if platform is None else 'UNSUPPORTED_SYNTAX'
-    if platform in ('android','ios'):
+    if platform in ('android','ios') or (name=='MASTG' and platform=='network'):
         platforms=[platform]
     elif platform is not None and re.fullmatch(r'\[(?:android|ios)(?:,\s*(?:android|ios))*\]',platform):
         platforms=[v.strip() for v in platform[1:-1].split(',')]
@@ -336,6 +336,8 @@ def full_mobile_metadata(name,row,raw):
         if len(parsed)!=len(set(parsed)):
             raise ValueError('Duplicate mobile method tag')
         allowed={'static','dynamic','code','hooks','network','filesystem','manual'}
+        if name=='MASTG':
+            allowed.update({'logs','developer','config','package'})
         if set(parsed)<=allowed:
             tags=parsed
             type_status='DECLARED'

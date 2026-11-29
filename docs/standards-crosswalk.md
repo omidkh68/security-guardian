@@ -218,3 +218,7 @@ flowchart LR
  D --> F[Separate authorized device and semantic review]
  E --> F
 ```
+
+### Pinned MASTG metadata vocabulary review (2026-11-29)
+
+Downloaded Standards artifact 15307122503, SHA-256 `ba88acc7521819d75f8c3622a72f630defb705298f8b444da5c2a548057f33d1`, matched GitHub metadata. All 394 mobile rows have full metadata records. MASTG initially reported 92 legacy path-only IDs (all declared status counts: 92 deprecated, 14 placeholder, 186 not declared), two unsupported platform fields and 16 unsupported type fields. All 18 affected pinned publisher pages were individually read at revision `990472dbcffe126f5556045d60270c4ffdfdde72`. The two network-platform declarations are MASTG-TEST-0236 and 0244. The observed additional method vocabulary is `logs`, `developer`, `config`, `package` (IDs 0263, 0274, 0275, 0296, 0355, 0357, 0359, 0360, 0362, 0364, 0365, 0366, 0369, 0391, 0393, 0399). The parser now accepts those explicit MASTG-only values without inferring Android/iOS applicability or automation. Unknown future syntax remains visible. Fresh CI required; no procedure execution or independent semantic approval claimed.
