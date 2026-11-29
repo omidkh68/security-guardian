@@ -19,3 +19,7 @@ Artifact شماره 15239106793 از Run 46085947291 دانلود و SHA-256 ه�
 ### پیشنهاد فعال‌سازی Lock استانداردها
 
 از اجرای #7 و Artifact 15266820856، هش ZIP و Lock و برابری فهرست ۲۵ Wheel با رسید رجیستری بررسی شد. فقط همان Lock با SHA-256 b519758f80ff327b116a2deb19e77b8d33f64fce9f94bc1cc96a90ded87609cb برای CI استانداردها روی Linux x86_64 CPython 3.12 پیشنهاد می‌شود؛ نصب فقط Wheel با --require-hashes و بدون حل وابستگی و سپس pip check. تست‌های SARIF/CVSS/SBOM حفظ شده‌اند. وابستگی Runtime، اعتبارسنجی مستقل امضای ناشر، پوشش سایر پلتفرم‌ها یا افزایش Scorecard ادعا نمی‌شود. CI و ادغام باقی است.
+
+## کاندیدای Hash Lock تست‌های PDF و انتشار (#159)
+
+در Jobهای موفق Python 3.10/3.12/3.13 از [اجرای 46253959297](https://github.com/omidkh68/security-guardian/actions/runs/46253959297)، reportlab 4.5.1، pypdf 6.21.4 و charset-normalizer 3.5.3 نصب شدند؛ Pillow 12.3.0 و typing_extensions 4.16.0 روی Python 3.10 و Pillow 13.0.0 روی 3.12/3.13. Matrix جدید فقط برای بازبینی، Wheelهای دقیق هر Interpreter روی Linux x86_64 را دریافت، نام فایل/نسخه/هش و وضعیت non-yanked را با JSON رسمی PyPI تطبیق، کاندیدا را آفلاین با Hash Check و pip check در venv تازه نصب و تست‌های موجود PDF را اجرا می‌کند. تطبیق Registry به معنی Promote نیست. نیازمندی عمومی و نصب CI/Release تا بازبینی Artifact واقعی و پذیرش Lock جداگانه بدون تغییر است. هدف رفع دو هشدار واقعی pip در Scorecard است؛ بهبود امتیاز، تأیید مستقل امضا یا Lock سایر پلتفرم‌ها ادعا نمی‌شود.

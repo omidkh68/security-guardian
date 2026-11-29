@@ -7,6 +7,8 @@ on:
       - 'scripts/test_dependency_lock_candidate.py'
       - 'scripts/requirements-framework-fixture.txt'
       - 'scripts/requirements-standards-candidate.txt'
+      - 'scripts/requirements-pdf-py310-candidate.txt'
+      - 'scripts/requirements-pdf-py312-py313-candidate.txt'
   workflow_dispatch:
 permissions:
   contents: read
@@ -82,5 +84,56 @@ jobs:
         with:
           name: python-standards-lock-candidate
           path: ${{ runner.temp }}/sg-standards-lock-candidate/
+          if-no-files-found: error
+          retention-days: 7
+
+  python-pdf-candidate:
+    name: PDF hash candidate (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python-version: '3.10'
+            manifest: scripts/requirements-pdf-py310-candidate.txt
+            label: py310
+          - python-version: '3.12'
+            manifest: scripts/requirements-pdf-py312-py313-candidate.txt
+            label: py312
+          - python-version: '3.13'
+            manifest: scripts/requirements-pdf-py312-py313-candidate.txt
+            label: py313
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '${{ matrix.python-version }}'
+      - name: Generate review-only PDF wheel hash candidate and compare PyPI
+        env:
+          MANIFEST: ${{ matrix.manifest }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          python -m unittest discover -s scripts -p test_dependency_lock_candidate.py -v
+          mkdir "$RUNNER_TEMP/sg-pdf-wheels"
+          python -m pip --isolated download --index-url https://pypi.org/simple --only-binary=:all: --no-deps --dest "$RUNNER_TEMP/sg-pdf-wheels" -r "$MANIFEST"
+          python scripts/dependency_lock_candidate.py "$MANIFEST" "$RUNNER_TEMP/sg-pdf-wheels" "$RUNNER_TEMP/sg-pdf-lock-candidate" --scope pdf --compare-pdf-candidate-registry
+      - name: Exercise candidate offline without changing product requirements
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/sg-pdf-lock-venv"
+          PY="$RUNNER_TEMP/sg-pdf-lock-venv/bin/python"
+          "$PY" -m pip --isolated install --no-index --find-links "$RUNNER_TEMP/sg-pdf-wheels" --only-binary=:all: --no-deps --require-hashes -r "$RUNNER_TEMP/sg-pdf-lock-candidate/requirements-candidate.txt"
+          "$PY" -m pip check
+          for pattern in test_pdf_report.py test_executive_pdf.py test_professional_reporting.py; do
+            "$PY" -m unittest discover -s plugins/security-guardian/skills/security-guardian/tests -p "$pattern" -v
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: python-pdf-lock-candidate-${{ matrix.label }}
+          path: ${{ runner.temp }}/sg-pdf-lock-candidate/
           if-no-files-found: error
           retention-days: 7

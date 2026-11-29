@@ -57,6 +57,20 @@ class LockCandidateTests(unittest.TestCase):
         bad=copy.deepcopy(release);bad['info']['version']='3.5'
         with self.assertRaises(ValueError):verify_registry(report,lambda *_:bad)
 
+    def test_pdf_candidate_scope_is_registry_checked_but_not_promoted(self):
+        self.wheel('reportlab','4.5.1')
+        lock,report=candidate('reportlab==4.5.1',self.root,'pdf')
+        self.assertEqual(report['scope'],'LINUX_PYTHON_PDF_CURRENT_RUNNER_ONLY')
+        row=report['wheels'][0]
+        release={'info':{'name':'reportlab','version':'4.5.1'},
+                 'urls':[{'filename':row['filename'],'packagetype':'bdist_wheel',
+                          'yanked':False,'digests':{'sha256':row['sha256']}}]}
+        result=verify_registry(report,lambda *_:release)
+        self.assertEqual(result['promotion'],'REVIEW_REQUIRED')
+        self.assertEqual(result['publisher_signature'],'NOT_VERIFIED')
+        release['urls'][0]['digests']['sha256']='0'*64
+        with self.assertRaises(ValueError):verify_registry(report,lambda *_:release)
+
     def test_promoted_standards_lock_matches_reviewed_candidate(self):
         import hashlib,re
         scripts=Path(__file__).resolve().parent

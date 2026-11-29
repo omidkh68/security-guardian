@@ -13,7 +13,8 @@ def normalize(name):
     return re.sub(r'[-_.]+','-',name).lower()
 
 SCOPES={'fixture':'LINUX_PYTHON_FIXTURE_CURRENT_RUNNER_ONLY',
-        'standards':'LINUX_PYTHON_STANDARDS_CURRENT_RUNNER_ONLY'}
+        'standards':'LINUX_PYTHON_STANDARDS_CURRENT_RUNNER_ONLY',
+        'pdf':'LINUX_PYTHON_PDF_CURRENT_RUNNER_ONLY'}
 
 def candidate(pins,folder,scope='fixture'):
     if scope not in SCOPES:raise ValueError('Unknown dependency group')
@@ -56,7 +57,7 @@ def candidate(pins,folder,scope='fixture'):
 
 def verify_registry(report, read_release):
     """Compare exact observed wheels to separately retrieved PyPI release metadata."""
-    if report.get('scope')!=SCOPES['standards'] or report.get('status')!='REVIEW_REQUIRED':
+    if report.get('scope') not in (SCOPES['standards'],SCOPES['pdf']) or report.get('status')!='REVIEW_REQUIRED':
         raise ValueError('Unexpected candidate scope')
     rows=report.get('wheels')
     if not isinstance(rows,list) or not 1<=len(rows)<=100:
@@ -93,19 +94,24 @@ def main():
     p.add_argument('--scope',choices=sorted(SCOPES),default='fixture')
     p.add_argument('--verify-registry',action='store_true')
     p.add_argument('--expected-lock-sha256')
+    p.add_argument('--compare-pdf-candidate-registry',action='store_true',
+                   help='Compare unpromoted PDF candidate only; never approve a lock')
     a=p.parse_args()
+    if a.compare_pdf_candidate_registry and (a.scope!='pdf' or a.verify_registry or a.expected_lock_sha256):
+        p.error('PDF candidate comparison is separate from reviewed-lock verification')
     lock,report=candidate(a.manifest.read_text(encoding='utf-8'),a.wheels,a.scope)
-    if a.verify_registry:
-        if not a.expected_lock_sha256 or hashlib.sha256(lock.encode()).hexdigest()!=a.expected_lock_sha256:
+    if a.verify_registry or a.compare_pdf_candidate_registry:
+        lock_digest=hashlib.sha256(lock.encode()).hexdigest()
+        if a.verify_registry and (not a.expected_lock_sha256 or lock_digest!=a.expected_lock_sha256):
             raise ValueError('Candidate lock differs from reviewed baseline')
         from verify_standards_sources import fetch
         def read_release(name,version):
             return json.loads(fetch('https://pypi.org/pypi/'+name+'/'+version+'/json',8_000_000))
         registry=verify_registry(report,read_release)
-        registry['lock_sha256']=a.expected_lock_sha256
+        registry['lock_sha256']=lock_digest
         print(json.dumps(registry,sort_keys=True))
     a.output.mkdir()
-    if a.verify_registry:
+    if a.verify_registry or a.compare_pdf_candidate_registry:
         (a.output/'registry-evidence.json').write_text(json.dumps(registry,indent=2,sort_keys=True)+'\n',encoding='utf-8')
     (a.output/'requirements-candidate.txt').write_text(lock,encoding='utf-8')
     (a.output/'candidate-evidence.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n',encoding='utf-8')
