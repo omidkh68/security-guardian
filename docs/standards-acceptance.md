@@ -149,3 +149,7 @@ flowchart LR
 ```
 
 Do not manufacture mappings for the 963 unmapped identities. Unmapped means no reviewed association in this edition, not a security verdict. Full publisher-description review, any additional relevant relationships, independent approval where required and release-candidate acceptance remain outstanding. No runtime code, crosswalk bytes, acceptance checklist or release scope changed by this documentation review.
+
+## ASVS cumulative review evidence (#149)
+
+CI now generates the existing level 1/2/3 review worklists directly from the verified publisher inventory and reconciles selection, exclusions, mapping status, reverse links and unknown verification states. The companion evidence records the checkout SHA, publisher revision/blob, crosswalk edition and canonical inventory JSON digest. The pinned edition has 70 level-1, 183 level-2 and 92 level-3 labels; expected cumulative selections are 70, 253 and 345, not three assurance-level claims. Negative regression tests reject duplicate inventory identities, altered counts and claimed assurance. Fresh actual CI is required. No mapping is invented, no publisher prose is exported and no project tests or independent semantic reviews are claimed.

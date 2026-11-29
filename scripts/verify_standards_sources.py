@@ -110,13 +110,59 @@ def verify(data,read_artifact,raw_cwe):
             'semantic_equivalence':'NOT_ASSESSED','independent_human_review':'NOT_RUN'}
 
 
+def asvs_review_evidence(report, source_commit):
+    """Reconcile all three existing review selections against the exact inventory."""
+    import re
+    if not re.fullmatch(r'[0-9a-f]{40}',source_commit):
+        raise ValueError('Invalid ASVS evidence source commit')
+    rows=report['requirements']
+    ids=[row['requirement_id'] for row in rows]
+    if len(ids)!=len(set(ids)) or len(ids)!=asvs.EXPECTED_REQUIREMENTS:
+        raise ValueError('Incomplete or duplicate ASVS inventory')
+    plans=[]
+    previous=set()
+    for level in (1,2,3):
+        plan=asvs.review_plan(report,level)
+        expected={row['requirement_id']:row for row in rows if row['level']<=level}
+        selected=plan['requirements']
+        selected_ids={row['requirement_id'] for row in selected}
+        excluded=set(plan['higher_level_not_selected'])
+        if (len(selected_ids)!=len(selected) or selected_ids!=set(expected)
+            or len(excluded)!=len(plan['higher_level_not_selected'])
+            or excluded!=set(ids)-selected_ids or not previous<=selected_ids
+            or plan['selected_requirements']!=len(selected)
+            or plan['partial']!=sum(row['mapping_status']=='PARTIAL' for row in selected)
+            or plan['unmapped']!=sum(row['mapping_status']=='UNMAPPED' for row in selected)
+            or plan['partial']+plan['unmapped']!=len(selected)
+            or plan['assurance_level']!='NOT_ASSESSED' or plan['independent_review']!='NOT_RUN'):
+            raise ValueError('ASVS cumulative selection mismatch')
+        for row in selected:
+            original=expected[row['requirement_id']]
+            if (any(row[k]!=original[k] for k in ('level','chapter','mapping_status','controls'))
+                or row['applicability']!='NOT_ASSESSED' or row['verification']!='NOT_VERIFIED'
+                or row['next_action']!=('REVIEW_MAPPING_AND_APPLICABILITY' if row['controls'] else 'REVIEW_CATALOG_GAP_AND_APPLICABILITY')):
+                raise ValueError('ASVS review row mismatch')
+        previous=selected_ids
+        plans.append(plan)
+    return {'schema_version':1,'kind':'ASVS_CUMULATIVE_REVIEW_EVIDENCE',
+            'source_commit':source_commit,'publisher_revision':report['source_revision'],
+            'publisher_blob_sha':report['source_blob_sha'],'crosswalk_version':report['crosswalk_version'],
+            'inventory_sha256':hashlib.sha256(json.dumps(report,sort_keys=True,separators=(',',':')).encode()).hexdigest(),
+            'plans':plans,'assurance_level':'NOT_ASSESSED','independent_review':'NOT_RUN',
+            'runtime':'NOT_RUN'}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--source-dir',type=Path)
     p.add_argument('--cwe-xml',type=Path)
     p.add_argument('--fetch-official',action='store_true',help='Explicit pinned public publisher source retrieval')
     p.add_argument('--asvs-inventory-output',type=Path,help='Write separate pinned ASVS inventory after successful official validation')
+    p.add_argument('--asvs-review-evidence-output',type=Path,help='Write cumulative review plans from the verified inventory')
+    p.add_argument('--source-commit',help='Repository checkout SHA for review evidence')
     a=p.parse_args()
+    if bool(a.asvs_review_evidence_output)!=bool(a.source_commit) or (a.asvs_review_evidence_output and not a.asvs_inventory_output):
+        p.error('Review evidence requires inventory output and source commit')
     if a.fetch_official and (a.source_dir or a.cwe_xml) or not a.fetch_official and not (a.source_dir and a.cwe_xml):
         p.error('Choose --fetch-official or both local artifact inputs')
     data=s.load()
@@ -144,6 +190,12 @@ def main():
             json.dump(report,h,indent=2,sort_keys=True)
             h.write('\n')
         result['asvs_inventory_totals']=report['totals']
+        if a.asvs_review_evidence_output:
+            evidence=asvs_review_evidence(report,a.source_commit)
+            with a.asvs_review_evidence_output.open('x',encoding='utf-8') as h:
+                json.dump(evidence,h,indent=2,sort_keys=True)
+                h.write('\n')
+            result['asvs_review_plan_counts']={str(p['target_review_level']):p['selected_requirements'] for p in evidence['plans']}
     print(json.dumps(result,indent=2,sort_keys=True))
 
 if __name__=='__main__':main()
