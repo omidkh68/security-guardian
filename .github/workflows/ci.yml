@@ -58,8 +58,9 @@ jobs:
           python -m unittest discover -s scripts -p test_mermaid_inventory.py -v
           python scripts/export_mermaid_inventory.py > "$RUNNER_TEMP/mermaid-input.json"
           mkdir -p "$RUNNER_TEMP/sg-mermaid"
-          cp scripts/fixtures/mermaid/package.json "$RUNNER_TEMP/sg-mermaid/package.json"
-          npm install --prefix "$RUNNER_TEMP/sg-mermaid" --ignore-scripts --no-audit --no-fund --package-lock=true --registry=https://registry.npmjs.org/
+          cp scripts/fixtures/mermaid/package{,-lock}.json "$RUNNER_TEMP/sg-mermaid/"
+          npm ci --prefix "$RUNNER_TEMP/sg-mermaid" --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+          cmp scripts/fixtures/mermaid/package-lock.json "$RUNNER_TEMP/sg-mermaid/package-lock.json"
           node scripts/validate_mermaid_browser.mjs "$RUNNER_TEMP/mermaid-input.json" "$RUNNER_TEMP/sg-mermaid" "$RUNNER_TEMP/documentation-audit.json" | tee "$RUNNER_TEMP/mermaid-validation.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always() && matrix.python-version == '3.12'
@@ -107,8 +108,9 @@ jobs:
           ROOT="$(mktemp -d "$RUNNER_TEMP/sg-nest-XXXXXX")"
           trap 'rm -rf -- "$ROOT"' EXIT
           mkdir "$ROOT/app"
-          cp scripts/fixtures/nest-http/package.json "$ROOT/app/package.json"
-          npm install --prefix "$ROOT/app" --ignore-scripts --no-audit --no-fund --package-lock=true
+          cp scripts/fixtures/nest-http/package{,-lock}.json "$ROOT/app/"
+          npm ci --prefix "$ROOT/app" --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+          cmp scripts/fixtures/nest-http/package-lock.json "$ROOT/app/package-lock.json"
           python scripts/test_nest_http_verification.py "$ROOT" -v
       - name: Revalidate exact pinned official standards references
         if: matrix.python-version == '3.12'

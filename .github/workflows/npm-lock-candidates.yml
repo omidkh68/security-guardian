@@ -6,6 +6,7 @@ on:
       - 'scripts/verify_npm_lock_candidate.py'
       - 'scripts/test_npm_lock_candidate.py'
       - 'scripts/fixtures/**/package.json'
+      - 'scripts/fixtures/**/package-lock.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,7 +30,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
-      - name: Resolve review-only lock and check exact registry integrity
+      - name: Validate committed reviewed lock and registry integrity
         env:
           GROUP: ${{ matrix.group }}
         run: |
@@ -37,11 +38,7 @@ jobs:
           python -m unittest discover -s scripts -p test_npm_lock_candidate.py -v
           root="$RUNNER_TEMP/sg-npm-candidate"
           mkdir -p "$root/app" "$root/evidence"
-          cp "scripts/fixtures/$GROUP/package.json" "$root/app/package.json"
-          (
-            cd "$root/app"
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
-          )
+          cp "scripts/fixtures/$GROUP/package.json" "scripts/fixtures/$GROUP/package-lock.json" "$root/app/"
           python scripts/verify_npm_lock_candidate.py "$root/app" "$root/evidence/candidate.json"
           cp "$root/app/package.json" "$root/app/package-lock.json" "$root/evidence/"
           (
@@ -69,24 +66,12 @@ jobs:
               node scripts/validate_mermaid_browser.mjs "$root/mermaid-input.json" "$root/app" "$root/documentation-audit.json"
               ;;
           esac
-      - name: Record exact candidate lock and registry advisory evidence
+      - name: Record exact committed lock and registry advisory evidence
         env:
           GROUP: ${{ matrix.group }}
         run: |
           set -euo pipefail
           root="$RUNNER_TEMP/sg-npm-candidate"
-          python - "$root" "$GROUP" <<'PY'
-          import base64, hashlib, sys
-          from pathlib import Path
-          root=Path(sys.argv[1])
-          lock=(root/'evidence/package-lock.json').read_bytes()
-          if sys.argv[2] in ('mermaid','nest-http'):
-              if len(lock)>1_000_000: raise ValueError('Lock too large')
-              encoded=base64.b64encode(lock).decode('ascii')
-              for i in range(0,len(encoded),2048):
-                  print(f'SG_LOCK_CHUNK {i//2048:04d} {encoded[i:i+2048]}')
-              print(f'SG_LOCK_SHA256 {hashlib.sha256(lock).hexdigest()}')
-          PY
           (
             cd "$root/app"
             rc=0
