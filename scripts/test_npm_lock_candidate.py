@@ -42,3 +42,15 @@ class NpmCandidateTests(unittest.TestCase):
         row['resolved']='https://registry.npmjs.org/@scope/bar/-/bar-1.2.3.tgz'
         self.lock['packages']['node_modules/foo/node_modules/@scope/bar']=row
         self.assertEqual(self.validate()['package_count'],2)
+    def test_adopted_locks_match_reviewed_artifacts(self):
+        from pathlib import Path
+        root=Path(__file__).resolve().parent/'fixtures'
+        for group,digest,count in (
+            ('angular-ssr','4fb7a37369b2d6570ea85c48f0dad879dae41062dba0b6b768e0097973fe3c09',8),
+            ('typescript','c71e4a178695d4be7d2a158ae0592aff05d31ed7c9701d0fd0ef52d92711d9ff',1)):
+            with self.subTest(group=group):
+                folder=root/group
+                evidence=v.validate((folder/'package.json').read_bytes(),(folder/'package-lock.json').read_bytes())
+                self.assertEqual(evidence['lock_sha256'],digest)
+                self.assertEqual(evidence['package_count'],count)
+                self.assertFalse(any(row['has_install_script'] for row in evidence['packages']))

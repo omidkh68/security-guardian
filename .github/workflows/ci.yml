@@ -93,8 +93,10 @@ jobs:
           ROOT="$(mktemp -d "$RUNNER_TEMP/sg-angular-XXXXXX")"
           trap 'rm -rf -- "$ROOT"' EXIT
           mkdir "$ROOT/app"
-          cp scripts/fixtures/angular-ssr/package.json "$ROOT/app/package.json"
-          npm install --prefix "$ROOT/app" --ignore-scripts --no-audit --no-fund --package-lock=true
+          python -m unittest discover -s scripts -p test_npm_lock_candidate.py -v
+          cp scripts/fixtures/angular-ssr/package{,-lock}.json "$ROOT/app/"
+          npm ci --prefix "$ROOT/app" --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+          cmp scripts/fixtures/angular-ssr/package-lock.json "$ROOT/app/package-lock.json"
           python scripts/test_angular_ssr_verification.py "$ROOT" -v
       - name: Verify real NestJS HTTP runtime receipts in isolated fixture environment
         if: matrix.python-version == '3.12'
@@ -176,7 +178,10 @@ jobs:
         run: |
           set -euo pipefail
           REPORTS="$RUNNER_TEMP/sg-sql-regression"
-          npm install --prefix "$RUNNER_TEMP/sg-evidence-typescript" --no-save --ignore-scripts --no-audit --no-fund typescript@5.9.3
+          mkdir -p "$RUNNER_TEMP/sg-evidence-typescript"
+          cp scripts/fixtures/typescript/package{,-lock}.json "$RUNNER_TEMP/sg-evidence-typescript/"
+          npm ci --prefix "$RUNNER_TEMP/sg-evidence-typescript" --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+          cmp scripts/fixtures/typescript/package-lock.json "$RUNNER_TEMP/sg-evidence-typescript/package-lock.json"
           PARSER="$RUNNER_TEMP/sg-evidence-typescript/node_modules/typescript/lib/typescript.js"
           python scripts/benchmark_scanner.py > "$REPORTS/indicator.json"
           python scripts/benchmark_holdout.py --synthetic all --require-synthetic-regression --typescript-module "$PARSER" > "$REPORTS/semantic.json"
@@ -235,7 +240,13 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install pinned optional AST parser in isolated runner directory
-        run: npm install --prefix "$RUNNER_TEMP/sg-typescript" --no-save --ignore-scripts --no-audit --no-fund typescript@5.9.3
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s scripts -p test_npm_lock_candidate.py -v
+          mkdir -p "$RUNNER_TEMP/sg-typescript"
+          cp scripts/fixtures/typescript/package{,-lock}.json "$RUNNER_TEMP/sg-typescript/"
+          npm ci --prefix "$RUNNER_TEMP/sg-typescript" --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+          cmp scripts/fixtures/typescript/package-lock.json "$RUNNER_TEMP/sg-typescript/package-lock.json"
       - name: Test local CLI safety, upgrades and optional AST review
         run: |
           SG_TEST_TYPESCRIPT="$RUNNER_TEMP/sg-typescript/node_modules/typescript/lib/typescript.js" npm test
