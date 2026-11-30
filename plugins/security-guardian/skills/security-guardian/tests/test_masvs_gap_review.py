@@ -32,6 +32,14 @@ class MASVSGapTests(unittest.TestCase):
             if change=='control':r['gaps'][0]['related_controls']=['UNKNOWN']
             if change=='status':r['review_status']='INDEPENDENTLY_APPROVED'
             with self.subTest(change=change),self.assertRaises(ValueError):m.enrich(self.inventory,self.data,r)
+    def test_crosswalk_revision_binding_rejects_previous_and_future_review(self):
+        self.assertEqual(self.review['crosswalk_version'],self.data['crosswalk_version'])
+        for delta in (-1,1):
+            stale=copy.deepcopy(self.review)
+            stale['crosswalk_version']=self.data['crosswalk_version']+delta
+            with self.subTest(delta=delta),self.assertRaisesRegex(ValueError,'Stale or invalid MASVS gap review'):
+                m.enrich(self.inventory,self.data,stale)
+
     def test_new_mapping_invalidates_gap(self):
         inv=copy.deepcopy(self.inventory)
         inv['rows'][0]['mapping_status']='PARTIAL'

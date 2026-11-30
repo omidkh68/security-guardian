@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "crosswalk_version": 4,
+  "crosswalk_version": 5,
   "catalog_blob_sha": "7d939ce0b3d83250b6eb47adf172e16a98f5f1f2",
   "review_status": "AUTHOR_REVIEWED_NOT_INDEPENDENTLY_APPROVED",
   "sources": {
@@ -1708,15 +1708,6 @@
       "source_blob_sha": null,
       "topic": "Untrusted redirection"
     },
-    "CWE:CWE-613": {
-      "standard": "CWE",
-      "id": "CWE-613",
-      "version": "5.0",
-      "source_url": "https://cwe.mitre.org/data/definitions/613.html",
-      "source_path": null,
-      "source_blob_sha": null,
-      "topic": "Weakness 613"
-    },
     "CWE:CWE-639": {
       "standard": "CWE",
       "id": "CWE-639",
@@ -2409,6 +2400,24 @@
       "source_path": "document/4-Web_Application_Security_Testing/06-Session_Management_Testing/07-Testing_Session_Timeout.md",
       "source_blob_sha": "ccb937f0755d3f4629fe6bbf242c9cf3b2df29fe",
       "topic": "Session expiry"
+    },
+    "CWE:CWE-1463": {
+      "standard": "CWE",
+      "id": "CWE-1463",
+      "version": "5.0",
+      "source_url": "https://cwe.mitre.org/data/definitions/1463.html",
+      "source_path": null,
+      "source_blob_sha": null,
+      "topic": "Insufficient Session Timeout Value"
+    },
+    "CWE:CWE-1464": {
+      "standard": "CWE",
+      "id": "CWE-1464",
+      "version": "5.0",
+      "source_url": "https://cwe.mitre.org/data/definitions/1464.html",
+      "source_path": null,
+      "source_blob_sha": null,
+      "topic": "Improper Session Invalidation"
     }
   },
   "controls": [
@@ -2847,9 +2856,15 @@
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
         },
         {
-          "reference": "CWE:CWE-613",
+          "reference": "CWE:CWE-1463",
           "relationship": "RELATED_WEAKNESS",
-          "rationale": "Insufficient session expiration overlaps idle and absolute expiry and revocation.",
+          "rationale": "Idle and absolute timeout policy only; an invalidation failure is a distinct root cause.",
+          "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "CWE:CWE-1464",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Required server-side session termination or revocation; timeout policy alone is not evidence.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
         },
         {

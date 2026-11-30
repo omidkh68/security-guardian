@@ -88,9 +88,13 @@ def verify_cwe(data,raw):
         raise ValueError('Unexpected CWE XML')
     tree=ET.fromstring(raw)
     if tree.attrib.get('Version')!=s.VERSIONS['CWE']:raise ValueError('Wrong CWE edition')
-    ids={x.attrib.get('ID') for x in tree.iter() if x.tag.rsplit('}',1)[-1]=='Weakness'}
+    weaknesses=[x for x in tree.iter() if x.tag.rsplit('}',1)[-1]=='Weakness']
+    ids={x.attrib.get('ID'):x.attrib.get('Status','UNKNOWN') for x in weaknesses}
+    if len(ids)!=len(weaknesses):raise ValueError('Duplicate CWE weakness identity')
     cwe={r['id'][4:] for r in data['references'].values() if r['standard']=='CWE'}
-    if not cwe<=ids:raise ValueError('Unknown CWE weakness')
+    if not cwe<=ids.keys():raise ValueError('Unknown CWE weakness')
+    if any(ids[i].casefold()=='deprecated' for i in cwe):
+        raise ValueError('Deprecated CWE mapping requires replacement review')
     return len(cwe)
 
 
