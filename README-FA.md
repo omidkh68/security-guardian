@@ -10,7 +10,7 @@
 
 [![CI](https://github.com/omidkh68/security-guardian/actions/workflows/ci.yml/badge.svg)](https://github.com/omidkh68/security-guardian/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-MIT-blue)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)
 ![Version](https://img.shields.io/badge/version-1.2.1-16a085)
 ![Offline Triage](https://img.shields.io/badge/scanner-offline%20%26%20read--only-brightgreen)
 
@@ -134,7 +134,7 @@ bash install.sh --project /path/to/your-app
 
 ### گزینه C — اجرای اسکنر آفلاین بدون Claude Code
 
-به **Python 3.10 یا جدیدتر** نیاز دارد و هیچ بسته شخص ثالث Python لازم نیست:
+به **Python 3.11 یا جدیدتر** نیاز دارد و هیچ بسته شخص ثالث Python لازم نیست:
 
 ```bash
 python3 plugins/security-guardian/skills/security-guardian/scripts/security_scan.py \

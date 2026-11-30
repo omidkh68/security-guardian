@@ -86,10 +86,13 @@ class LockCandidateTests(unittest.TestCase):
         import hashlib
         scripts=Path(__file__).resolve().parent
         expected={
-            '310':('050d373b243e38f0621bcc3d798ab3ac4718b76d5cdc5120fca00e3728b0da1c',5),
+            '311':('688ceb068f6b9ab48672b173a44ee1c9d3e8cb02b07f303510cd728a39830e19',4),
             '312':('ebf1afadc00f1d6b5cba11d8f0e443660dd0c52181b327c83a7658c98fa03c5d',4),
             '313':('37f2a0e75fcb3035b394765dfb554e6e454547e2cae2664e1cb67af48544a6dc',4),
         }
+        self.assertEqual({p.name for p in scripts.glob('requirements-pdf-linux-py*.lock')},
+                         {'requirements-pdf-linux-py'+version+'.lock' for version in expected})
+        self.assertFalse((scripts/'requirements-pdf-py310-candidate.txt').exists())
         for version,(digest,count) in expected.items():
             with self.subTest(version=version):
                 raw=(scripts/('requirements-pdf-linux-py'+version+'.lock')).read_bytes()
@@ -98,5 +101,5 @@ class LockCandidateTests(unittest.TestCase):
                 self.assertEqual(len(lines),count)
                 for line in lines:
                     self.assertRegex(line,r'^[A-Za-z0-9_.-]+==[^ ]+ --hash=sha256:[a-f0-9]{64}$')
-                manifest='requirements-pdf-py310-candidate.txt' if version=='310' else 'requirements-pdf-py312-py313-candidate.txt'
+                manifest='requirements-pdf-py312-py313-candidate.txt'
                 self.assertEqual([line.split(' --hash=')[0] for line in lines],(scripts/manifest).read_text().splitlines())
