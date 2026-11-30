@@ -4,6 +4,9 @@ All notable changes to this open-source distribution are documented here. Dates 
 
 ## [Unreleased]
 
+### Compatibility
+- Proposed supported Python minimum becomes 3.11 (from 3.10); Linux PDF CI uses reviewed Pillow 13.0.0 locks. Existing core and PDF test coverage is retained on 3.11/3.12/3.13. Owner approval and fresh CI required (#159).
+
 ### Added
 - Approved persistent scope and managed instruction preview/apply (#32); native runtime acceptance pending.
 - Publish separate benchmark evidence JSON in CI with exact input hashes, reconstructed denominators and no pooled accuracy (#37, PR #145).

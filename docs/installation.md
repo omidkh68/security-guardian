@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - For agent-driven review: a working **Claude Code, Codex or Gemini CLI** installation and project access.
-- For the standalone scanner and tracker: **Python 3.10+**. No pip dependencies.
+- For the standalone scanner and tracker: **Python 3.11+**. No pip dependencies.
 - For installation scripts: Bash and standard POSIX utilities; Linux/macOS recommended.
 - Git is useful for cloning and recording the target project's commit metadata.
 - Internet connectivity is needed only to clone the repo or install via a hosted marketplace, not for the Python scanner.

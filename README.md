@@ -10,7 +10,7 @@ An open-source, stack-aware security skill for Claude Code, Codex and Gemini CLI
 
 [![CI](https://github.com/omidkh68/security-guardian/actions/workflows/ci.yml/badge.svg)](https://github.com/omidkh68/security-guardian/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-MIT-blue)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)
 ![Version](https://img.shields.io/badge/version-1.2.1-16a085)
 ![Offline Triage](https://img.shields.io/badge/scanner-offline%20%26%20read--only-brightgreen)
 
@@ -130,7 +130,7 @@ Already installed an earlier version? Use `bash install.sh --user --upgrade` or 
 
 ### Option C — Try the offline scanner without Claude Code
 
-Requires **Python 3.10+**, with no third-party Python packages:
+Requires **Python 3.11+**, with no third-party Python packages:
 
 ```bash
 python3 plugins/security-guardian/skills/security-guardian/scripts/security_scan.py \
