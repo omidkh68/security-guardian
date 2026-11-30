@@ -20,12 +20,11 @@ def reconcile(archive,receipt_raw,spdx_raw,cdx_raw,sbom_raw,verification_raw,sha
     manifest,inventory=archive_inventory(archive)
     receipt=bounded_json(receipt_raw)
     validate_release_receipt(receipt,archive,manifest,inventory,version,sha)
-    required={'schema_version':1,'tarball':name,'runtime_files':receipt.get('runtime_files'),
+    required={'schema_version':1,'tarball':name,
               'smoke':'OFFLINE_INSTALL_UPGRADE_RECOVERY_DISCOVERY_PARTIAL_REPORT',
               'native_agent_verification':'NOT_RUN','registry_publication':'NOT_PERFORMED'}
-    if any(receipt.get(k)!=v for k,v in required.items() if k!='runtime_files'):
+    if any(type(receipt.get(k)) is not type(v) or receipt.get(k)!=v for k,v in required.items()):
         raise ValueError('Unexpected smoke evidence scope')
-    # The current writer accepts runtime_files in metadata, not in the receipt.
     identity=validate_sbom_identity(manifest,bounded_json(spdx_raw),bounded_json(cdx_raw))
     sbom=bounded_json(sbom_raw)
     fields={'kind':'TESTED_RELEASE_SBOM_EVIDENCE','package':manifest['name'],'version':version,

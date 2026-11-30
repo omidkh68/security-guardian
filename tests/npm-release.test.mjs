@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateRelease, validateCandidate } from '../scripts/check-npm-release.mjs';
+import './release-candidate.test.mjs';
 
 const fixture = () => ({
   pkg: { name: '@omidkh68/security-guardian', version: '1.3.0', private: false,
