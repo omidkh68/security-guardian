@@ -22,14 +22,22 @@ export function validateRelease({ pkg, skillVersion, pluginVersion, ref, reposit
   return pkg.version;
 }
 
+// The candidate has final package bytes, but no tag or publication authorization.
+export function validateCandidate(args) {
+  assert.equal(args.ref, 'refs/heads/main', 'candidate requires canonical main ref');
+  return validateRelease({...args, ref: 'refs/tags/v' + args.pkg.version});
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  assert.ok(process.argv.length === 2 || (process.argv.length === 3 && process.argv[2] === '--candidate'), 'Unexpected release validation mode');
   const root = new URL('../', import.meta.url);
   const read = p => fs.readFileSync(new URL(p, root), 'utf8');
-  const version = validateRelease({
+  const candidate = process.argv[2] === '--candidate';
+  const version = (candidate ? validateCandidate : validateRelease)({
     pkg: JSON.parse(read('package.json')),
     skillVersion: read('plugins/security-guardian/skills/security-guardian/VERSION').trim(),
     pluginVersion: JSON.parse(read('plugins/security-guardian/.claude-plugin/plugin.json')).version,
     ref: process.env.GITHUB_REF, repository: process.env.GITHUB_REPOSITORY,
   });
-  console.log('Release manifest and ref validated: ' + version);
+  console.log((candidate ? 'Candidate manifest and main ref validated: ' : 'Release manifest and ref validated: ') + version);
 }

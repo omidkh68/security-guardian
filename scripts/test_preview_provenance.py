@@ -145,3 +145,74 @@ class PreviewProvenanceTests(unittest.TestCase):
             with self.subTest(field=k),self.assertRaises(ValueError):combined(w=dict(workflow,**{k:val}))
         (folder/'spdx-sbom.json').write_bytes(json.dumps(spdx).encode()+b' ')
         with self.assertRaises(ValueError):combined()
+
+    def test_release_candidate_statement_scope_is_distinct_from_preview(self):
+        workflow='.github/workflows/npm-publish.yml'
+        subject='omidkh68-security-guardian-1.3.0.tgz'
+        statement=copy.deepcopy(self.statement)
+        cert=copy.deepcopy(self.cert)
+        signer='https://github.com/'+v.REPO+'/'+workflow+'@'+v.REF
+        statement['subject'][0]['name']=subject
+        statement['predicate']['buildDefinition']['externalParameters']['workflow']['path']=workflow
+        statement['predicate']['runDetails']['builder']['id']=signer
+        cert['subjectAlternativeName']=signer
+        result=self.result(statement,cert)
+        v.bind_statement(result,self.digest,self.sha,self.run,workflow=workflow,subject=subject)
+        with self.assertRaises(ValueError):v.bind_statement(result,self.digest,self.sha,self.run)
+        with self.assertRaises(ValueError):v.bind_statement(result,self.digest,self.sha,'124',workflow=workflow,subject=subject)
+        with self.assertRaises(ValueError):v.bind_statement(result,self.digest,self.sha,self.run,workflow=workflow,subject='other.tgz')
+
+    def test_candidate_receipt_reconciles_sbom_and_statement_without_claiming_signature(self):
+        from verify_release_candidate import reconcile
+        from verify_sbom_preview import archive_inventory,validate_sbom_identity
+        version='1.3.0'
+        name='omidkh68-security-guardian-'+version+'.tgz'
+        archive=self.archive.parent/name
+        manifest={'name':'@omidkh68/security-guardian','version':version,'private':False,
+                  'license':'MIT','contentPolicy':{'class':'dual-use'}}
+        with tarfile.open(archive,'w:gz') as t:
+            for member,raw in [('package/package.json',json.dumps(manifest).encode()),('package/DISCLOSURE',b'defensive use')]:
+                m=tarfile.TarInfo(member);m.size=len(raw);t.addfile(m,io.BytesIO(raw))
+        digest=lambda raw:hashlib.sha256(raw).hexdigest()
+        artifact=digest(archive.read_bytes())
+        receipt={**self.receipt,'version':version,'private':False,'tarball':name,
+                 'sha256':artifact,'bytes':archive.stat().st_size}
+        rec_raw=json.dumps(receipt).encode()
+        workflow='.github/workflows/npm-publish.yml'
+        signer='https://github.com/'+v.REPO+'/'+workflow+'@'+v.REF
+        statement=copy.deepcopy(self.statement)
+        statement['subject']=[{'name':name,'digest':{'sha256':artifact}}]
+        statement['predicate']['buildDefinition']['externalParameters']['workflow']['path']=workflow
+        statement['predicate']['runDetails']['builder']['id']=signer
+        raw=json.dumps(self.result(statement,dict(self.cert,subjectAlternativeName=signer))).encode()
+        pkg=manifest['name'];ref=pkg+'@'+version
+        purl='pkg:npm/%40omidkh68/security-guardian@'+version
+        spdx={'spdxVersion':'SPDX-2.3','SPDXID':'SPDXRef-DOCUMENT','documentDescribes':['SPDXRef-Package'],
+              'packages':[{'name':pkg,'versionInfo':version,'SPDXID':'SPDXRef-Package',
+                           'filesAnalyzed':False,'licenseDeclared':'MIT',
+                           'externalRefs':[{'referenceCategory':'PACKAGE-MANAGER','referenceType':'purl','referenceLocator':purl}]}],
+              'relationships':[{'spdxElementId':'SPDXRef-DOCUMENT','relatedSpdxElement':'SPDXRef-Package','relationshipType':'DESCRIBES'}]}
+        cdx={'specVersion':'1.5','metadata':{'component':{'bom-ref':ref,'version':version,'purl':purl,
+             'licenses':[{'license':{'id':'MIT'}}]}},'components':[],'dependencies':[{'ref':ref,'dependsOn':[]}]}
+        spdx_raw=json.dumps(spdx).encode();cdx_raw=json.dumps(cdx).encode()
+        _,inventory=archive_inventory(archive)
+        sbom={'kind':'TESTED_RELEASE_SBOM_EVIDENCE','package':pkg,'version':version,'source_commit':self.sha,
+              'tested_artifact_receipt_sha256':digest(rec_raw),'tarball_sha256':artifact,
+              'spdx_sha256':digest(spdx_raw),'cyclonedx_sha256':digest(cdx_raw),'schemas':'VALIDATED',
+              'dependency_scope':'NPM_PACKAGE_ONLY','semantic_validation':validate_sbom_identity(manifest,spdx,cdx),
+              'declared_package_license':'MIT','shipped_file_inventory':inventory,'extra':'PRIVATE_CANARY'}
+        def call(**kw):
+            args={'archive':archive,'receipt_raw':rec_raw,'spdx_raw':spdx_raw,'cdx_raw':cdx_raw,
+                  'sbom_raw':json.dumps(sbom).encode(),'verification_raw':raw,'sha':self.sha,'run_id':self.run,'version':version}
+            return reconcile(**dict(args,**kw))
+        result=call()
+        self.assertEqual(result['statement_binding'],'MATCHED')
+        self.assertEqual(result['signature_verification'],'NOT_PERFORMED_BY_BINDING_HELPER')
+        self.assertEqual(result['file_count'],2)
+        self.assertEqual(result['publication'],'NOT_PERFORMED')
+        self.assertNotIn('PRIVATE_CANARY',str(result))
+        for change in [{'spdx_raw':spdx_raw+b' '},{'cdx_raw':cdx_raw+b' '},{'run_id':'124'},
+                       {'receipt_raw':json.dumps(dict(receipt,registry_publication='PUBLISHED')).encode()},
+                       {'sbom_raw':json.dumps(dict(sbom,schemas='NOT_RUN')).encode()},
+                       {'sha':'b'*40},{'version':'1.3.1'}]:
+            with self.subTest(change=list(change)),self.assertRaises(ValueError):call(**change)
