@@ -4,6 +4,9 @@ All notable changes to this open-source distribution are documented here. Dates 
 
 ## [Unreleased]
 
+### Release candidate
+- Prepare coherent v1.3.0 manifests for exact non-publishing candidate evidence; no tag, staging or publication authorized. Existing release gate remains mandatory (#105).
+
 ### Compatibility
 - Proposed supported Python minimum becomes 3.11 (from 3.10); Linux PDF CI uses reviewed Pillow 13.0.0 locks. Existing core and PDF test coverage is retained on 3.11/3.12/3.13. Owner approval and fresh CI required (#159).
 
