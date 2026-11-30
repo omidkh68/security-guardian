@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateRelease } from '../scripts/check-npm-release.mjs';
+import { validateRelease, validateCandidate } from '../scripts/check-npm-release.mjs';
 
 const fixture = () => ({
   pkg: { name: '@omidkh68/security-guardian', version: '1.3.0', private: false,
@@ -25,6 +25,16 @@ test('private preview, incorrect identity, branch and mismatch fail closed', () 
   }
 });
 
+test('candidate is main-only, stable and not a release-tag authorization',()=>{
+  const x=fixture();x.ref='refs/heads/main';
+  assert.equal(validateCandidate(x),'1.3.0');
+  assert.throws(()=>validateRelease(x));
+  for(const change of [y=>y.ref='refs/tags/v1.3.0',y=>y.ref='refs/heads/other',y=>y.pkg.private=true,
+    y=>y.pkg.version='1.3.0-rc.1',y=>y.repository='fork/repo']){
+    const y={...fixture(),ref:'refs/heads/main'};change(y);assert.throws(()=>validateCandidate(y));
+  }
+});
+
 // Structural regression only; actual cryptographic verification runs on main/tag.
 import { readFileSync } from 'node:fs';
 // Git checkout may convert YAML to CRLF on Windows; inspect the same logical lines.
@@ -39,8 +49,9 @@ test('release provenance cannot be skipped by the publish job', () => {
   const workflow=normalizeWorkflow(readFileSync(new URL('../.github/workflows/npm-publish.yml',import.meta.url),'utf8'));
   assert.match(workflow,/^  attest-release:\n    needs: verify$/m);
   assert.match(workflow,/^  verify-release-provenance:\n    needs: attest-release$/m);
-  assert.match(workflow,/^  publish:\n    needs: verify-release-provenance$/m);
-  const verification=workflow.split('  verify-release-provenance:\n')[1].split('  publish:\n')[0];
+  assert.match(workflow,/^  publish:\n    needs: authorize-stage$/m);
+  assert.match(workflow,/^  authorize-stage:\n    if: inputs.mode == 'stage'$/m);
+  const verification=workflow.split('  verify-release-provenance:\n')[1].split('  authorize-stage:\n')[0];
   assert.match(verification,/attestations: read/);
   assert.doesNotMatch(verification,/id-token: write/);
   for(const arg of ['--source-digest "$GITHUB_SHA"','--source-ref "$GITHUB_REF"','--predicate-type https://slsa.dev/provenance/v1','--deny-self-hosted-runners','--signer-workflow "$REPO/.github/workflows/npm-publish.yml"']) assert.ok(verification.includes(arg),arg);
@@ -54,9 +65,12 @@ test('release provenance cannot be skipped by the publish job', () => {
 test('prepare is default; OIDC is stage-only and registry verification is separately dispatched', () => {
   const workflow=normalizeWorkflow(readFileSync(new URL('../.github/workflows/npm-publish.yml',import.meta.url),'utf8'));
   assert.match(workflow,/options: \[prepare, stage, registry\]\n\s+default: prepare/);
-  assert.match(workflow,/^  verify:\n    if: inputs.mode == 'prepare' \|\| inputs.mode == 'stage'$/m);
+  assert.match(workflow,/^  verify:\n    if: inputs.mode == 'prepare'$/m);
   const stage=workflow.split('  publish:\n')[1].split('  registry-smoke:\n')[0];
-  assert.match(stage,/needs: verify-release-provenance/);
+  assert.match(stage,/needs: authorize-stage/);
+  assert.ok(stage.indexOf('scripts/check-release-candidate.mjs')<stage.indexOf('npm stage publish '));
+  assert.match(stage,/run-id: \$\{\{ inputs.source_run_id \}\}/);
+  assert.doesNotMatch(stage,/verify-npm-package\.mjs|npm pack /);
   assert.match(stage,/if: inputs.mode == 'stage'/);
   assert.match(stage,/environment: npm-release/);
   assert.match(stage,/npm stage publish /);
@@ -64,7 +78,7 @@ test('prepare is default; OIDC is stage-only and registry verification is separa
   const registry=workflow.split('  registry-smoke:\n')[1];
   assert.match(registry,/if: inputs.mode == 'registry'/);
   assert.doesNotMatch(registry,/id-token: write|npm stage publish/);
-  assert.ok(registry.includes('.head_sha == $sha') && registry.includes('.conclusion == "success"'));
+  assert.ok(registry.includes('scripts/check-release-candidate.mjs') && registry.includes('--source-ref refs/heads/main'));
   assert.ok(registry.includes('run-id: ${{ inputs.source_run_id }}') && registry.includes('gh attestation verify'));
   assert.match(registry,/npm pack "\$package"/);
   assert.match(registry,/^\s+cmp /m);
@@ -119,4 +133,19 @@ test('combined preview evidence stays private and follows signature and schema v
   assert.doesNotMatch(verify,/id-token: write|attestations: write/);
   assert.equal((workflow.match(/if: github\.ref == 'refs\/heads\/main'/g)||[]).length,3);
   assert.doesNotMatch(workflow,/^\s*npm (publish|stage publish|stage approve)\b/m);
+});
+
+test('candidate prepares without tag or gate approval; stage rechecks exact approved bytes',()=>{
+ const workflow=normalizeWorkflow(readFileSync(new URL('../.github/workflows/npm-publish.yml',import.meta.url),'utf8'));
+ const prepare=workflow.split('  verify:\n')[1].split('  attest-release:\n')[0];
+ assert.match(prepare,/check-npm-release\.mjs --candidate/);
+ assert.doesNotMatch(prepare,/issues: read|check-release-gate|check-release-candidate|id-token: write|npm stage publish/);
+ const auth=workflow.split('  authorize-stage:\n')[1].split('  publish:\n')[0];
+ assert.doesNotMatch(auth,/id-token: write|npm stage publish|verify-npm-package\.mjs/);
+ assert.ok(auth.indexOf('scripts/check-release-candidate.mjs')<auth.indexOf('gh attestation verify'));
+ assert.match(auth,/--source-ref refs\/heads\/main/);
+ const stage=workflow.split('  publish:\n')[1].split('  registry-smoke:\n')[0];
+ assert.ok(stage.indexOf('scripts/check-release-candidate.mjs')<stage.indexOf('npm stage publish '));
+ assert.match(stage,/environment: npm-release/);
+ assert.equal((workflow.match(/^\s*npm stage publish /gm)||[]).length,1);
 });

@@ -53,7 +53,9 @@ def bounded_json(raw):
     except (ValueError,RecursionError,UnicodeError):
         raise ValueError('Malformed evidence JSON') from None
 
-def bind_statement(result,digest,sha,run_id):
+def bind_statement(result,digest,sha,run_id,*,workflow=WORKFLOW,subject='preview.tgz'):
+    if (workflow,subject)!=(WORKFLOW,'preview.tgz') and not (workflow=='.github/workflows/npm-publish.yml' and re.fullmatch(r'omidkh68-security-guardian-[0-9]+\.[0-9]+\.[0-9]+\.tgz',subject)):
+        raise ValueError('Unexpected provenance binding scope')
     if (not isinstance(digest,str) or not re.fullmatch('[a-f0-9]{64}',digest)
         or not isinstance(sha,str) or not re.fullmatch('[a-f0-9]{40}',sha)
         or not isinstance(run_id,str) or not re.fullmatch('[1-9][0-9]{0,19}',run_id)):
@@ -61,7 +63,7 @@ def bind_statement(result,digest,sha,run_id):
     if not isinstance(result,list) or not 1<=len(result)<=100:
         raise ValueError('Missing or excessive verification results')
     repo_url='https://github.com/'+REPO
-    signer=repo_url+'/'+WORKFLOW+'@'+REF
+    signer=repo_url+'/'+workflow+'@'+REF
     invocation_pattern=re.escape(repo_url+'/actions/runs/'+run_id+'/attempts/')+'[1-9][0-9]*'
     for item in result:
         try:
@@ -78,9 +80,9 @@ def bind_statement(result,digest,sha,run_id):
             cert=vr['signature']['certificate']
             if (statement['_type']!='https://in-toto.io/Statement/v1'
                 or statement['predicateType']!=PREDICATE
-                or statement['subject']!=[{'name':'preview.tgz','digest':{'sha256':digest}}]
+                or statement['subject']!=[{'name':subject,'digest':{'sha256':digest}}]
                 or definition['buildType']!='https://actions.github.io/buildtypes/workflow/v1'
-                or definition['externalParameters']['workflow']!={'path':WORKFLOW,'ref':REF,'repository':repo_url}
+                or definition['externalParameters']['workflow']!={'path':workflow,'ref':REF,'repository':repo_url}
                 or definition['internalParameters']['github']['runner_environment']!='github-hosted'
                 or not any(d.get('uri')=='git+'+repo_url+'@'+REF and d.get('digest',{}).get('gitCommit')==sha for d in definition['resolvedDependencies'])
                 or run['builder']['id']!=signer

@@ -3,13 +3,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Prepare exact artifact, stage using existing npm trust, or verify after owner promotion
+        description: Prepare on main without publishing, stage approved candidate on exact tag, or verify registry
         type: choice
         options: [prepare, stage, registry]
         default: prepare
         required: true
       source_run_id:
-        description: Successful prepare/stage run ID (registry mode only)
+        description: Successful main prepare run ID (stage and registry modes)
         type: string
         required: false
 permissions:
@@ -19,11 +19,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
-    if: inputs.mode == 'prepare' || inputs.mode == 'stage'
+    if: inputs.mode == 'prepare'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -36,17 +35,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
-      - name: Require approved stable tag on main history
-        run: |
-          node scripts/check-npm-release.mjs
-          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
-      - name: Enforce maintainer release checklist
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Require stable candidate manifest on canonical main
         run: |
           set -euo pipefail
-          gh api repos/omidkh68/security-guardian/issues/105 > "$RUNNER_TEMP/sg-release-gate.json"
-          node scripts/check-release-gate.mjs "$RUNNER_TEMP/sg-release-gate.json"
+          node scripts/check-npm-release.mjs --candidate
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
       - name: Validate and test release
         run: |
           python scripts/validate_package.py
@@ -57,7 +50,7 @@ jobs:
           python -m pip check
           python -m unittest discover -s plugins/security-guardian/skills/security-guardian/tests -v
           npm test
-          node --test tests/npm-artifact-evidence.test.mjs tests/release-gate.test.mjs tests/registry-artifact.test.mjs
+          node --test tests/npm-artifact-evidence.test.mjs tests/release-gate.test.mjs tests/registry-artifact.test.mjs tests/release-candidate.test.mjs
           node scripts/verify-npm-package.mjs --artifact-dir "$RUNNER_TEMP/npm-release"
       - name: Check exact tested release artifact
         run: |
@@ -76,7 +69,7 @@ jobs:
           test "${#packages[@]}" -eq 1
           cp "${packages[0]}" "$dir/preview.tgz"
           cp "$original/tested-artifact.json" "$dir/tested-artifact.json"
-          version="${GITHUB_REF_NAME#v}"
+          version="$(node -p "require('./package.json').version")"
           python - "$dir" "$version" "$GITHUB_SHA" <<'PY'
           import json,sys
           from pathlib import Path
@@ -149,37 +142,119 @@ jobs:
       contents: read
       attestations: read
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: npm-release
           path: release-artifact
-      - name: Verify signed provenance before publication
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: npm-release-sbom
+          path: release-sbom
+      - name: Verify signed provenance and reconcile exact candidate evidence
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          cd release-artifact
-          sha256sum --check SHA256SUMS
+          (cd release-artifact && sha256sum --check SHA256SUMS)
           shopt -s nullglob
-          packages=(*.tgz)
+          packages=(release-artifact/*.tgz)
           test "${#packages[@]}" -eq 1
-          gh attestation verify "${packages[0]}" --repo "$REPO" --signer-workflow "$REPO/.github/workflows/npm-publish.yml" --source-digest "$GITHUB_SHA" --source-ref "$GITHUB_REF" --predicate-type https://slsa.dev/provenance/v1 --deny-self-hosted-runners --format json > "$RUNNER_TEMP/release-provenance.json"
-          test -s "$RUNNER_TEMP/release-provenance.json"
+          folder="$RUNNER_TEMP/release-provenance"
+          mkdir "$folder"
+          gh attestation verify "${packages[0]}" --repo "$REPO" --signer-workflow "$REPO/.github/workflows/npm-publish.yml" --source-digest "$GITHUB_SHA" --source-ref "$GITHUB_REF" --predicate-type https://slsa.dev/provenance/v1 --deny-self-hosted-runners --format json > "$folder/release-provenance.json"
+          version="$(python -c 'import json; print(json.load(open("package.json"))["version"])')"
+          python scripts/verify_release_candidate.py "${packages[0]}" release-sbom "$folder/release-provenance.json" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$version" > "$folder/receipt-unverified.json"
+          python - "$folder" <<'PY'
+          import json,sys
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          data=json.loads((root/'receipt-unverified.json').read_bytes())
+          data['signature_verification']='GH_ATTESTATION_VERIFY_SUCCEEDED'
+          (root/'release-candidate-evidence.json').write_text(json.dumps(data,indent=2,sort_keys=True)+'\n')
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-provenance-verification
-          path: ${{ runner.temp }}/release-provenance.json
+          path: |
+            ${{ runner.temp }}/release-provenance/release-provenance.json
+            ${{ runner.temp }}/release-provenance/release-candidate-evidence.json
           if-no-files-found: error
+  authorize-stage:
+    if: inputs.mode == 'stage'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Require exact stable tag on main history and explicit source run
+        env:
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          set -euo pipefail
+          node scripts/check-npm-release.mjs
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          [[ "$SOURCE_RUN_ID" =~ ^[1-9][0-9]{0,19}$ ]]
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: npm-release
+          path: release-artifact
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: release-provenance-verification
+          path: candidate-evidence
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+      - name: Enforce completed live gate and exact approved candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN_ID" =~ ^[1-9][0-9]{0,19}$ ]]
+          gh api repos/omidkh68/security-guardian/issues/105 > "$RUNNER_TEMP/sg-release-gate.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID" > "$RUNNER_TEMP/source-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/jobs?per_page=100&filter=latest" > "$RUNNER_TEMP/source-jobs.json"
+          node scripts/check-release-candidate.mjs "$RUNNER_TEMP/sg-release-gate.json" "$RUNNER_TEMP/source-run.json" "$RUNNER_TEMP/source-jobs.json" release-artifact candidate-evidence/release-candidate-evidence.json
+      - name: Verify original signed main candidate before staging
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          packages=(release-artifact/*.tgz)
+          test "${#packages[@]}" -eq 1
+          gh attestation verify "${packages[0]}" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/npm-publish.yml" --source-digest "$GITHUB_SHA" --source-ref refs/heads/main --predicate-type https://slsa.dev/provenance/v1 --deny-self-hosted-runners
   publish:
-    needs: verify-release-provenance
+    needs: authorize-stage
     if: inputs.mode == 'stage'
     name: Stage verified tarball (owner promotion required)
     runs-on: ubuntu-latest
     environment: npm-release
     permissions:
       contents: read
+      actions: read
+      issues: read
       id-token: write
     steps:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -187,10 +262,34 @@ jobs:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Recheck exact tag manifest
+        run: node scripts/check-npm-release.mjs
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: npm-release
           path: release-artifact
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: release-provenance-verification
+          path: candidate-evidence
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+      - name: Enforce completed live gate and exact approved candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN_ID" =~ ^[1-9][0-9]{0,19}$ ]]
+          gh api repos/omidkh68/security-guardian/issues/105 > "$RUNNER_TEMP/sg-release-gate.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID" > "$RUNNER_TEMP/source-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/jobs?per_page=100&filter=latest" > "$RUNNER_TEMP/source-jobs.json"
+          node scripts/check-release-candidate.mjs "$RUNNER_TEMP/sg-release-gate.json" "$RUNNER_TEMP/source-run.json" "$RUNNER_TEMP/source-jobs.json" release-artifact candidate-evidence/release-candidate-evidence.json
       - name: Stage verified tarball using OIDC
         shell: bash
         run: |
@@ -224,36 +323,48 @@ jobs:
     permissions:
       contents: read
       actions: read
+      issues: read
       attestations: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Require exact release tag and successful source workflow run
-        shell: bash
+      - name: Require exact stable tag on main history and explicit source run
         env:
-          GH_TOKEN: ${{ github.token }}
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
         run: |
           set -euo pipefail
           node scripts/check-npm-release.mjs
-          [[ "$SOURCE_RUN_ID" =~ ^[1-9][0-9]*$ ]]
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID" > "$RUNNER_TEMP/source-run.json"
-          jq -e --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" '
-            .head_sha == $sha and .head_repository.full_name == $repo and
-            .event == "workflow_dispatch" and .status == "completed" and
-            .conclusion == "success" and (.path | split("@")[0]) == ".github/workflows/npm-publish.yml"
-          ' "$RUNNER_TEMP/source-run.json"
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          [[ "$SOURCE_RUN_ID" =~ ^[1-9][0-9]{0,19}$ ]]
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: npm-release
           path: release-artifact
           run-id: ${{ inputs.source_run_id }}
           github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: release-provenance-verification
+          path: candidate-evidence
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+      - name: Enforce completed live gate and exact approved candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN_ID" =~ ^[1-9][0-9]{0,19}$ ]]
+          gh api repos/omidkh68/security-guardian/issues/105 > "$RUNNER_TEMP/sg-release-gate.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID" > "$RUNNER_TEMP/source-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/jobs?per_page=100&filter=latest" > "$RUNNER_TEMP/source-jobs.json"
+          node scripts/check-release-candidate.mjs "$RUNNER_TEMP/sg-release-gate.json" "$RUNNER_TEMP/source-run.json" "$RUNNER_TEMP/source-jobs.json" release-artifact candidate-evidence/release-candidate-evidence.json
       - name: Verify original signed tarball before registry comparison
         shell: bash
         env:
@@ -265,7 +376,7 @@ jobs:
           shopt -s nullglob
           packages=(*.tgz)
           test "${#packages[@]}" -eq 1
-          gh attestation verify "${packages[0]}" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/npm-publish.yml" --source-digest "$GITHUB_SHA" --source-ref "$GITHUB_REF" --predicate-type https://slsa.dev/provenance/v1 --deny-self-hosted-runners
+          gh attestation verify "${packages[0]}" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/npm-publish.yml" --source-digest "$GITHUB_SHA" --source-ref refs/heads/main --predicate-type https://slsa.dev/provenance/v1 --deny-self-hosted-runners
       - name: Check exact registry version and CLI
         shell: bash
         run: |

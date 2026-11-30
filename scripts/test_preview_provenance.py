@@ -145,3 +145,19 @@ class PreviewProvenanceTests(unittest.TestCase):
             with self.subTest(field=k),self.assertRaises(ValueError):combined(w=dict(workflow,**{k:val}))
         (folder/'spdx-sbom.json').write_bytes(json.dumps(spdx).encode()+b' ')
         with self.assertRaises(ValueError):combined()
+
+    def test_release_candidate_statement_scope_is_distinct_from_preview(self):
+        workflow='.github/workflows/npm-publish.yml'
+        subject='omidkh68-security-guardian-1.3.0.tgz'
+        statement=copy.deepcopy(self.statement)
+        cert=copy.deepcopy(self.cert)
+        signer='https://github.com/'+v.REPO+'/'+workflow+'@'+v.REF
+        statement['subject'][0]['name']=subject
+        statement['predicate']['buildDefinition']['externalParameters']['workflow']['path']=workflow
+        statement['predicate']['runDetails']['builder']['id']=signer
+        cert['subjectAlternativeName']=signer
+        result=self.result(statement,cert)
+        v.bind_statement(result,self.digest,self.sha,self.run,workflow=workflow,subject=subject)
+        with self.assertRaises(ValueError):v.bind_statement(result,self.digest,self.sha,self.run)
+        with self.assertRaises(ValueError):v.bind_statement(result,self.digest,self.sha,'124',workflow=workflow,subject=subject)
+        with self.assertRaises(ValueError):v.bind_statement(result,self.digest,self.sha,self.run,workflow=workflow,subject='other.tgz')
