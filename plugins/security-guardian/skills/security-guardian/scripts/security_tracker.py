@@ -437,7 +437,7 @@ def begin(args):
             prev = ledger['findings'].get(id_)
             if not prev:
                 entry = {'id': id_, 'control_id': cid, 'finding_key': key,
-                         'title': label, 'location': path, 'severity': signals[0]['suggested_severity'].upper(),
+                         'title': label, 'location': f"{path}:{signals[0]['line']}", 'severity': signals[0]['suggested_severity'].upper(),
                          'confidence': 'HEURISTIC_UNCONFIRMED', 'status': 'CANDIDATE',
                          'reason': 'Automated static signal only; confirm code path and real exploitability before remediation.',
                          'evidence': [f"{path}:{s['line']}" for s in signals[:12]],

@@ -30,6 +30,21 @@ class ReleaseCandidateRegressions(unittest.TestCase):
         self.source.write_text('export function access(u,d) {\n return u.tenantId === d.tenantId && u.id === d.ownerId;\n}\n')
         self.assertFalse(any(s['control_id'] == 'BIZ-01' for s in security_scan.process(self.root, 'auto')['signals']))
 
+    def test_fail_open_hint_and_candidate_line(self):
+        self.source.write_text('export function access() {\n try { return policy(); }\n catch (err) { return true; }\n}\n')
+        scan = security_scan.process(self.root, 'auto')
+        hits = [h for h in scan['signals'] if h['control_id'] == 'IAM-02']
+        self.assertEqual([h['line'] for h in hits], [3])
+        cmd = [sys.executable, str(SCRIPTS/'security_tracker.py'), 'begin', '--root', str(self.root), '--mode', 'audit', '--profile', 'auto']
+        subprocess.run(cmd, check=True, capture_output=True)
+        import json
+        ledger = json.loads((self.root/'.security-guardian/ledger.json').read_text())
+        finding = next(f for f in ledger['findings'].values() if f['control_id']=='IAM-02')
+        self.assertEqual(finding['location'], 'src/access.mjs:3')
+        self.assertEqual(finding['status'], 'CANDIDATE')
+        self.source.write_text('export function access() {\n try { return policy(); }\n catch (err) { return false; }\n}\n')
+        self.assertFalse(any(h['control_id']=='IAM-02' for h in security_scan.process(self.root,'auto')['signals']))
+
     def test_node_receipt_counts(self):
         try:
             binary, _ = security_test_runner._node_runtime(self.root)

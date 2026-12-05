@@ -545,7 +545,6 @@ def render_pdf(d,output,font=None,*,synthetic_demo=False):
             rows.append([p(key),p(n),Bar(n)])
         story.append(table(rows,[width*.28,width*.30,width*.42],header=True))
     else:story.append(p('No residual findings recorded. This does not establish security.'))
-    story.append(PageBreak())
     story.append(p('Priority actions','heading'))
     story.append(p('Up to five residual findings, ordered by recorded severity, then confirmed-open status, then ID. Not a risk score or a remediation SLA.','small'))
     if data['priorities']:
@@ -597,7 +596,6 @@ def render_pdf(d,output,font=None,*,synthetic_demo=False):
     for heading,key in [('Audit context','assessment_context'),('Scope','scope'),('Coverage','coverage'),('Changes in this run','delta')]:
         story.append(p(heading,'sub'))
         story.append(table([[p(label(k),'small'),p(readable(v))] for k,v in d[key].items()],[width*.40,width*.60]))
-    story.append(PageBreak())
     section(*nav[2])
     story.append(p('Each card retains the finding identity, recorded disposition, verification evidence and next action.','small'))
     if not d['findings']:story.append(band('No findings recorded. This does not establish security.'))
