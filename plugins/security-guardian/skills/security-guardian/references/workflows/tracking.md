@@ -30,7 +30,9 @@
 ## CLI (run once per invocation)
 
 ```bash
-TRACKER="${HOME}/.claude/skills/security-guardian/scripts/security_tracker.py"
+# Set this to the exact directory of the natively activated SKILL.md.
+# Do not infer the active skill from a global installation.
+TRACKER="${SKILL_DIR:?Set SKILL_DIR to the loaded skill directory}/scripts/security_tracker.py"
 python3 "$TRACKER" begin --root . --mode audit --scope "API and auth"
 # From stdout, use exact run ID returned by the tool:
 python3 "$TRACKER" record --root . --run 'v0001-20261115T120000Z-abcdef' --file /tmp/security-review.json
