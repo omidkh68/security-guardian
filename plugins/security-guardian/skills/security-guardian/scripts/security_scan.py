@@ -391,7 +391,7 @@ def _domains(component):
     domains = set(SHARED_DOMAINS)
     if 'Angular' in frameworks and 'frontend' in roles:
         domains.add('ANG')
-    if 'javascript_package' in component['capabilities']:
+    if not roles and 'javascript_package' in component.get('capabilities', []):
         domains.add('BIZ')
     if 'backend' in roles:
         domains.update(('API','BIZ'))
