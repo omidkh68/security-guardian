@@ -118,7 +118,7 @@ SKIP_REASONS=(
     'excluded_directory','symlink_directory','depth_limit_directory','file_count_limit',
     'symlink_or_nonfile','unsupported_file_type','excluded_sensitive_or_lockfile',
     'unreadable_stat','oversized_file','unreadable_directory','outside_selected_scope',
-    'invalid_source_encoding','unreadable_source',
+    'invalid_source_encoding','unreadable_source','test_fixture',
 )
 
 def coverage_gaps(coverage, signals):
