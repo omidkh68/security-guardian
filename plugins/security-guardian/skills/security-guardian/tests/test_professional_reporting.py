@@ -141,6 +141,34 @@ class ProfessionalReportTests(unittest.TestCase):
             test['execution_receipt']={**receipt,**bad}
             self.assertEqual(row()['verification_evidence'],'PRIOR_OR_UNAVAILABLE_LINK')
 
+    def test_verify_export_preserves_historical_partial_audit(self):
+        audit, ledger, scan = fixture()
+        audit['audit_completion'] = {'effective_result': 'PARTIAL', 'controls': [
+            {'control_id': 'API-07', 'disposition': 'NOT_RUN', 'reason': SECRET}]}
+        run = dict(audit, id='v0003-20261125T120002Z-abcdef', version=3,
+                   mode='verify', status='COMPLETED', previous_run_id=audit['id'])
+        del run['audit_completion']
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Path(tmp)
+            for manifest in (audit, run):
+                rd = store/'runs'/manifest['id']
+                rd.mkdir(parents=True)
+                (rd/'manifest.json').write_text(json.dumps(manifest))
+            rd = store/'runs'/run['id']
+            (rd/'findings.json').write_text(json.dumps(ledger))
+            (rd/'scanner.json').write_text(json.dumps(scan))
+            for view in ('management', 'technical'):
+                result = json.loads(r.export_report(store, rd, run, format='json', view=view).read_text())
+                self.assertEqual(result['run']['status'], 'COMPLETED')
+                self.assertEqual(result['assessment_context'], {'status':'PARTIAL', 'run_version':1,
+                    'controls_not_run':1, 'controls_unaccounted':144})
+                self.assertNotIn(SECRET, json.dumps(result))
+                self.assertIn('PARTIAL', r.markdown(result))
+            (store/'runs'/audit['id']/'manifest.json').unlink()
+            result = json.loads(r.export_report(store, rd, run, format='json').read_text())
+            self.assertEqual(result['assessment_context']['status'], 'UNKNOWN')
+            self.assertIsNone(result['assessment_context']['controls_not_run'])
+
     def test_historical_reexport_and_protected_outputs(self):
         run,ledger,scan=fixture()
         with tempfile.TemporaryDirectory() as tmp:

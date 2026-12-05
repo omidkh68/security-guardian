@@ -4,6 +4,8 @@ All notable changes to this open-source distribution are documented here. Dates 
 
 ## [Unreleased]
 
+- Preserve preceding audit status and unrun control counts in verification reports; distinguish handbook mapping from standards mapping.
+
 ### Release candidate
 - Prepare coherent v1.3.0 manifests for exact non-publishing candidate evidence; no tag, staging or publication authorized. Existing release gate remains mandatory (#105).
 

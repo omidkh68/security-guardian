@@ -140,7 +140,56 @@ def coverage_gaps(coverage, signals):
         'optional_tool_execution_evidence':'NOT_AVAILABLE_FROM_SCANNER_SNAPSHOT',
     }
 
-def build_export(run,ledger,scan,*,view='management',cumulative=False,private_details=False):
+def audit_context(run, catalog_ids):
+    """Only bounded counts from the actual finalized audit; never raw review prose."""
+    result = {'status': 'UNKNOWN', 'run_version': None, 'controls_not_run': None,
+              'controls_unaccounted': None}
+    if not run or run.get('mode') != 'audit':
+        return result
+    result.update(status=enum(run.get('status'), RUN_STATES), run_version=count(run.get('version')))
+    gate = obj(run.get('audit_completion'))
+    rows = gate.get('controls')
+    if gate.get('effective_result') != run.get('status') or not isinstance(rows, list) or len(rows) > len(catalog_ids):
+        return result
+    seen = set()
+    not_run = 0
+    for row in rows:
+        row = obj(row)
+        cid = row.get('control_id')
+        disposition = row.get('disposition')
+        if not isinstance(cid, str) or cid not in catalog_ids or cid in seen or disposition not in ('REVIEWED', 'NOT_APPLICABLE', 'NOT_RUN'):
+            return result
+        seen.add(cid)
+        not_run += disposition == 'NOT_RUN'
+    result.update(controls_not_run=not_run, controls_unaccounted=len(catalog_ids)-len(seen))
+    return result
+
+
+def preceding_audit(store, run):
+    """Follow only the selected historical run's predecessor chain, never the live ledger."""
+    current = run
+    for _ in range(1000):
+        if current.get('mode') == 'audit':
+            return current
+        ident = current.get('previous_run_id')
+        if not isinstance(ident, str) or not re.fullmatch(r'v\d{4,}-\d{8}T\d{6}Z-[0-9a-f]{6}', ident):
+            return None
+        directory = store / 'runs' / ident
+        if (store / 'runs').is_symlink() or directory.is_symlink():
+            return None
+        try:
+            prior = read_evidence(directory / 'manifest.json')
+        except (OSError, ValueError, RecursionError):
+            return None
+        if (not isinstance(prior, dict) or prior.get('id') != ident or
+                prior.get('status') not in RUN_STATES or type(prior.get('version')) is not int or
+                type(current.get('version')) is not int or prior['version'] >= current['version']):
+            return None
+        current = prior
+    return None
+
+
+def build_export(run,ledger,scan,*,view='management',cumulative=False,private_details=False,prior_audit=None):
     """Project-controlled prose is excluded by construction unless explicitly private."""
     if view not in {'management','technical'}:raise ValueError('Unknown report view')
     crosswalk=standards.load()
@@ -218,6 +267,7 @@ def build_export(run,ledger,scan,*,view='management',cumulative=False,private_de
              'evidence_items':number_of(f.get('evidence')),'verification_evidence':evidence_status,
              'linked_test':linked[1]['ref'] if linked_ok else None,'linked_test_quality':linked[1]['evidence_quality'] if linked_ok else None,
              'standard_relationships':[{'reference':m['reference'],'relationship':m['relationship']} for m in links],
+             'handbook_mapping_status':enum(obj(f.get('mapping')).get('status','LEGACY_UNREVIEWED'),('MATCHED','MISMATCH','NEEDS_REVIEW','OVERRIDDEN','LEGACY_UNREVIEWED')),
              'standard_mapping_status':cross.get(cid,{}).get('status','UNMAPPED'),'standard_applicability':'NOT_ASSESSED',
              'standard_verification':'NOT_VERIFIED'}
         if view=='technical':
@@ -240,6 +290,7 @@ def build_export(run,ledger,scan,*,view='management',cumulative=False,private_de
     d={'schema_version':1,'view':view,'privacy':'PRIVATE_DETAILS_REVIEW_REQUIRED' if private_details else 'STRUCTURED_SUMMARY_NO_PROJECT_PROSE',
        'snapshot_kind':'CUMULATIVE_AT_FINALIZATION' if cumulative else 'VERSIONED_AT_FINALIZATION',
        'run':{'version':count(run.get('version')),'status':enum(run.get('status'),RUN_STATES),'mode':enum(run.get('mode'),MODES)},
+       'assessment_context':audit_context(run if run.get('mode')=='audit' else prior_audit, set(catalog)),
        'scope':{'status':enum(scope.get('status'),('RESOLVED','NEEDS_SELECTION','LEGACY_UNSCOPED')),
                 'profile':enum(scope.get('selected_profile'),PROFILES),'selected_components':number_of(scope.get('selected_roots')),
                 'excluded_components':number_of(scope.get('excluded_components')),
@@ -260,6 +311,7 @@ def build_export(run,ledger,scan,*,view='management',cumulative=False,private_de
        'findings':rows,'tests':test_rows,
        'limitations':['No compliance or penetration test certification.','Counts are finding/test records, not passed controls or individual test cases.',
                       'A linked manual PASS is reported evidence, not independent execution attestation.',
+                      'Local verification does not establish independent human, deployment or runtime verification. A completed fix or verify run does not complete its preceding audit.',
                       'Unknown or unrecorded scope and coverage remain unknown. Optional tools not evidenced by the snapshot are not assumed to have run.',
                       'Skipped counts are file or directory events, not a count of unique uninspected files. Global and per-control omissions can overlap; do not add them.',
                       'Recorded project reasons, commands, paths, raw evidence and logs are private by default; displayed reason and action are status-based guidance.',
@@ -278,7 +330,7 @@ def markdown(d):
            'Run version: '+str(d['run']['version'])+' | '+d['run']['status']+' | '+d['run']['mode'],'',
            '## Executive summary','']
     for k,v in d['counts'].items():lines.append('- '+esc(k)+': '+esc(json.dumps(v,sort_keys=True)))
-    for heading,key in [('Scope','scope'),('Coverage','coverage'),('Changes in this run','delta')]:
+    for heading,key in [('Audit context','assessment_context'),('Scope','scope'),('Coverage','coverage'),('Changes in this run','delta')]:
         lines.extend(['','## '+heading,''])
         lines.extend('- '+esc(k)+': '+esc(v) for k,v in d[key].items())
     lines.extend(['','## Findings and residual risks',''])
@@ -416,6 +468,7 @@ def render_pdf(d,output,font=None,*,synthetic_demo=False):
                   p('CONFIDENTIAL  /  REVIEW BEFORE SHARING','sub'),
                   p(d['privacy'].replace('_',' '),'small'),
                   p('Based on recorded evidence in the selected finalized snapshot. Not a compliance certificate or a guarantee of security.'),
+                  p('Preceding or selected audit: '+d['assessment_context']['status']+' | Controls not run: '+readable(d['assessment_context']['controls_not_run'])+' | Unaccounted: '+readable(d['assessment_context']['controls_unaccounted']),'sub'),
                   p('Report navigation','heading')])
     if synthetic_demo:
         story.append(band('SYNTHETIC DEMONSTRATION - no customer data or assessed project.'))
@@ -541,7 +594,7 @@ def render_pdf(d,output,font=None,*,synthetic_demo=False):
     story.append(field('test_records',counts['test_records'],'body'))
     story.append(band('A manual PASS is reported evidence. A local receipt is bounded to the recorded inputs and assertions; neither establishes independent certification.'))
     section(*nav[1])
-    for heading,key in [('Scope','scope'),('Coverage','coverage'),('Changes in this run','delta')]:
+    for heading,key in [('Audit context','assessment_context'),('Scope','scope'),('Coverage','coverage'),('Changes in this run','delta')]:
         story.append(p(heading,'sub'))
         story.append(table([[p(label(k),'small'),p(readable(v))] for k,v in d[key].items()],[width*.40,width*.60]))
     story.append(PageBreak())
@@ -624,7 +677,7 @@ def export_report(store,rdir,run,*,cumulative=False,output=None,font=None,view='
         raise ValueError('Explicit output inside tracking storage must use the designated report path')
     # Entire immutable snapshot includes previous unresolved findings. Never read the live ledger.
     ledger=read_evidence(rdir/'findings.json');scan=read_evidence(rdir/'scanner.json')
-    d=build_export(run,ledger,scan,view=view,cumulative=cumulative,private_details=private_details)
+    d=build_export(run,ledger,scan,view=view,cumulative=cumulative,private_details=private_details,prior_audit=preceding_audit(store,run))
     target.parent.mkdir(parents=True,exist_ok=True)
     fd,tmp=tempfile.mkstemp(prefix='.sg-report-',suffix='.'+format,dir=target.parent);os.close(fd)
     temp=Path(tmp)
