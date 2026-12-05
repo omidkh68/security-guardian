@@ -343,7 +343,8 @@ See [tracking contracts](docs/tracking.md) and [internal tracking workflow](plug
 - **Offline heuristic scanner.** No dependency installation, host scanning, external HTTP calls, or changes to application code.
 - **Tracker is a recorder, not a security testing engine.** Evidence/results come from actual review and commands executed with permission; do not invent them.
 - **Approval for high-risk changes.** Auth, RBAC, OTP, payments, PKI, DB migrations, SSH/firewall, CI secrets and production deployments are not auto-modified just because someone requests a broad fix.
-- **Private by default.** Audit history may expose internal architecture or unpatched vulnerabilities. `.gitignore` protects this repo only; add `.security-guardian/` to each target project's `.gitignore` if necessary.
+- **Private by default.** Audit history may expose internal architecture or unpatched vulnerabilities. `.gitignore` protects this repo only; add `.security-guardian/` to each target project's `.gitignore` if necessary. New tracker runs create a private-directory .gitignore if absent; existing rules and already tracked evidence are not changed. Verify Git status before staging.
+- The bounded JavaScript access-file exception hint flags a direct catch-return-true pattern for manual review; it is not a general fail-open detector. New scanner candidates retain the first observed source line while stable IDs remain unchanged.
 - **Threat-model-aware.** Client-side guards, obfuscation, WAF and AI summaries are not substitutes for server enforcement and empirical testing.
 
 See [SECURITY.md](SECURITY.md), [security/trust model](docs/security-model.md), and [OWASP references](docs/provenance.md).

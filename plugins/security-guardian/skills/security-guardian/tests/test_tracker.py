@@ -24,6 +24,17 @@ class TrackingTests(unittest.TestCase):
             self.fail(f'Unexpected code {cp.returncode} != {expected}\nstdout={cp.stdout}\nstderr={cp.stderr}')
         return json.loads(cp.stdout) if cp.returncode == 0 and cp.stdout.startswith('{') else cp
 
+    def test_generated_evidence_ignored_without_touching_project_rules(self):
+        subprocess.run(['git', 'init', '-q', str(self.root)], check=True)
+        rules = self.root / '.gitignore'
+        rules.write_text('existing-rule\n')
+        run = self.call('begin', '--mode', 'audit')
+        path = '.security-guardian/runs/' + run['run_id'] + '/manifest.json'
+        checked = subprocess.run(['git', '-C', str(self.root), 'check-ignore', path],
+                                 capture_output=True, text=True)
+        self.assertEqual(checked.returncode, 0)
+        self.assertEqual(rules.read_text(), 'existing-rule\n')
+
     def test_incomplete_scanner_coverage_is_visible_in_tracker(self):
         (self.root / 'bad.ts').write_bytes(b'\xff\xfe')
         run = self.call('begin', '--mode', 'audit')

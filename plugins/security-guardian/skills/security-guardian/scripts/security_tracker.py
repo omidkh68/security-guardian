@@ -26,7 +26,7 @@ import security_test_runner
 import security_remediation
 import security_evidence
 
-VERSION = '1.1.0'
+VERSION = (Path(__file__).resolve().parents[1] / 'VERSION').read_text(encoding='utf-8').strip()
 TRACK_DIR = '.security-guardian'
 STATUSES = {'CANDIDATE', 'NEEDS_REVIEW', 'CONFIRMED_OPEN', 'FIXED_UNVERIFIED',
             'VERIFIED_FIXED', 'DEFERRED', 'BLOCKED', 'FALSE_POSITIVE', 'ACCEPTED_RISK', 'SUPERSEDED'}
@@ -404,6 +404,13 @@ def begin(args):
     scan = security_scan.process(root,args.profile,args.component)
     with locked(store):
         index, ledger = load_state(store)
+        # A local ignore rule protects newly generated evidence without editing
+        # project-owned .gitignore or Git configuration. Never overwrite an existing rule.
+        try:
+            with (store / '.gitignore').open('x', encoding='utf-8') as ignore:
+                ignore.write('*\n')
+        except FileExistsError:
+            pass
         version = index['next_version']
         run_id = f'v{version:04d}-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{secrets.token_hex(3)}'
         rdir = store / 'runs' / run_id
@@ -430,7 +437,7 @@ def begin(args):
             prev = ledger['findings'].get(id_)
             if not prev:
                 entry = {'id': id_, 'control_id': cid, 'finding_key': key,
-                         'title': label, 'location': path, 'severity': signals[0]['suggested_severity'].upper(),
+                         'title': label, 'location': f"{path}:{signals[0]['line']}", 'severity': signals[0]['suggested_severity'].upper(),
                          'confidence': 'HEURISTIC_UNCONFIRMED', 'status': 'CANDIDATE',
                          'reason': 'Automated static signal only; confirm code path and real exploitability before remediation.',
                          'evidence': [f"{path}:{s['line']}" for s in signals[:12]],
