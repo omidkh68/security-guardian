@@ -238,7 +238,8 @@ def _express_fastify_rules(p, express_component, fastify_component):
 
 def _rules_for_file(p, allowed_domains, web_core, backend_core=False, nest=False,
                     react_next=False, next_component=False, vue_nuxt=False, nuxt_component=False,
-                    svelte_kit=False, kit_component=False, express_component=False, fastify_component=False):
+                    svelte_kit=False, kit_component=False, express_component=False, fastify_component=False,
+                    javascript_package=False):
     """Select scoped pack rules once per file; retain unscoped legacy matching."""
     for cid, label, regex, extensions, confidence, severity in PATTERNS:
         if allowed_domains is not None and not nest and label in NEST_ONLY_LABELS:
@@ -256,7 +257,9 @@ def _rules_for_file(p, allowed_domains, web_core, backend_core=False, nest=False
             if allowed_domains is not None and cid.split('-')[0] not in allowed_domains:
                 continue
             if p.suffix not in extensions and p.name not in extensions:
-                continue
+                if not (javascript_package and p.suffix in BACKEND_CORE_SUFFIXES and
+                        label == 'Tenant equality alone requires object ownership policy review'):
+                    continue
         if allowed_domains is not None and label == 'Wildcard CORS origin hint':
             # The historic regex includes Nest-specific enableCors(). Keep that
             # branch only for Nest's original file eligibility.
@@ -388,6 +391,8 @@ def _domains(component):
     domains = set(SHARED_DOMAINS)
     if 'Angular' in frameworks and 'frontend' in roles:
         domains.add('ANG')
+    if 'javascript_package' in component['capabilities']:
+        domains.add('BIZ')
     if 'backend' in roles:
         domains.update(('API','BIZ'))
     if 'mobile' in roles:
@@ -422,6 +427,7 @@ def resolve_scope(root, files, coverage, profile='auto', requested=()):
                     if not isinstance(values,dict):
                         raise ValueError('invalid dependency table')
                     deps.update(values)
+                rec['capabilities'].add('javascript_package')
                 if obj.get('workspaces'):
                     rec['capabilities'].add('workspace')
                 for key,name in FRONTEND_PACKAGES.items():
@@ -2125,7 +2131,8 @@ def process(root:Path, profile=None, components=()):
                                          owner in react_roots, owner in next_roots,
                                          owner in vue_roots, owner in nuxt_roots,
                                          owner in svelte_roots, owner in kit_roots,
-                                         owner in express_roots, owner in fastify_roots))
+                                         owner in express_roots, owner in fastify_roots,
+                                         'javascript_package' in selected_by_root.get(owner, {}).get('capabilities', [])))
             if owner in express_fastify_roots and p.suffix in BACKEND_CORE_SUFFIXES:
                 express_fastify_files += 1
             if owner in svelte_roots and (p.suffix == '.svelte' or (owner in kit_roots and p.suffix in WEB_CORE_SUFFIXES)):
