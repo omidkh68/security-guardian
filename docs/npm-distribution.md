@@ -121,3 +121,7 @@ The maintainer approved a non-publishing release candidate on 2026-11-30. `npm-p
 
 
 Candidate note: private v1.2.1 examples are historical. Use prepare for the v1.3.0 candidate; standards CI evidence does not replace candidate signature verification.
+
+### Native candidate workflow regression checks
+
+After installing the candidate, confirm the actual natively activated Skill directory and VERSION; use that directory for tracker commands rather than a global path. For a reviewed high-risk patch, finalize the fix run with the finding still FIXED_UNVERIFIED, then begin a separate verify run with the same component scope. Preserve the approved plan and fix identity; collect fresh finding-specific test receipts before requesting VERIFIED_FIXED. The Node adapter runs explicitly authorized trusted test files in a fixed worker without Node's per-file process isolation; this is not a sandbox or independent attestation. Empty, skipped or failed tests cannot establish passing evidence. Generic JavaScript package discovery now permits a tenant-only authorization heuristic without inferring an HTTP server. Review the signal manually. Native practical candidate evaluation currently targets Claude and Codex; Gemini and Antigravity authenticated execution is deferred, not passed. Automated compatibility and all existing release gates remain unchanged.
