@@ -60,7 +60,7 @@ import {run} from 'node:test';
 const summaries=[];
 let realTests=0, filePasses=0;
 try {
-  for await(const event of run({files:[process.argv[2]],concurrency:1})) {
+  for await(const event of run({files:[process.argv[2]],concurrency:1,isolation:'none'})) {
     if(event.type==='test:summary' && !event.data.file) summaries.push(event.data);
     if(event.type==='test:pass'||event.type==='test:fail') {
       const d=event.data;
