@@ -522,7 +522,7 @@ def record(args):
         test_by_id = {t['test_id']: t for t in run['tests'] if 'test_id' in t}
         for e in entries:
             if e['status'] in {'FIXED_UNVERIFIED','VERIFIED_FIXED'}:
-                _validate_remediation_link(root,run,e)
+                _validate_remediation_link(root,run,e,index,ledger)
             if e['status'] == 'VERIFIED_FIXED':
                 verification = e['verification']
                 test = test_by_id.get(verification['test_id'])
@@ -598,7 +598,7 @@ def _selected_inputs(root, run, finding, files, test_file, adapter='python-unitt
         raise ValueError('Local execution requires an explicitly resolved run scope')
     if not security_test_runner.valid_test_file(test_file,adapter):
         raise ValueError('An explicit test module matching the selected adapter is required')
-    location = re.sub(r':\d+(?::\d+)?$', '', finding['location'])
+    location = re.sub(r':\d+(?:-\d+|:\d+)?$', '', finding['location'])
     if location not in files or test_file not in files or location == test_file:
         raise ValueError('Select the finding source file and a distinct test module')
     fix_files = finding.get('fix', {}).get('files', [])
@@ -623,12 +623,12 @@ def _selected_inputs(root, run, finding, files, test_file, adapter='python-unitt
 
 
 def _remediation_scope(root, run, finding, files):
-    if run['mode']!='fix' or not finding or finding['status'] not in {'CONFIRMED_OPEN','FIXED_UNVERIFIED','VERIFIED_FIXED'}:
+    if run['mode'] not in {'fix','verify'} or not finding or finding['status'] not in {'CONFIRMED_OPEN','FIXED_UNVERIFIED','VERIFIED_FIXED'}:
         raise ValueError('Remediation evidence requires a confirmed finding in an active fix run')
     scope=run.get('scope_resolution') or {}
     if scope.get('status')!='RESOLVED' or not scope.get('selected_roots'):
         raise ValueError('Remediation requires resolved component scope')
-    location=re.sub(r':\d+(?::\d+)?$', '', finding['location'])
+    location=re.sub(r':\d+(?:-\d+|:\d+)?$', '', finding['location'])
     if location not in files:
         raise ValueError('Include the finding source in approved paths')
     coverage={}
@@ -653,6 +653,8 @@ def prepare_fix(args):
         index,ledger=load_state(store)
         rdir,run=ensure_run(store,index,args.run)
         finding=ledger['findings'].get(args.finding_id)
+        if run['mode'] != 'fix':
+            raise ValueError('Preparation requires a fix run')
         _remediation_scope(root,run,finding,args.file)
         if finding['status']!='CONFIRMED_OPEN':
             raise ValueError('Prepare before editing an open confirmed finding')
@@ -683,6 +685,8 @@ def review_fix(args):
         if not plan or plan['status']!=('REVIEWED' if args.rollback else 'PREPARED'):
             raise ValueError('No eligible remediation plan')
         finding=ledger['findings'].get(plan['finding_id'])
+        if run['mode'] != 'fix':
+            raise ValueError('Review requires a fix run')
         _remediation_scope(root,run,finding,plan['files'])
         if plan['scope_stamp']!=_finding_stamp(run['scope_resolution']) or (
                 not args.rollback and plan['finding_stamp']!=_finding_stamp(finding)):
@@ -708,17 +712,35 @@ def review_fix(args):
     print(dump({'plan_id':plan['plan_id'],'status':plan['status'],'finding_id':plan['finding_id']}).strip())
 
 
-def _validate_remediation_link(root,run,entry):
+def _validate_remediation_link(root,run,entry,index=None,ledger=None):
     fix=entry['fix']
     plan_id=fix.get('remediation_plan_id')
     # Legacy unstructured records remain explicitly human-reported. A declared
     # high-risk patch or an active plan must not bypass its review.
     active=[p for p in run.get('remediation_plans',[]) if p['finding_id']==entry['id']]
+    origin = run
+    if run['mode'] == 'verify' and index is not None and ledger is not None:
+        existing = ledger['findings'].get(entry['id'], {})
+        prior_fix = existing.get('fix', {})
+        if prior_fix.get('remediation_plan_id'):
+            if existing.get('status') != 'FIXED_UNVERIFIED' or fix != prior_fix:
+                raise ValueError('Verification must preserve the approved fix identity')
+            origin = next((r for r in index['runs']
+                           if r['id'] == existing.get('last_reviewed_run')
+                           and r['mode'] == 'fix' and r.get('finished_at')
+                           and r['version'] < run['version']), None)
+            if origin is None:
+                raise ValueError('Verification requires a finalized originating fix run')
+            old_scope, new_scope = origin.get('scope_resolution', {}), run.get('scope_resolution', {})
+            if any(old_scope.get(k) != new_scope.get(k) for k in
+                   ('selected_roots', 'selected_profile', 'components', 'excluded_components')):
+                raise ValueError('Verification scope differs from approved fix scope')
+            active = [p for p in origin.get('remediation_plans', []) if p['finding_id'] == entry['id']]
     if not plan_id and fix.get('risk_class')!='HIGH' and not active:
         return
     plan=next((p for p in active if p['plan_id']==plan_id),None)
     if (not plan or plan['status']!='REVIEWED'
-            or plan['scope_stamp']!=_finding_stamp(run.get('scope_resolution'))
+            or plan['scope_stamp']!=_finding_stamp(origin.get('scope_resolution'))
             or fix.get('risk_class')!=plan['risk_class']
             or fix.get('summary')!=plan['change_summary']
             or entry['title']!=plan['finding_title'] or entry['location']!=plan['finding_location']
