@@ -4,6 +4,8 @@ All notable changes to this open-source distribution are documented here. Dates 
 
 ## [Unreleased]
 
+- RC4: preserve explicit tracker root in either CLI position; reject conflicting roots before writes; add a review-only missing-identifier equality hint and recognize test fixture skip metadata.
+
 - Add a bounded access-file catch-return-true candidate hint, preserve initial candidate source line without changing stable IDs, and remove unnecessary PDF page breaks.
 
 - Preserve preceding audit status and unrun control counts in verification reports; distinguish handbook mapping from standards mapping.

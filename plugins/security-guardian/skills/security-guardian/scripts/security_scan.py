@@ -55,6 +55,7 @@ PATTERNS = [
  ('BIZ-02','Client-supplied privileged entity field',r'\b(?:body|dto|request\.body)\.(?:isAdmin|isPaid|tenantId|role|certificateStatus|paid)\b',{'.ts','.js'},'low','high'),
  # Scoped Node backend only (empty legacy extensions).
  ('IAM-02','Authorization exception permits access',r'^\s*(?:}\s*)?catch\s*(?:\([^()\n]{1,120}\))?\s*\{\s*return\s+true\s*(?:;|\}|$)',set(),'low','high'),
+ ('IAM-02','Identifier equality requires missing-value guard review',r'^\s*return\s+[A-Za-z_$][\w$]*(?:\?\.|\.)tenantId\s*===\s*[A-Za-z_$][\w$]*(?:\?\.|\.)tenantId\s*&&\s*[A-Za-z_$][\w$]*(?:\?\.|\.)id\s*===\s*[A-Za-z_$][\w$]*(?:\?\.|\.)ownerId\s*;?\s*$',set(),'low','high'),
  ('BIZ-01','Tenant equality alone requires object ownership policy review',r'^\s*return\s+[A-Za-z_$][\w$]*\.tenantId\s*===\s*[A-Za-z_$][\w$]*\.tenantId\s*;?\s*$',set(),'low','high'),
  ('MOB-01','Mobile plaintext preferences for secret-like field',r'(?:(?:setString|getString)\(\s*[\'\"](?:token|password|refreshToken|privateKey))',{'.dart'},'medium','high'),
  ('MOB-02','TLS certificate acceptance override',r'badCertificateCallback\s*=|onBadCertificate\s*=|HttpOverrides\.global',{'.dart'},'medium','high'),
@@ -244,7 +245,7 @@ def _rules_for_file(p, allowed_domains, web_core, backend_core=False, nest=False
                     javascript_package=False):
     """Select scoped pack rules once per file; retain unscoped legacy matching."""
     for cid, label, regex, extensions, confidence, severity in PATTERNS:
-        if label == 'Authorization exception permits access':
+        if label in {'Authorization exception permits access', 'Identifier equality requires missing-value guard review'}:
             # Restrict the textual hint to explicitly access-related JS files.
             # No inference of exploitability or complete control flow.
             if not (javascript_package and p.suffix in BACKEND_CORE_SUFFIXES and
@@ -266,7 +267,7 @@ def _rules_for_file(p, allowed_domains, web_core, backend_core=False, nest=False
                 continue
             if p.suffix not in extensions and p.name not in extensions:
                 if not (javascript_package and p.suffix in BACKEND_CORE_SUFFIXES and
-                        label in {'Tenant equality alone requires object ownership policy review', 'Authorization exception permits access'}):
+                        label in {'Tenant equality alone requires object ownership policy review', 'Authorization exception permits access', 'Identifier equality requires missing-value guard review'}):
                     continue
         if allowed_domains is not None and label == 'Wildcard CORS origin hint':
             # The historic regex includes Nest-specific enableCors(). Keep that

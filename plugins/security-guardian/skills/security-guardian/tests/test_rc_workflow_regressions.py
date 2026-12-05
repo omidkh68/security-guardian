@@ -45,6 +45,34 @@ class ReleaseCandidateRegressions(unittest.TestCase):
         self.source.write_text('export function access() {\n try { return policy(); }\n catch (err) { return false; }\n}\n')
         self.assertFalse(any(h['control_id']=='IAM-02' for h in security_scan.process(self.root,'auto')['signals']))
 
+    def test_root_before_and_after_subcommand_isolation(self):
+        tracker = [sys.executable, str(SCRIPTS/'security_tracker.py')]
+        with tempfile.TemporaryDirectory() as cwd:
+            other = Path(cwd)
+            for args in (['--root', str(self.root), 'begin'], ['begin', '--root', str(self.root)]):
+                subprocess.run(tracker + args, cwd=other, check=True, capture_output=True)
+                self.assertFalse((other/'.security-guardian').exists())
+            self.assertTrue((self.root/'.security-guardian/ledger.json').exists())
+            failed = subprocess.run(tracker + ['--root', str(other), 'begin', '--root', str(self.root)], cwd=other, capture_output=True)
+            self.assertEqual(failed.returncode, 2)
+            self.assertFalse((other/'.security-guardian').exists())
+
+    def test_missing_identifier_candidate(self):
+        for expression in ('u.tenantId === d.tenantId && u.id === d.ownerId',
+                           'u?.tenantId === d?.tenantId && u?.id === d?.ownerId'):
+            self.source.write_text('export function access(u,d) {\n return '+expression+';\n}\n')
+            hits = [h for h in security_scan.process(self.root, 'auto')['signals'] if h['control_id']=='IAM-02']
+            self.assertEqual([h['line'] for h in hits], [2])
+            self.assertEqual(hits[0]['status'], 'HEURISTIC_REVIEW_ONLY')
+        self.source.write_text('export function access(u,d) {\n return false;\n}\n')
+        self.assertFalse(any(h['control_id']=='IAM-02' for h in security_scan.process(self.root,'auto')['signals']))
+
+    def test_test_fixture_skip_metadata(self):
+        import security_report
+        gaps = security_report.coverage_gaps({'skipped': {'test_fixture': 3}}, {})
+        self.assertEqual(gaps['skip_reason_metadata'], 'RECORDED')
+        self.assertEqual(gaps['skipped_file_or_directory_events'], 3)
+
     def test_node_receipt_counts(self):
         try:
             binary, _ = security_test_runner._node_runtime(self.root)
