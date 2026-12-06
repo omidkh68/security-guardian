@@ -19,6 +19,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      private_preview: ${{ steps.mode.outputs.private_preview }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -29,12 +31,25 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
+      - name: Classify private-preview applicability
+        id: mode
+        run: |
+          set -euo pipefail
+          node --input-type=commonjs - <<'JS'
+          const fs = require('node:fs');
+          const p = require('./package.json');
+          if (p.private !== true && p.private !== false) throw new Error('Invalid privacy declaration');
+          if (p.private === false && !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(p.version)) throw new Error('Expected stable candidate');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'private_preview=' + p.private + '\n');
+          if (!p.private) console.log('NOT_APPLICABLE: stable candidate uses npm-publish prepare; no preview attestation performed');
+          JS
       - name: Validate pinned SLSA normative sources
         run: |
           set -euo pipefail
           python -m unittest discover -s scripts -p test_slsa_sources.py -v
           python scripts/verify_slsa_sources.py | tee "$RUNNER_TEMP/slsa-source-evidence.json"
       - name: Build and smoke-test exact preview without publishing
+        if: steps.mode.outputs.private_preview == 'true'
         run: |
           set -euo pipefail
           node -e 'if(require("./package.json").private!==true)process.exit(1)'
@@ -47,6 +62,7 @@ jobs:
           mv -- "$file" preview.tgz
           sha256sum preview.tgz > SHA256SUMS
       - name: Generate SBOMs from the exact tested preview
+        if: steps.mode.outputs.private_preview == 'true'
         run: |
           set -euo pipefail
           dir="$RUNNER_TEMP/sg-provenance"
@@ -69,6 +85,7 @@ jobs:
           )
           (cd "$dir" && sha256sum --check SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.mode.outputs.private_preview == 'true'
         with:
           name: private-preview
           path: |
@@ -87,7 +104,7 @@ jobs:
           retention-days: 7
   attest:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.private_preview == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -105,7 +122,7 @@ jobs:
           subject-path: preview/preview.tgz
   verify:
     needs: [build, attest]
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.private_preview == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
