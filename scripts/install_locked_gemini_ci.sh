@@ -18,6 +18,8 @@ echo 'e8f9a84bce0148e543c99f776592b00882e368e48c870c292d3ff4d9844e5232  script/i
 echo 'd109f66e121abf3b2d7d94d18371de4155459444f5b73e7b8168426a93aebe78  scripts/post-install.js' | (cd "$pty" && sha256sum -c -)
 echo '133d8fd357bdf7b30b7f0904d7abec5dadac406233ecbbff060d79ccea4358e1  binding.gyp' | (cd "$pty" && sha256sum -c -)
 offline node "$keytar/script/install.js"
+# Load the exact addon directly first: the vendor wrapper suppresses loader errors.
+offline node -e 'require(process.argv[1])' "$keytar/build/Release/keytar.node"
 # Use node-gyp bundled with the CI-selected npm and local Node headers; no network or fallback downloads.
 node_root="$(dirname "$(dirname "$(realpath "$(command -v node)")")")"
 gyp="$(npm root -g)/npm/node_modules/node-gyp/bin/node-gyp.js"

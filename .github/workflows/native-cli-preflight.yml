@@ -37,6 +37,19 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
+      - name: Ensure Gemini Keytar system runtime is present
+        if: matrix.agent == 'gemini'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! ldconfig -p | grep -F 'libsecret-1.so.0' > /dev/null; then
+            sudo apt-get update
+            version="$(apt-cache policy libsecret-1-0 | awk '$1=="Candidate:" {print $2}')"
+            test -n "$version" && test "$version" != '(none)'
+            sudo apt-get install -y --no-install-recommends "libsecret-1-0=$version"
+          fi
+          dpkg-query -W libsecret-1-0
+          ldconfig -p | grep -F 'libsecret-1.so.0'
       - name: Install and inspect actual CLI (no credentials or model requests)
         shell: bash
         env:
