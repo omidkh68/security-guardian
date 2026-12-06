@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - '.github/workflows/native-cli-preflight.yml'
+      - 'scripts/fixtures/native-codex/**'
+      - 'scripts/verify_npm_lock_candidate.py'
       - 'plugins/security-guardian/skills/security-guardian/scripts/security_project.py'
       - 'plugins/security-guardian/skills/security-guardian/scripts/security_scan.py'
       - 'plugins/security-guardian/skills/security-guardian/tests/test_project_profile.py'
@@ -47,7 +49,23 @@ jobs:
           export NPM_CONFIG_FETCH_RETRIES=1
           export NPM_CONFIG_FETCH_TIMEOUT=60000
           unset OPENAI_API_KEY ANTHROPIC_API_KEY GEMINI_API_KEY GOOGLE_API_KEY GH_TOKEN GITHUB_TOKEN NODE_AUTH_TOKEN
-          npm install --prefix "$home/tools" --no-audit --no-fund --save-exact "$PACKAGE"
+          if [ "$AGENT" = codex ]; then
+            source="$GITHUB_WORKSPACE/scripts/fixtures/native-codex"
+            mkdir -p "$home/tools"
+            cp "$source/package.json" "$source/package-lock.json" "$home/tools/"
+            python3 "$GITHUB_WORKSPACE/scripts/verify_npm_lock_candidate.py" "$home/tools" "$home/candidate.json"
+            python3 - "$home/candidate.json" <<'PYLOCK'
+          import json, sys
+          report = json.load(open(sys.argv[1]))
+          assert report['lock_sha256'] == '27c036875e51b773fb5cf1324b458f6264b4a53a3e93d61a6990828d11e2710f'
+          assert all(not row['has_install_script'] for row in report['packages'])
+          PYLOCK
+            npm ci --prefix "$home/tools" --ignore-scripts --no-audit --no-fund
+            cmp "$source/package.json" "$home/tools/package.json"
+            cmp "$source/package-lock.json" "$home/tools/package-lock.json"
+          else
+            npm install --prefix "$home/tools" --no-audit --no-fund --save-exact "$PACKAGE"
+          fi
           cli="$home/tools/node_modules/.bin/$AGENT"
           test -x "$cli"
           timeout 60 "$cli" --version

@@ -57,3 +57,7 @@ Supersedes the previous Python 3.10 PDF CI baseline if approved and merged. Revi
 The review-only workflow resolves exact existing Codex, Claude and Gemini CLI versions into candidate npm lockfiles with lifecycle scripts disabled and no package execution. The existing verifier checks registry URLs, SHA-512 integrity and exact direct versions. Candidates must be reviewed before adoption; native install workflows remain unchanged, including their runtime checks. No publisher authenticity or independent code review is implied.
 
 The Codex 0.169.0 diagnostic identified six exact optional platform aliases. The verifier permits only the observed top-level aliases, with the matching parent optional dependency declaration, target version, canonical registry tarball and SHA-512 integrity. All other aliases remain rejected. The output remains REVIEW_REQUIRED; no installation or publisher verification is implied.
+
+### Codex lock adoption proposal (#159)
+
+Run 47634886386 produced three candidate archives; ZIP digests and regenerated inventory receipts matched. Codex artifact 15980963847 contains seven entries, no declared lifecycle scripts, lock SHA-256 27c036875e51b773fb5cf1324b458f6264b4a53a3e93d61a6990828d11e2710f. Adopt the exact Codex bytes in preflight with npm ci --ignore-scripts, byte comparisons and unchanged CLI assertions. Claude (9 entries) and Gemini (12) declare lifecycle scripts and remain review-only pending separate review. No publisher attestation or release authorization.
