@@ -6,6 +6,9 @@ on:
       - '.claude-plugin/**'
       - 'plugins/security-guardian/**'
       - 'scripts/verify_plugin.sh'
+      - 'scripts/install_locked_claude_ci.sh'
+      - 'scripts/fixtures/native-claude/**'
+      - 'scripts/verify_npm_lock_candidate.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,7 +30,7 @@ jobs:
           root="$(mktemp -d "$RUNNER_TEMP/sg-claude-XXXXXX")"
           trap 'rm -rf -- "$root"' EXIT
           mkdir -p "$root/home" "$root/config" "$root/app"
-          npm install --prefix "$root/tools" --no-audit --no-fund --save-exact @anthropic-ai/claude-code@2.1.325
+          bash "$GITHUB_WORKSPACE/scripts/install_locked_claude_ci.sh" "$GITHUB_WORKSPACE/scripts/fixtures/native-claude" "$root/tools" "$root/home"
           cli="$root/tools/node_modules/.bin/claude"
           test -x "$cli"
           # Every CLI operation below has no outbound network, account or inherited credentials.
