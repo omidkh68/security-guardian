@@ -11,6 +11,10 @@ import stat
 import sys
 
 MAX_FILES = 256
+# Preservation inventory is distinct from explicitly selected verification inputs.
+# Four selected-sized inventories cover runtime + retained installer backups;
+# per-file and aggregate byte budgets remain identical.
+MAX_UNTRACKED_FILES = 1024
 MAX_FILE_BYTES = 4 * 1024 * 1024
 MAX_TOTAL_BYTES = 16 * 1024 * 1024
 PRIVATE_PARTS = {'.git', '.security-guardian', 'node_modules', '.venv', 'venv'}
@@ -38,6 +42,15 @@ def _file_identity(info):
 
 
 def fingerprint(root, files):
+    return _fingerprint(root, files, max_files=MAX_FILES)
+
+
+def fingerprint_untracked(root, files):
+    """Bounded unrelated-work preservation; never expands verification scope."""
+    return _fingerprint(root, files, max_files=MAX_UNTRACKED_FILES)
+
+
+def _fingerprint(root, files, *, max_files):
     """Return selected-file digest; never imply complete dependency coverage.
 
     The caller must use an owned, quiescent local tree. Path checks are
@@ -47,8 +60,8 @@ def fingerprint(root, files):
     if not root.is_dir():
         raise ValueError('Verification root must be a directory')
     files = list(files)
-    if not files or len(files) > MAX_FILES or len(set(files)) != len(files):
-        raise ValueError('Verification scope must contain 1 to 256 unique files')
+    if not files or len(files) > max_files or len(set(files)) != len(files):
+        raise ValueError(f'Verification scope must contain 1 to {max_files} unique files')
     paths = [(name, _validated_parts(name)) for name in sorted(files)]
     digest = hashlib.sha256(b'SG-SELECTED-FILES-v1\0')
     total = 0

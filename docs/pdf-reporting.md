@@ -80,3 +80,9 @@ The report projection exposes recorded counts of skipped file or directory event
 Verify and fix reports show the preceding finalized audit status, recorded NOT_RUN count and unaccounted control count independently of the selected run outcome. Missing or malformed historical evidence is unknown; these counts are agent-reported, not passed controls. Handbook mapping status is distinct from standards crosswalk status.
 
 The report keeps the cover separate but allows priority actions and findings to flow naturally across pages; no findings or limitations are omitted.
+
+## RC5 pagination correction
+
+The bounded evidence summary keeps its heading, chart or mapping counts, test counts and qualification caveat on the same page. Audit context, scope, coverage and change tables flow one row at a time, with each heading attached to the first row; long cell values can continue across pages. Alternating fills, typography, colors, finding cards and all disclosures remain unchanged. The cover remains separate. A final short page or space needed to keep a finding card intact is expected; arbitrary private content still needs visual review.
+
+Synthetic short, long-value and multi-page tests check evidence co-location, row continuation, text bounds and complete finding/disclosure content. Both views are rendered from the saved RC4 projections into separate before/after evidence paths; historical PDFs are not overwritten. This is engineering layout verification, not human acceptance. Use the existing export command. Roll back by reverting the renderer correction and export only to a new destination.

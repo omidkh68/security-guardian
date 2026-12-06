@@ -553,7 +553,9 @@ def render_pdf(d,output,font=None,*,synthetic_demo=False):
             rows.append([p(f['id']+' / '+f['severity'],'small'),p(f['status'],'small'),p(f['next_action'])])
         story.append(table(rows,[width*.30,width*.23,width*.47],header=True))
     else:story.append(band('No residual findings to prioritize; review scope and coverage before making security claims.'))
-    story.append(p('Evidence at a glance','heading'))
+    # This fixed-size summary (chart, three counts and caveat) fits one page.
+    # Keep the evidence qualification attached to the counts it qualifies.
+    evidence=[p('Evidence at a glance','heading')]
     class EvidenceBars(Flowable):
         def __init__(self):
             super().__init__();self.width=width;self.height=112
@@ -578,27 +580,37 @@ def render_pdf(d,output,font=None,*,synthetic_demo=False):
                     c.setFillColor(navy);c.setFont(bold,8)
                     c.drawRightString(x+w/2-25,y,str(n))
     if is_technical:
-        story.append(EvidenceBars())
+        evidence.append(EvidenceBars())
     else:
         by_control={f['control_id']:f['standard_mapping_status'] for f in d['findings']}
         mapped=Counter(by_control.values())
-        story.append(p('Standards relationships for distinct recorded control IDs','sub'))
-        story.append(table([[p('Partial relationships','label'),p('Unmapped','label'),p('Distinct recorded IDs','label')],
+        evidence.append(p('Standards relationships for distinct recorded control IDs','sub'))
+        evidence.append(table([[p('Partial relationships','label'),p('Unmapped','label'),p('Distinct recorded IDs','label')],
                             [p(mapped['PARTIAL'],'value'),p(mapped['UNMAPPED'],'value'),p(len(by_control),'value')]],
                            [width/3]*3,header=True))
-        story.append(p('These are advisory mapping counts for recorded controls, not compliance or assessed coverage.','small'))
+        evidence.append(p('These are advisory mapping counts for recorded controls, not compliance or assessed coverage.','small'))
     for key in ('test_results','test_evidence_quality'):
         values=counts[key]
-        story.append(field(key,', '.join(str(a)+': '+str(b) for a,b in values.items()) or 'None recorded','body'))
-    story.append(field('test_records',counts['test_records'],'body'))
-    story.append(band('A manual PASS is reported evidence. A local receipt is bounded to the recorded inputs and assertions; neither establishes independent certification.'))
+        evidence.append(field(key,', '.join(str(a)+': '+str(b) for a,b in values.items()) or 'None recorded','body'))
+    evidence.append(field('test_records',counts['test_records'],'body'))
+    evidence.append(band('A manual PASS is reported evidence. A local receipt is bounded to the recorded inputs and assertions; neither establishes independent certification.'))
+    story.append(KeepTogether(evidence))
     section(*nav[1])
     for heading,key in [('Audit context','assessment_context'),('Scope','scope'),('Coverage','coverage'),('Changes in this run','delta')]:
         story.append(p(heading,'sub'))
-        story.append(table([[p(label(k),'small'),p(readable(v))] for k,v in d[key].items()],[width*.40,width*.60]))
-    section(*nav[2])
-    story.append(p('Each card retains the finding identity, recorded disposition, verification evidence and next action.','small'))
-    if not d['findings']:story.append(band('No findings recorded. This does not establish security.'))
+        # Bind the heading to just the first row, not the entire table.
+        # Independent rows retain alternating fills and can split long values.
+        for i,(k,v) in enumerate(d[key].items()):
+            row=table([[p(label(k),'small'),p(readable(v))]],[width*.40,width*.60])
+            row.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),wash if i%2 else white)]))
+            row.splitInRow=1
+            story.append(row)
+    finding_heading=p(nav[2][1],'heading')
+    finding_heading.sg_section=nav[2]
+    finding_intro=[finding_heading,
+        p('Each card retains the finding identity, recorded disposition, verification evidence and next action.','small')]
+    if not d['findings']:
+        story.append(KeepTogether(finding_intro+[band('No findings recorded. This does not establish security.')]))
     for f in d['findings']:
         head=Table([[p(f['id'],'id'),p(f['severity'],'chip'),p(f['status'],'chip')]],
                    colWidths=[width*.44,width*.18,width*.38],hAlign='LEFT')
@@ -630,7 +642,8 @@ def render_pdf(d,output,font=None,*,synthetic_demo=False):
         card.append(field('standard_relationships',relations or 'None recorded'))
         # Keep ordinary cards intact. Oversized private/technical paragraphs
         # remain splittable rather than generating an over-height table row.
-        story.append(KeepTogether(card))
+        story.append(KeepTogether(finding_intro+card))
+        finding_intro=[]
         story.append(Spacer(1,12))
     section(*nav[3])
     if not d['tests']:story.append(band('NO EXECUTABLE TESTS RECORDED; no PASS is claimed.'))
