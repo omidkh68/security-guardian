@@ -105,3 +105,94 @@ jobs:
           path: ${{ runner.temp }}/sg-npm-candidate/evidence/
           if-no-files-found: error
           retention-days: 7
+
+  native-cli-candidate:
+    name: Native CLI lock candidate (${{ matrix.agent }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - agent: codex
+            package: '@openai/codex'
+            version: '0.169.0'
+          - agent: claude
+            package: '@anthropic-ai/claude-code'
+            version: '2.1.325'
+          - agent: gemini
+            package: '@google/gemini-cli'
+            version: '0.68.0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Resolve review-only native CLI lock without installing or executing packages
+        env:
+          AGENT: ${{ matrix.agent }}
+          PACKAGE: ${{ matrix.package }}
+          VERSION: ${{ matrix.version }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/sg-native-lock"
+          mkdir -p "$root"
+          python - "$root" <<'PYLOCK'
+          import json, os, sys
+          from pathlib import Path
+          manifest = {'name': 'sg-native-'+os.environ['AGENT']+'-ci-fixture',
+                      'version': '1.0.0', 'private': True,
+                      'dependencies': {os.environ['PACKAGE']: os.environ['VERSION']}}
+          (Path(sys.argv[1])/'package.json').write_text(json.dumps(manifest, indent=2)+'\n')
+          PYLOCK
+          (
+            cd "$root"
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+            test ! -e node_modules
+          )
+          # Report bounded public Codex alias metadata before the fail-closed validator.
+          if [ "$AGENT" = codex ]; then
+            python - "$root" <<'PYALIAS'
+          import hashlib, json, re, sys
+          from pathlib import Path
+          raw = (Path(sys.argv[1]) / 'package-lock.json').read_bytes()
+          if len(raw) > 8_000_000:
+              raise ValueError('Lock exceeds diagnostic size bound')
+          packages = json.loads(raw)['packages']
+          parent = packages['node_modules/@openai/codex']
+          print('Lock SHA256: ' + hashlib.sha256(raw).hexdigest())
+          for path, row in sorted(packages.items()):
+              name = row.get('name', path.rsplit('node_modules/', 1)[-1])
+              if path and name != path.rsplit('node_modules/', 1)[-1]:
+                  key = path.rsplit('node_modules/', 1)[-1]
+                  edge = parent.get('optionalDependencies', {}).get(key, '')
+                  values = [path, name, row.get('version', ''), edge]
+                  if all(isinstance(v, str) and re.fullmatch(r'[a-zA-Z0-9@/._:+-]{0,250}', v) for v in values):
+                      print(json.dumps({'path': path, 'name': name, 'version': row.get('version'), 'parent_optional_edge': edge, 'optional': row.get('optional') is True}, sort_keys=True))
+          PYALIAS
+          fi
+          python scripts/verify_npm_lock_candidate.py "$root" "$root/candidate.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: failure()
+        with:
+          name: rejected-native-cli-lock-diagnostic-${{ matrix.agent }}
+          path: |
+            ${{ runner.temp }}/sg-native-lock/package.json
+            ${{ runner.temp }}/sg-native-lock/package-lock.json
+          if-no-files-found: warn
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: native-cli-lock-candidate-${{ matrix.agent }}
+          path: |
+            ${{ runner.temp }}/sg-native-lock/package.json
+            ${{ runner.temp }}/sg-native-lock/package-lock.json
+            ${{ runner.temp }}/sg-native-lock/candidate.json
+          if-no-files-found: error
+          retention-days: 7

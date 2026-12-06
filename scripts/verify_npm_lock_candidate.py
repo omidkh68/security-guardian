@@ -26,6 +26,12 @@ NAME=r'(?:@[a-z0-9._-]+/)?[a-z0-9._-]+'
 VERSION=r'[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?'
 PATH=re.compile(r'(?:node_modules/'+NAME+r'/)*node_modules/'+NAME)
 
+# Exact platform aliases observed in Codex 0.169.0 candidate evidence.
+CODEX='@openai/codex'
+CODEX_VERSION='0.169.0'
+CODEX_PLATFORMS={f'{os}-{arch}' for os in ('darwin','linux','win32') for arch in ('arm64','x64')}
+CODEX_ALIASES={f'{CODEX}-{platform}': f'{CODEX_VERSION}-{platform}' for platform in CODEX_PLATFORMS}
+
 def validate(manifest_raw,lock_raw):
     manifest,lock=parse(manifest_raw),parse(lock_raw)
     if manifest.get('private') is not True or lock.get('lockfileVersion')!=3:
@@ -56,8 +62,17 @@ def validate(manifest_raw,lock_raw):
         if row.get('link') or row.get('inBundle') or not re.fullmatch(VERSION,row.get('version','')):
             raise ValueError('Unsupported lock entry')
         name=path.rsplit('node_modules/',1)[1]
-        if row.get('name',name)!=name:
-            raise ValueError('Alias package requires separate review')
+        target=row.get('name',name)
+        if target!=name or name in CODEX_ALIASES:
+            parent=packages.get('node_modules/'+CODEX,{})
+            expected=CODEX_ALIASES.get(name)
+            if (dependencies!={CODEX:CODEX_VERSION} or path!='node_modules/'+name
+                or not expected or target!=CODEX or row['version']!=expected
+                or row.get('optional') is not True or parent.get('version')!=CODEX_VERSION
+                or parent.get('name',CODEX)!=CODEX
+                or parent.get('optionalDependencies',{}).get(name)!=f'npm:{CODEX}@{expected}'):
+                raise ValueError('Alias package requires separate review')
+            name=target
         url=row.get('resolved','')
         parsed=urlsplit(url)
         if (parsed.scheme!='https' or parsed.netloc!='registry.npmjs.org'
@@ -73,7 +88,7 @@ def validate(manifest_raw,lock_raw):
             raise ValueError('Invalid integrity encoding') from None
         if len(digest)!=64 or base64.b64encode(digest).decode()!=integrity[7:]:
             raise ValueError('Invalid SHA512 integrity length or encoding')
-        rows.append({'path':path,'version':row['version'],'resolved':url,'integrity':integrity,
+        rows.append({'path':path,'name':name,'version':row['version'],'resolved':url,'integrity':integrity,
                      'optional':row.get('optional') is True,'has_install_script':row.get('hasInstallScript') is True})
     for name,version in dependencies.items():
         if packages.get('node_modules/'+name,{}).get('version')!=version:
