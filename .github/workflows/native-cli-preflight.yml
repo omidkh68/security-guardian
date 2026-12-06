@@ -6,6 +6,8 @@ on:
       - 'scripts/fixtures/native-codex/**'
       - 'scripts/fixtures/native-claude/**'
       - 'scripts/install_locked_claude_ci.sh'
+      - 'scripts/install_locked_gemini_ci.sh'
+      - 'scripts/fixtures/native-gemini/**'
       - 'scripts/verify_npm_lock_candidate.py'
       - 'plugins/security-guardian/skills/security-guardian/scripts/security_project.py'
       - 'plugins/security-guardian/skills/security-guardian/scripts/security_scan.py'
@@ -30,12 +32,24 @@ jobs:
             package: '@google/gemini-cli@0.68.0'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        if: matrix.agent != 'gemini'
         with:
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
+      - name: Ensure Gemini Keytar system runtime is present
+        if: matrix.agent == 'gemini'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! ldconfig -p | grep -F 'libsecret-1.so.0' > /dev/null; then
+            sudo apt-get update
+            version="$(apt-cache policy libsecret-1-0 | awk '$1=="Candidate:" {print $2}')"
+            test -n "$version" && test "$version" != '(none)'
+            sudo apt-get install -y --no-install-recommends "libsecret-1-0=$version"
+          fi
+          dpkg-query -W libsecret-1-0
+          ldconfig -p | grep -F 'libsecret-1.so.0'
       - name: Install and inspect actual CLI (no credentials or model requests)
         shell: bash
         env:
@@ -68,7 +82,7 @@ jobs:
           elif [ "$AGENT" = claude ]; then
             bash "$GITHUB_WORKSPACE/scripts/install_locked_claude_ci.sh" "$GITHUB_WORKSPACE/scripts/fixtures/native-claude" "$home/tools" "$home"
           else
-            npm install --prefix "$home/tools" --no-audit --no-fund --save-exact "$PACKAGE"
+            bash "$GITHUB_WORKSPACE/scripts/install_locked_gemini_ci.sh" "$GITHUB_WORKSPACE/scripts/fixtures/native-gemini" "$home/tools" "$home"
           fi
           cli="$home/tools/node_modules/.bin/$AGENT"
           test -x "$cli"
