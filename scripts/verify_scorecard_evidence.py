@@ -62,14 +62,54 @@ def validate(raw, revision):
             'scope':'OBSERVED_CHECKS_ONLY','independent_human_review':'NOT_RUN',
             'compliance':'NOT_ASSESSED'}
 
+def diagnostic(raw, revision):
+    """Summarize only allowlisted diagnostic signals, never relay raw tool text."""
+    receipt=validate(raw, revision)
+    rows=json.loads(raw)['checks']
+    result={}
+    for row in rows:
+        name=row['name']
+        if name not in {'Pinned-Dependencies','Code-Review'}:
+            continue
+        details=row.get('details')
+        if not isinstance(details,list):
+            details=[]
+        counts={}
+        locations=set()
+        for detail in details:
+            if not isinstance(detail,str):
+                continue
+            for match in re.finditer(
+                r'(?<![A-Za-z0-9_/.-])(\.github/workflows/'
+                r'(?:ci|dependency-lock-candidates|native-cli-preflight|native-plugin-lifecycle|'
+                r'npm-lock-candidates|npm-publish|private-preview-provenance|real-semgrep|release|'
+                r'standards-acceptance)\.yml)(?::(\d{1,6}))?(?![A-Za-z0-9_/.-])',detail):
+                if len(locations)<100:
+                    locations.add((match.group(1),int(match.group(2) or 0)))
+            for match in re.finditer(
+                r'(?i)\b(\d{1,6})\s+(?:out of|of|/)\s*(\d{1,6})\s+'
+                r'(npm commands|pip commands|actions|changesets|docker images)\b',detail):
+                numerator,denominator=map(int,match.group(1,2))
+                if numerator<=denominator:
+                    category=match.group(3).lower()
+                    pair=[numerator,denominator]
+                    if pair not in counts.setdefault(category,[]):
+                        counts[category].append(pair)
+        result[name]={'score':row['score'],'detail_count':len(details),
+                      'recognized_count_pairs':counts,
+                      'workflow_locations':[{'path':p,'line':n or None} for p,n in sorted(locations)]}
+    return {'report_sha256':receipt['report_sha256'],'source_commit':revision,
+            'scope':'ALLOWLISTED_COUNTS_AND_WORKFLOW_LOCATIONS','checks':result}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('report',type=Path)
     p.add_argument('--revision',required=True)
+    p.add_argument('--diagnostic',action='store_true')
     a=p.parse_args()
     try:
         with a.report.open('rb') as h:raw=h.read(MAX_BYTES+1)
-        print(json.dumps(validate(raw,a.revision),indent=2,sort_keys=True))
+        print(json.dumps(diagnostic(raw,a.revision) if a.diagnostic else validate(raw,a.revision),indent=2,sort_keys=True))
     except (ValueError,TypeError,KeyError,AttributeError,OSError,RecursionError):
         p.error('Invalid pinned Scorecard report')
 if __name__=='__main__':main()

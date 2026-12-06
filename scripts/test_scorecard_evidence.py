@@ -36,3 +36,24 @@ class ScorecardEvidenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):v.validate(json.dumps(d).encode(),'a'*40)
         for raw in (b'{}',b'{"repo":1,"repo":2}',b'not json'):
             with self.assertRaises(ValueError):v.validate(raw,'a'*40)
+
+    def test_diagnostic_allowlisted_counts_and_privacy(self):
+        d=self.fixture()
+        for row in d['checks']:
+            if row['name']=='Pinned-Dependencies':
+                row['details']=['6 out of 11 npm commands pinned PRIVATE_CANARY',
+                                '84 of 84 actions pinned', '.github/workflows/ci.yml:42 PRIVATE_CANARY', '.github/workflows/secret.yml:9', '99 of 2 pip commands',
+                                '6 out of 11 npm commands duplicate',
+                                '1 out of 2 arbitrary secrets', {'secret':'PRIVATE_CANARY'}]
+        raw=json.dumps(d).encode()
+        result=v.diagnostic(raw,'a'*40)
+        self.assertEqual(result['report_sha256'],hashlib.sha256(raw).hexdigest())
+        self.assertEqual(result['checks']['Pinned-Dependencies']['recognized_count_pairs'],
+                         {'npm commands':[[6,11]],'actions':[[84,84]]})
+        self.assertNotIn('PRIVATE_CANARY',json.dumps(result))
+        self.assertNotIn('arbitrary secrets',json.dumps(result))
+        self.assertEqual(result['checks']['Pinned-Dependencies']['workflow_locations'],
+                         [{'path':'.github/workflows/ci.yml','line':42}])
+        self.assertNotIn('secret.yml',json.dumps(result))
+        with self.assertRaises(ValueError):
+            v.diagnostic(raw,'b'*40)
