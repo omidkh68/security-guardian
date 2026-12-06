@@ -91,3 +91,11 @@ class NpmCandidateTests(unittest.TestCase):
         bad=copy.deepcopy(self.lock)
         bad['packages']['node_modules/@openai/codex-unreviewed']=bad['packages'][path]
         with self.assertRaises(ValueError): self.validate(lock=bad)
+
+    def test_reviewed_native_codex_lock(self):
+        from pathlib import Path
+        folder=Path(__file__).resolve().parent/'fixtures'/'native-codex'
+        evidence=v.validate((folder/'package.json').read_bytes(),(folder/'package-lock.json').read_bytes())
+        self.assertEqual(evidence['lock_sha256'],'27c036875e51b773fb5cf1324b458f6264b4a53a3e93d61a6990828d11e2710f')
+        self.assertEqual(evidence['package_count'],7)
+        self.assertFalse(any(row['has_install_script'] for row in evidence['packages']))
