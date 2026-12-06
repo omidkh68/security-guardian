@@ -56,3 +56,38 @@ class NpmCandidateTests(unittest.TestCase):
                 self.assertEqual(evidence['lock_sha256'],digest)
                 self.assertEqual(evidence['package_count'],count)
                 self.assertFalse(any(row['has_install_script'] for row in evidence['packages']))
+
+    def test_exact_codex_platform_aliases(self):
+        dep={'@openai/codex':'0.169.0'}
+        self.manifest['dependencies']=dep
+        self.lock['packages']['']['dependencies']=dep
+        row=self.lock['packages'].pop('node_modules/foo')
+        parent=dict(row,version='0.169.0',
+                    resolved='https://registry.npmjs.org/@openai/codex/-/codex-0.169.0.tgz',
+                    optionalDependencies={})
+        self.lock['packages']['node_modules/@openai/codex']=parent
+        for platform in ('darwin-arm64','darwin-x64','linux-arm64','linux-x64','win32-arm64','win32-x64'):
+            alias='@openai/codex-'+platform
+            version='0.169.0-'+platform
+            parent['optionalDependencies'][alias]='npm:@openai/codex@'+version
+            self.lock['packages']['node_modules/'+alias]=dict(row,name='@openai/codex',
+                version=version,optional=True,
+                resolved='https://registry.npmjs.org/@openai/codex/-/codex-'+version+'.tgz')
+        evidence=self.validate()
+        self.assertEqual(evidence['package_count'],7)
+        self.assertEqual(evidence['status'],'REVIEW_REQUIRED')
+        path='node_modules/@openai/codex-linux-x64'
+        for key,value in [('name','@openai/other'),('name','@openai/codex-linux-x64'),
+                          ('version','0.169.1-linux-x64'),('optional',False),
+                          ('resolved','https://registry.npmjs.org/@openai/codex-linux-x64/-/codex-linux-x64-0.169.0-linux-x64.tgz'),
+                          ('integrity','sha512-invalid')]:
+            bad=copy.deepcopy(self.lock)
+            bad['packages'][path][key]=value
+            with self.subTest(key=key,value=value), self.assertRaises(ValueError):
+                self.validate(lock=bad)
+        bad=copy.deepcopy(self.lock)
+        del bad['packages']['node_modules/@openai/codex']['optionalDependencies']['@openai/codex-linux-x64']
+        with self.assertRaises(ValueError): self.validate(lock=bad)
+        bad=copy.deepcopy(self.lock)
+        bad['packages']['node_modules/@openai/codex-unreviewed']=bad['packages'][path]
+        with self.assertRaises(ValueError): self.validate(lock=bad)

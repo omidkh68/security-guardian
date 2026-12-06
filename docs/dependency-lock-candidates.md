@@ -55,3 +55,5 @@ Supersedes the previous Python 3.10 PDF CI baseline if approved and merged. Revi
 ## Native CLI lock candidates (#159)
 
 The review-only workflow resolves exact existing Codex, Claude and Gemini CLI versions into candidate npm lockfiles with lifecycle scripts disabled and no package execution. The existing verifier checks registry URLs, SHA-512 integrity and exact direct versions. Candidates must be reviewed before adoption; native install workflows remain unchanged, including their runtime checks. No publisher authenticity or independent code review is implied.
+
+The Codex 0.169.0 diagnostic identified six exact optional platform aliases. The verifier permits only the observed top-level aliases, with the matching parent optional dependency declaration, target version, canonical registry tarball and SHA-512 integrity. All other aliases remain rejected. The output remains REVIEW_REQUIRED; no installation or publisher verification is implied.
