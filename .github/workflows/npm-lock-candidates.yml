@@ -156,6 +156,27 @@ jobs:
             npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
             test ! -e node_modules
           )
+          # Report bounded public Codex alias metadata before the fail-closed validator.
+          if [ "$AGENT" = codex ]; then
+            python - "$root" <<'PYALIAS'
+          import hashlib, json, re, sys
+          from pathlib import Path
+          raw = (Path(sys.argv[1]) / 'package-lock.json').read_bytes()
+          if len(raw) > 8_000_000:
+              raise ValueError('Lock exceeds diagnostic size bound')
+          packages = json.loads(raw)['packages']
+          parent = packages['node_modules/@openai/codex']
+          print('Lock SHA256: ' + hashlib.sha256(raw).hexdigest())
+          for path, row in sorted(packages.items()):
+              name = row.get('name', path.rsplit('node_modules/', 1)[-1])
+              if path and name != path.rsplit('node_modules/', 1)[-1]:
+                  key = path.rsplit('node_modules/', 1)[-1]
+                  edge = parent.get('optionalDependencies', {}).get(key, '')
+                  values = [path, name, row.get('version', ''), edge]
+                  if all(isinstance(v, str) and re.fullmatch(r'[a-zA-Z0-9@/._:+-]{0,250}', v) for v in values):
+                      print(json.dumps({'path': path, 'name': name, 'version': row.get('version'), 'parent_optional_edge': edge, 'optional': row.get('optional') is True}, sort_keys=True))
+          PYALIAS
+          fi
           python scripts/verify_npm_lock_candidate.py "$root" "$root/candidate.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
