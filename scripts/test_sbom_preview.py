@@ -146,5 +146,14 @@ class PreviewInventoryTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate_sbom_identity(manifest,modified if original is spdx else spdx,
                                            modified if original is cdx else cdx)
+        # A self-consistent graph must still identify the actual npm package.
+        foreign=copy.deepcopy(cdx)
+        foreign['metadata']['component']['bom-ref']='unrelated-package@1.3.0'
+        foreign['dependencies'][0]['ref']='unrelated-package@1.3.0'
+        with self.assertRaises(ValueError):
+            validate_sbom_identity(manifest,spdx,foreign)
+        # The root-only receipt must not overlook additional services.
+        with self.assertRaises(ValueError):
+            validate_sbom_identity(manifest,spdx,dict(cdx,services=[{'name':'unexpected'}]))
         with self.assertRaises(ValueError):
             validate_sbom_identity(dict(manifest,license='NOASSERTION'),spdx,cdx)
