@@ -61,3 +61,7 @@ The Codex 0.169.0 diagnostic identified six exact optional platform aliases. The
 ### Codex lock adoption proposal (#159)
 
 Run 47634886386 produced three candidate archives; ZIP digests and regenerated inventory receipts matched. Codex artifact 15980963847 contains seven entries, no declared lifecycle scripts, lock SHA-256 27c036875e51b773fb5cf1324b458f6264b4a53a3e93d61a6990828d11e2710f. Adopt the exact Codex bytes in preflight with npm ci --ignore-scripts, byte comparisons and unchanged CLI assertions. Claude (9 entries) and Gemini (12) declare lifecycle scripts and remain review-only pending separate review. No publisher attestation or release authorization.
+
+### Claude and Gemini lifecycle review (#159)
+
+Preserve the exact previously verified candidate locks for review only. Fetch only the three declared lifecycle-script packages from canonical registry URLs, verify SHA-512, inspect manifest identity/scripts without executing or extracting package code, and retain exact archives for independent source review. Existing native install paths remain unchanged. A successful evidence job is not approval to run a lifecycle script.
