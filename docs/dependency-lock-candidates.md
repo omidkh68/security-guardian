@@ -65,3 +65,7 @@ Run 47634886386 produced three candidate archives; ZIP digests and regenerated i
 ### Claude and Gemini lifecycle review (#159)
 
 Preserve the exact previously verified candidate locks for review only. Fetch only the three declared lifecycle-script packages from canonical registry URLs, verify SHA-512, inspect manifest identity/scripts without executing or extracting package code, and retain exact archives for independent source review. Existing native install paths remain unchanged. A successful evidence job is not approval to run a lifecycle script.
+
+### Claude locked installation proposal (#159)
+
+Lifecycle run 47636628792 artifacts 15981843956 and 15982087618 were downloaded and ZIP/SHA-512 digests matched. Claude install.cjs SHA-256 49e8406d5d752708458b0a5c39991784102bf9aeb6488782f2b0dffe07f944eb: platform selection and local native binary placement, no network fetch on the Linux path. Install exact lock with scripts disabled, verify the script hash and execute only this script offline with a clean environment and unprivileged runner. Existing preflight and plugin lifecycle assertions remain. Gemini keytar copies platform prebuilds with node-gyp fallback; node-pty has no bundled build/Release binary and its postinstall cleans build outputs. Separate build review required. Binary authenticity and independent human review remain outstanding.
