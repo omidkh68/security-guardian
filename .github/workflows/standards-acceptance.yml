@@ -173,11 +173,13 @@ jobs:
           tar -xzf scorecard.tar.gz scorecard
           ./scorecard --repo="github.com/$REPOSITORY" --commit="$BASE_SHA" --format=json --show-details > scorecard.json
           python "$workspace/scripts/verify_scorecard_evidence.py" scorecard.json --revision "$BASE_SHA" | tee scorecard-evidence.json
+          python "$workspace/scripts/verify_scorecard_evidence.py" scorecard.json --revision "$BASE_SHA" --diagnostic | tee scorecard-diagnostic.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: scorecard-base-revision
           path: |
             ${{ runner.temp }}/scorecard.json
             ${{ runner.temp }}/scorecard-evidence.json
+            ${{ runner.temp }}/scorecard-diagnostic.json
           if-no-files-found: error
           retention-days: 7
