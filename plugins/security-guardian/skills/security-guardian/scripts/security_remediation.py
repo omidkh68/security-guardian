@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib
 import subprocess
 import tempfile
-from security_fingerprint import fingerprint
+from security_fingerprint import fingerprint, fingerprint_untracked
 
 MAX_GIT_BYTES = 4 * 1024 * 1024
 
@@ -53,7 +53,7 @@ def capture(root, files, *, prepare=False):
         untracked=[p.decode('utf-8') for p in raw.split(b'\0') if p]
     except UnicodeError:
         raise ValueError('Unsupported untracked path encoding') from None
-    other_untracked=fingerprint(root,untracked) if untracked else None
+    other_untracked=fingerprint_untracked(root,untracked) if untracked else None
     approved_diff=_git(root,'diff','HEAD',*opts,'--',*paths)
     return {'head':head,'selected':selected,'index_diff_sha256':staged,
             'unrelated_diff_sha256':unrelated,'untracked_fingerprint':other_untracked,

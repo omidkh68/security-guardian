@@ -4,6 +4,9 @@ All notable changes to this open-source distribution are documented here. Dates 
 
 ## [Unreleased]
 
+- RC5 blockers: separate bounded unrelated-untracked preservation (1024 files) from selected verification (256), retaining existing byte/path/approval safeguards; group PDF evidence qualifications and flow scope tables by row. Engineering regressions only; fresh candidate acceptance pending review.
+
+
 - RC4: preserve explicit tracker root in either CLI position; reject conflicting roots before writes; add a review-only missing-identifier equality hint and recognize test fixture skip metadata.
 
 - Add a bounded access-file catch-return-true candidate hint, preserve initial candidate source line without changing stable IDs, and remove unnecessary PDF page breaks.

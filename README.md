@@ -489,3 +489,5 @@ The coverage inventory uses the same Python SQL pack version as the scanner; aut
 For an explicitly approved local remediation, use `prepare-fix` and `review-fix` to retain scoped pre/post Git evidence; these commands never edit application source. See [verification runner](docs/verification-runner.md).
 
 [Approved project profile](docs/project-profile.md) ([فارسی](docs/project-profile-FA.md)): explicit preview/apply and reusable selected scope. Native runtime loading remains unverified.
+
+RC5 blocker corrections separate the 1024-file unrelated preservation budget from the unchanged 256 selected-input limit, retaining all byte/path safeguards, and keep PDF evidence caveats grouped while scope tables flow by row. See [verification bounds](docs/verification-runner.md) and [pagination](docs/pdf-reporting.md). Candidate build and fresh acceptance remain pending review.
