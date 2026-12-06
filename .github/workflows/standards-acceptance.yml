@@ -132,7 +132,7 @@ jobs:
           fi
           "$RUNNER_TEMP/sg-standards/bin/python" scripts/verify_sbom_preview.py "$dir" "${args[@]}" | tee "$dir/sbom-evidence.json"
           cmp "${packages[0]}" "$dir/preview.tgz"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: standards-preview-evidence
           path: |
@@ -174,7 +174,7 @@ jobs:
           ./scorecard --repo="github.com/$REPOSITORY" --commit="$BASE_SHA" --format=json --show-details > scorecard.json
           python "$workspace/scripts/verify_scorecard_evidence.py" scorecard.json --revision "$BASE_SHA" | tee scorecard-evidence.json
           python "$workspace/scripts/verify_scorecard_evidence.py" scorecard.json --revision "$BASE_SHA" --diagnostic | tee scorecard-diagnostic.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: scorecard-base-revision
           path: |
