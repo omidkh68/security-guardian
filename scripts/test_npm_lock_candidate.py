@@ -99,3 +99,17 @@ class NpmCandidateTests(unittest.TestCase):
         self.assertEqual(evidence['lock_sha256'],'27c036875e51b773fb5cf1324b458f6264b4a53a3e93d61a6990828d11e2710f')
         self.assertEqual(evidence['package_count'],7)
         self.assertFalse(any(row['has_install_script'] for row in evidence['packages']))
+
+    def test_review_only_native_lifecycle_locks(self):
+        from pathlib import Path
+        root=Path(__file__).resolve().parent/'fixtures'
+        for agent,digest,count,expected in (
+            ('claude','9daf5fcd7507de0f527936fc239a0739ac4f460ad346a438c84dc6044214968c',9,{'node_modules/@anthropic-ai/claude-code'}),
+            ('gemini','2afed1ebe66aa4443fd4007a6db7c2aae00c35bb72ef4e72dc2dad4b6ccc7234',12,{'node_modules/@github/keytar','node_modules/node-pty'})):
+            with self.subTest(agent=agent):
+                folder=root/('native-'+agent)
+                evidence=v.validate((folder/'package.json').read_bytes(),(folder/'package-lock.json').read_bytes())
+                self.assertEqual(evidence['lock_sha256'],digest)
+                self.assertEqual(evidence['package_count'],count)
+                self.assertEqual({r['path'] for r in evidence['packages'] if r['has_install_script']},expected)
+                self.assertEqual(evidence['promotion'],'NOT_PERFORMED')

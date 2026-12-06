@@ -178,6 +178,42 @@ jobs:
           PYALIAS
           fi
           python scripts/verify_npm_lock_candidate.py "$root" "$root/candidate.json"
+          if [ "$AGENT" != codex ]; then
+            # Review the exact previously captured bytes, not a newly resolved dependency tree.
+            source="$GITHUB_WORKSPACE/scripts/fixtures/native-$AGENT"
+            python scripts/verify_npm_lock_candidate.py "$source" "$root/reviewed-candidate.json"
+            mkdir -p "$root/lifecycle-review"
+            python - "$source" "$root/lifecycle-review" <<'PYREVIEW'
+          import base64, hashlib, json, os, subprocess, sys, tarfile
+          from pathlib import Path
+          source, out = map(Path, sys.argv[1:])
+          expected = {'claude': ('9daf5fcd7507de0f527936fc239a0739ac4f460ad346a438c84dc6044214968c', {'@anthropic-ai/claude-code'}),
+                      'gemini': ('2afed1ebe66aa4443fd4007a6db7c2aae00c35bb72ef4e72dc2dad4b6ccc7234', {'@github/keytar', 'node-pty'})}
+          digest, names = expected[os.environ['AGENT']]
+          raw = (source/'package-lock.json').read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == digest
+          rows = json.loads(raw)['packages']
+          targets = {path.removeprefix('node_modules/'): row for path, row in rows.items() if row.get('hasInstallScript')}
+          assert set(targets) == names
+          evidence = []
+          for index, (name, row) in enumerate(sorted(targets.items())):
+              archive = out/f'package-{index}.tgz'
+              subprocess.run(['curl','--fail','--silent','--show-error','--proto','=https','--max-redirs','0','--max-time','90','--max-filesize','52428800','--output',str(archive),row['resolved']],check=True)
+              data = archive.read_bytes()
+              assert len(data) <= 52428800
+              assert 'sha512-'+base64.b64encode(hashlib.sha512(data).digest()).decode() == row['integrity']
+              with tarfile.open(archive,'r:gz') as tar:
+                  member = tar.getmember('package/package.json')
+                  assert member.isfile() and member.size <= 1048576
+                  package = json.load(tar.extractfile(member))
+              assert package['name'] == name and package['version'] == row['version']
+              scripts = package.get('scripts',{})
+              assert isinstance(scripts,dict)
+              record = {'name':name,'version':row['version'],'archive':archive.name,'sha512':row['integrity'],'scripts':scripts,'status':'REVIEW_REQUIRED'}
+              evidence.append(record)
+          (out/'review.json').write_text(json.dumps({'lock_sha256':digest,'packages':evidence,'execution':'NOT_PERFORMED','publisher_signature':'NOT_VERIFIED'},indent=2)+'\n')
+          PYREVIEW
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
         with:
@@ -194,5 +230,12 @@ jobs:
             ${{ runner.temp }}/sg-native-lock/package.json
             ${{ runner.temp }}/sg-native-lock/package-lock.json
             ${{ runner.temp }}/sg-native-lock/candidate.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: matrix.agent != 'codex'
+        with:
+          name: native-cli-lifecycle-review-${{ matrix.agent }}
+          path: ${{ runner.temp }}/sg-native-lock/lifecycle-review/
           if-no-files-found: error
           retention-days: 7
