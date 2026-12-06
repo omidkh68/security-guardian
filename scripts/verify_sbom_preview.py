@@ -129,8 +129,10 @@ def validate_sbom_identity(manifest,spdx,cdx):
         raise ValueError('SPDX purl mismatch')
     component=cdx['metadata']['component']
     ref=component.get('bom-ref')
-    if (not isinstance(ref,str) or not ref or unquote(component.get('purl',''))!=expected_purl
+    # npm's bounded root-only projection uses the exact package@version ref.
+    if (ref!=name+'@'+version or unquote(component.get('purl',''))!=expected_purl
             or component['version']!=version or cdx.get('components') or component.get('components')
+            or cdx.get('services')
             or cdx.get('dependencies')!=[{'ref':ref,'dependsOn':[]}]):
         raise ValueError('CycloneDX dependency-free inventory mismatch')
     # This package's declared license is a single SPDX identifier. Do not
