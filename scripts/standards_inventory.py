@@ -359,6 +359,8 @@ def full_mobile_metadata(name,row,raw):
         mapping=False
         seen=False
         control_ids=[]
+        beta_ids=[]
+        beta_status='NOT_DECLARED'
         status_link='NOT_DECLARED'
         for line in lines[1:end]:
             if re.fullmatch(r'mappings:\s*',line):
@@ -368,6 +370,15 @@ def full_mobile_metadata(name,row,raw):
                 continue
             if line and not line[0].isspace() and not line.startswith('#'):
                 mapping=False
+            beta=re.fullmatch(r'  maswe-beta:\s*(.*)',line) if mapping else None
+            if beta:
+                if beta_status!='NOT_DECLARED':raise ValueError('Duplicate publisher beta links')
+                beta_status='UNSUPPORTED_SYNTAX'
+                value=beta.group(1)
+                if re.fullmatch(r'\[MASWE-\d{4}(?:,\s*MASWE-\d{4})*\]',value):
+                    beta_ids=[v.strip() for v in value[1:-1].split(',')]
+                    if len(set(beta_ids))!=len(beta_ids):raise ValueError('Duplicate publisher beta ID')
+                    beta_status='DECLARED'
             match=re.fullmatch(r'  masvs-v2:\s*(.*)',line) if mapping else None
             if match:
                 if status_link!='NOT_DECLARED':raise ValueError('Duplicate publisher MASVS links')
@@ -377,7 +388,8 @@ def full_mobile_metadata(name,row,raw):
                     control_ids=[v.strip() for v in value[1:-1].split(',')]
                     if len(set(control_ids))!=len(control_ids):raise ValueError('Duplicate publisher MASVS ID')
                     status_link='DECLARED'
-        publisher_links={'publisher_masvs_ids':control_ids,'masvs_link_status':status_link}
+        publisher_links={'publisher_masvs_ids':control_ids,'masvs_link_status':status_link,
+                         'publisher_beta_ids':beta_ids,'beta_link_status':beta_status}
     return {**base,**publisher_links,'identity_status':'DECLARED_MATCHED' if 'id' in fields else 'PATH_ONLY',
             'metadata_status':'INSPECTED_NOT_ADJUDICATED','publisher_platforms':platforms,
             'platform_status':platform_status,'publisher_status':status,
@@ -551,6 +563,14 @@ def mastg_procedure_worklist(mastg,maswe,masvs):
         or len(weakness)!=MOBILE_EXPECTED_COUNTS['MASWE']
         or len(controls)!=MOBILE_EXPECTED_COUNTS['MASVS']):
         raise ValueError('Incomplete mobile worklist identity inventory')
+    # MASTG 2.0 beta weakness IDs and MASWE 1.0 stable IDs are different
+    # namespaces. Only a unique explicit publisher beta bridge may resolve.
+    bridges=defaultdict(list)
+    for stable_id, target in weakness.items():
+        metadata=target['full_publisher_metadata']
+        if metadata.get('beta_link_status')=='DECLARED':
+            for beta_id in metadata.get('publisher_beta_ids',[]):
+                bridges[beta_id].append(stable_id)
     result=[]
     for row in rows:
         m=row['full_publisher_metadata']
@@ -568,11 +588,14 @@ def mastg_procedure_worklist(mastg,maswe,masvs):
               'METHOD_TAGS_DECLARED_AUTOMATION_UNKNOWN' if tags else 'METHOD_NOT_DECLARED_OR_UNSUPPORTED')
         chains=[]
         for ident in m.get('publisher_weakness_ids',[]):
-            target=weakness.get(ident)
+            candidates=sorted(bridges.get(ident,[]))
+            target=weakness[candidates[0]] if len(candidates)==1 else None
             w=target['full_publisher_metadata'] if target else {}
             ids=w.get('publisher_masvs_ids',[])
             chains.append({'weakness_id':ident,
-                           'weakness_status':'PINNED_ID_PRESENT' if target else 'OUTSIDE_PINNED_INVENTORY',
+                           'weakness_status':('EXPLICIT_BETA_BRIDGE' if target else
+                                              'AMBIGUOUS_BETA_BRIDGE' if candidates else 'UNRESOLVED_BETA_BRIDGE'),
+                           'stable_weakness_candidates':candidates,
                            'masvs_link_status':w.get('masvs_link_status','NOT_DECLARED'),
                            'masvs':[{'id':cid,'identity_status':'PINNED_ID_PRESENT' if cid in controls else 'OUTSIDE_PINNED_INVENTORY'} for cid in ids]})
         result.append({'id':row['id'],'platforms':platforms,'publisher_status':state,
@@ -642,7 +665,7 @@ def masvs_platform_worklist(inventory,mastg,crosswalk,catalog,repo_root):
     for test in tests:
         if test['publisher_status'] in ('deprecated','placeholder'):continue
         for chain in test['publisher_link_chains']:
-            if chain['weakness_status']!='PINNED_ID_PRESENT':continue
+            if chain['weakness_status']!='EXPLICIT_BETA_BRIDGE':continue
             for target in chain['masvs']:
                 if target['identity_status']!='PINNED_ID_PRESENT':continue
                 if target['id'] not in ids:raise ValueError('Invalid publisher target')
