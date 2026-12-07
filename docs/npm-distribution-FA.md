@@ -4,9 +4,9 @@
 
 ## دسترسی و پیش‌نیازها
 
-این پیش‌نمایش بسته خصوصی و منتشرنشده است. نام پیشنهادی `@omidkh68/security-guardian` منوط به تأیید مالکیت Scope و آزادبودن نام توسط نگه‌دارنده است. نام فرمان `security-guardian` است. نسخه Manifest با نسخه مرجع Skill برابر است و انتشار جدید محسوب نمی‌شود. `private: true` مانع انتشار عادی npm است. در این مرحله انتشار رجیستری، تنظیم اعتبارنامه یا رزرو نام انجام نمی‌شود.
+این کاندیدای انتشار v1.3.0 با نام `@omidkh68/security-guardian` هنوز منتشر نشده است. نام فرمان `security-guardian` است. نسخه Manifest با نسخه مرجع Skill برابر است و برای تطابق بایت‌های آزموده‌شده از `private: false` استفاده می‌کند؛ این وضعیت مجوز انتشار نیست. در این مرحله انتشار رجیستری، تنظیم اعتبارنامه یا رزرو نام انجام نمی‌شود.
 
-برای Linux/macOS به Node.js 22+ نیاز است؛ CI نسخه‌های Node 22 و 24 را روی Linux بررسی می‌کند. برای گردش کار امنیتی همچنان Python 3.10+ و ایجنت پشتیبانی‌شده لازم هستند. وابستگی اجرایی خارجی Node و اسکریپت Lifecycle نصب نداریم. CLI فایل‌های اجرایی مرجع Skill را کپی می‌کند و آن‌ها را اجرا نمی‌کند.
+برای Linux/macOS به Node.js 22+ نیاز است؛ CI نسخه‌های Node 22 و 24 را روی Linux بررسی می‌کند. برای گردش کار امنیتی همچنان Python 3.11+ و ایجنت پشتیبانی‌شده لازم هستند. وابستگی اجرایی خارجی Node و اسکریپت Lifecycle نصب نداریم. CLI فایل‌های اجرایی مرجع Skill را کپی می‌کند و آن‌ها را اجرا نمی‌کند.
 
 ## استفاده از بسته محلی
 
@@ -20,9 +20,9 @@ node scripts/verify-npm-package.mjs --artifact-dir /absolute/path/to/new-artifac
 نام دقیق tarball چاپ‌شده توسط npm را استفاده کنید (مسیر مثال را با فایل واقعی جایگزین کنید):
 
 ```bash
-npx --offline --yes --package /absolute/path/omidkh68-security-guardian-1.2.1.tgz -- security-guardian --help
-npx --offline --yes --package /absolute/path/omidkh68-security-guardian-1.2.1.tgz -- security-guardian --agent all --project /absolute/path/to/project --dry-run
-npx --offline --yes --package /absolute/path/omidkh68-security-guardian-1.2.1.tgz -- security-guardian --agent all --project /absolute/path/to/project --yes
+npx --offline --yes --package /absolute/path/omidkh68-security-guardian-1.3.0.tgz -- security-guardian --help
+npx --offline --yes --package /absolute/path/omidkh68-security-guardian-1.3.0.tgz -- security-guardian --agent all --project /absolute/path/to/project --dry-run
+npx --offline --yes --package /absolute/path/omidkh68-security-guardian-1.3.0.tgz -- security-guardian --agent all --project /absolute/path/to/project --yes
 ```
 
 اولین --yes متعلق به npm و آخرین --yes متعلق به CLI است. دقیقاً یکی از --dry-run یا --yes و یکی از --user یا --project DIR را انتخاب کنید. ایجنت‌ها: claude، codex، gemini، all یا نام‌های جداشده با کاما. Claude از .claude/skills و Codex/Gemini مشترکاً از .agents/skills استفاده می‌کنند. --version نسخه بسته را چاپ می‌کند. پیش‌نمایش فقط خواندنی است. --upgrade نیازمند وجود Skill هم‌نام در تمام مقصدهاست؛ ترکیب نصب جدید و ارتقا در این پیش‌نمایش پشتیبانی نمی‌شود.
@@ -39,9 +39,9 @@ CLI مسیرهای بالادست، مقصدها و ورودی‌های سورس
 
 ## انتشار مرحله‌ای تحت کنترل مالک (انتشار برنامه‌ریزی‌شده)
 
-نگه‌دارنده حساب npm با نام `omidkh68` و 2FA را گزارش کرده است. هویت را محلی با `npm whoami --registry=https://registry.npmjs.org/` بررسی کنید؛ اعتبارنامه و OTP را به اشتراک نگذارید. [سیاست کاربرد دوگانه npm](https://docs.npmjs.com/policies/dual-use/) مورخ ۲۸ ژوئیه ۲۰۲۶ برای بسته‌های اعلام‌شده، تداوم اعلام و 2FA هنگام ارتقای بسته مرحله‌ای را الزامی می‌کند. بسته فعلاً خصوصی است؛ مجوز Stage، Placeholder عمومی، Release یا Tag صادر نشده است.
+نگه‌دارنده حساب npm با نام `omidkh68` و 2FA را گزارش کرده است. هویت را محلی با `npm whoami --registry=https://registry.npmjs.org/` بررسی کنید؛ اعتبارنامه و OTP را به اشتراک نگذارید. [سیاست کاربرد دوگانه npm](https://docs.npmjs.com/policies/dual-use/) مورخ ۲۸ ژوئیه ۲۰۲۶ برای بسته‌های اعلام‌شده، تداوم اعلام و 2FA هنگام ارتقای بسته مرحله‌ای را الزامی می‌کند. کاندیدا هنوز منتشر نشده است؛ مجوز Stage، Placeholder عمومی، Release یا Tag صادر نشده است.
 
-پس از تکمیل #105، تأیید Manifest عمومی و نسخه‌های هماهنگ و Tag دقیق، Workflow `npm-publish.yml` را روی همان Tag با `mode=prepare` (پیش‌فرض) اجرا کنید. بسته دقیق آزموده، Attest و اعتبارسنجی می‌شود؛ Stage یا Publish انجام نمی‌شود. Artifact با نام npm-release را دانلود و هش، رسید و GitHub Attestation را با Tag و Commit بازبینی‌شده تطبیق دهید. npm نسخه 11.15.0 یا جدیدتر لازم است. برای اولین انتشار پیش از ایجاد Trusted Publisher، مالک محلی احراز هویت کند و `npm stage publish ./EXACT-TESTED.tgz --access public --tag latest --ignore-scripts` را روی فایل تأییدشده، نه Checkout، اجرا کند. Stage بسته جدید ممکن است Placeholder عمومی 0.0.0-stage بسازد؛ ابتدا مجوز صریح انتشار لازم است.
+پیش از ایجاد Tag انتشار، Workflow `npm-publish.yml` را روی main اصلی با `mode=prepare` (پیش‌فرض) اجرا کنید. بسته دقیق آزموده، Attest و اعتبارسنجی می‌شود؛ Stage یا Publish انجام نمی‌شود. Artifact با نام npm-release را دانلود و هش، رسید و GitHub Attestation را با Commit بازبینی‌شده main تطبیق دهید. فقط پس از تکمیل #105، بازبینی مستقل کاندیدای دقیق و تأیید صریح، مالک می‌تواند Tag پایدار را روی همان Commit ایجاد کند. npm نسخه 11.15.0 یا جدیدتر لازم است. برای اولین انتشار پیش از ایجاد Trusted Publisher، مالک محلی احراز هویت کند و `npm stage publish ./EXACT-TESTED.tgz --access public --tag latest --ignore-scripts` را روی فایل تأییدشده، نه Checkout، اجرا کند. Stage بسته جدید ممکن است Placeholder عمومی 0.0.0-stage بسازد؛ ابتدا مجوز صریح انتشار لازم است.
 
 شناسه Stage را با `npm stage list @omidkh68/security-guardian` و `npm stage view STAGE_ID` بررسی کنید. با `npm stage download STAGE_ID` در پوشه خالی جداگانه دانلود کنید. نام، نسخه، Tag و منتشرکننده را بررسی و SHA-256 بایت‌های دانلودشده را با رسید بسته آزموده تطبیق دهید. محتوای غیرمنتظره را رد کنید. تنها پس از بازبینی دقیق مالک، `npm stage approve STAGE_ID` را تعاملی با 2FA اجرا کنید (یا از npmjs.com استفاده کنید). سپس همان Tag را با `mode=registry` و شناسه Run موفق prepare/stage اجرا کنید. Job فقط‌خواندنی هویت Run، بسته امضاشده اولیه، Integrity رجیستری، بایت‌های واقعاً دانلودشده و نسخه دقیق CLI را بررسی می‌کند. شکست بررسی رجیستری مجوز Stage یا انتشار مجدد نیست.
 
@@ -86,11 +86,11 @@ flowchart TD
 
 ## تحویل دقیق Artifact آزموده‌شده (#64)
 
-Verifier همان Tarball آزموده‌شده در تست آفلاین را در دایرکتوری مطلق جدید خروجی می‌دهد؛ پس از آزمون بسته‌بندی مجدد نمی‌کند. رسید شامل SHA-256، Commit سورس، هویت بسته، نسخه محیط اجرا و محدوده محدود Smoke است. CI لینوکس Node 22 و 24 Artifactهای آزموده‌شده جداگانه را حفظ می‌کند. Workflow انتشار Tag از خروجی همان Verifier استفاده می‌کند و هش و رسید را قبل از انتشار بررسی می‌کند. پیش‌نمایش خصوصی باقی می‌ماند؛ رسید شواهد CI است نه امضای مستقل یا اثبات انتشار رجیستری. برای نخستین انتشار تأییدشده از Tarball آزموده‌شده همان Revision استفاده کنید، نه بسته‌بندی مجدد Checkout. هش را بازبینی و رسید را حفظ کنید. این تغییر مجوز ایجاد Tag یا انتشار نیست.
+Verifier همان Tarball آزموده‌شده در تست آفلاین را در دایرکتوری مطلق جدید خروجی می‌دهد؛ پس از آزمون بسته‌بندی مجدد نمی‌کند. رسید شامل SHA-256، Commit سورس، هویت بسته، نسخه محیط اجرا و محدوده محدود Smoke است. CI لینوکس Node 22 و 24 Artifactهای آزموده‌شده جداگانه را حفظ می‌کند. Workflow آماده‌سازی main از خروجی همان Verifier استفاده می‌کند و هش و رسید را قبل از انتشار بررسی می‌کند. پیش‌نمایش خصوصی باقی می‌ماند؛ رسید شواهد CI است نه امضای مستقل یا اثبات انتشار رجیستری. برای نخستین انتشار تأییدشده از Tarball آزموده‌شده همان Revision استفاده کنید، نه بسته‌بندی مجدد Checkout. هش را بازبینی و رسید را حفظ کنید. این تغییر مجوز ایجاد Tag یا انتشار نیست.
 
 ## کنترل ماشینی Release Gate (#105)
 
-Workflow انتشار قبل از ساخت بسته، Issue دقیق #105 را با مجوز خواندن Issues از GitHub دریافت می‌کند. Issue باید با دلیل completed بسته شده باشد و حداقل ۱۸ ردیف پذیرش، شامل هر ۱۲ استاندارد #149 تا #160، علامت‌خورده باشند. خطای API، Issue باز یا بسته‌شده با دلیل not_planned، ردیف ناقص یا استاندارد تکراری مانع انتشار است. این کنترل فقط وضعیت و Checklist را بررسی می‌کند؛ جای بازبینی واقعی شواهد، تصمیم مالک، الزامات محیط انتشار و تأیید مستقل را نمی‌گیرد. برای انتشارهای بعدی بازبینی معیارهای نسخه جدید جداگانه لازم است. هیچ Issue یا Tag با این تغییر بسته یا ایجاد نمی‌شود.
+Workflow انتشار قبل از Stage یا اعتبارسنجی رجیستری، Issue دقیق #105 را با مجوز خواندن Issues از GitHub دریافت می‌کند. Issue باید با دلیل completed بسته شده باشد و حداقل ۱۸ ردیف پذیرش، شامل هر ۱۲ استاندارد #149 تا #160، علامت‌خورده باشند. خطای API، Issue باز یا بسته‌شده با دلیل not_planned، ردیف ناقص یا استاندارد تکراری مانع انتشار است. این کنترل فقط وضعیت و Checklist را بررسی می‌کند؛ جای بازبینی واقعی شواهد، تصمیم مالک، الزامات محیط انتشار و تأیید مستقل را نمی‌گیرد. برای انتشارهای بعدی بازبینی معیارهای نسخه جدید جداگانه لازم است. هیچ Issue یا Tag با این تغییر بسته یا ایجاد نمی‌شود.
 
 ## بررسی Integrity رجیستری (#64)
 
@@ -99,20 +99,28 @@ Workflow انتشار قبل از ساخت بسته، Issue دقیق #105 را �
 
 ## هدف محدود SLSA Build L2 برای اولین انتشار عمومی (#160)
 
-Workflow انتشار همان Tarball آزموده‌شده را در Job میزبانی‌شده جداگانه Attest می‌کند. Job فقط‌خواندنی قبل از Publish نوع Predicate نسخه ۱ SLSA، مخزن مرجع، Workflow امضاکننده، Tag دقیق و Commit سورس را بررسی و Attestation مربوط به Runner خودمیزبان را رد می‌کند. پیش‌نمایش خصوصی آزمون منفی تغییر بایت و Ref اشتباه دارد. هیچ Tag یا انتشار عمومی در این تغییر انجام نمی‌شود. تأیید انتشار و #105 همچنان الزامی است. Trusted Publishing می‌تواند برای بسته و مخزن عمومی Provenance رجیستری تولید کند؛ شواهد واقعی رجیستری پس از انتشار بررسی شوند، نه استنباط از OIDC. احراز هویت اولین انتشار و تنظیم Trusted Publisher باید با Maintainer تأیید شود.
+Workflow انتشار همان Tarball آزموده‌شده را در Job میزبانی‌شده جداگانه Attest می‌کند. Job فقط‌خواندنی قبل از Publish نوع Predicate نسخه ۱ SLSA، مخزن مرجع، Workflow امضاکننده، Ref مربوط به main و Commit دقیق سورس را بررسی و Attestation مربوط به Runner خودمیزبان را رد می‌کند. پیش‌نمایش خصوصی آزمون منفی تغییر بایت و Ref اشتباه دارد. هیچ Tag یا انتشار عمومی در این تغییر انجام نمی‌شود. تأیید انتشار و #105 همچنان الزامی است. Trusted Publishing می‌تواند برای بسته و مخزن عمومی Provenance رجیستری تولید کند؛ شواهد واقعی رجیستری پس از انتشار بررسی شوند، نه استنباط از OIDC. احراز هویت اولین انتشار و تنظیم Trusted Publisher باید با Maintainer تأیید شود.
 
-دستور اعتبارسنجی مصرف‌کننده با نسخه و Commit دقیق بازبینی‌شده در [مستند انگلیسی](npm-distribution.md#first-public-release-bounded-slsa-build-l2-target-160) آمده است. منابع رسمی: [الزامات SLSA v1.2](https://slsa.dev/spec/v1.2/build-requirements)، [Provenance](https://slsa.dev/spec/v1.2/build-provenance)، [Verification](https://slsa.dev/spec/v1.2/verifying-artifacts)، [GitHub Attestation](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations)، [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/). L2 هدف است، نه سطح تأییدشده یا گواهی. ارزیابی L3، Source Track و Audit جامع SLSA پروژه کاربران پس از انتشار است؛ معیارهای موجود #105 تغییر نمی‌کنند.
+اعتبارسنجی مصرف‌کننده پس از انتشار مجاز (مقادیر جایگزین را با نسخه و Commit دقیق بازبینی‌شده پر کنید):
+
+```bash
+npm pack @omidkh68/security-guardian@VERSION --ignore-scripts
+# Use the downloaded tarball filename from npm pack.
+gh attestation verify PACKAGE.tgz --repo omidkh68/security-guardian --signer-workflow omidkh68/security-guardian/.github/workflows/npm-publish.yml --source-ref refs/heads/main --source-digest COMMIT_SHA --predicate-type https://slsa.dev/provenance/v1 --deny-self-hosted-runners
+```
+
+منابع رسمی: [الزامات SLSA v1.2](https://slsa.dev/spec/v1.2/build-requirements)، [Provenance](https://slsa.dev/spec/v1.2/build-provenance)، [Verification](https://slsa.dev/spec/v1.2/verifying-artifacts)، [GitHub Attestation](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations)، [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/). L2 هدف است، نه سطح تأییدشده یا گواهی. ارزیابی L3، Source Track و Audit جامع SLSA پروژه کاربران پس از انتشار است؛ معیارهای موجود #105 تغییر نمی‌کنند.
 
 ### هشدار تداخل نسخه در Loader واقعی
 
-پیش‌نمایش و نصب npm در محدوده پروژه برای وجود Skill مستقل دیگر در مسیر پیش‌فرض کاربر یا مسیر جایگزین پروژه Gemini هشدار نسخه متفاوت، تکراری یا تأییدنشده ثبت می‌کنند. نسخه دیگر حذف، ارتقا یا اجرا نمی‌شود و Symlink جایگزین دنبال نمی‌شود. این تغییر به مشاهده نگه‌دارنده درباره انتخاب Claude نسخه Global 1.2.0 در برابر Local 1.2.1 پاسخ می‌دهد. تنظیمات سفارشی، Marketplace و اولویت واقعی Loader بررسی نمی‌شوند؛ نبود هشدار اثبات فعال‌سازی نیست. Client را دوباره اجرا و مسیر و نسخه واقعاً بارگذاری‌شده را بررسی کنید. CI تازه باقی است.
+پیش‌نمایش و نصب npm در محدوده پروژه برای وجود Skill مستقل دیگر در مسیر پیش‌فرض کاربر یا مسیر جایگزین پروژه Gemini هشدار نسخه متفاوت، تکراری یا تأییدنشده ثبت می‌کنند. نسخه دیگر حذف، ارتقا یا اجرا نمی‌شود و Symlink جایگزین دنبال نمی‌شود. این تغییر به مشاهده نگه‌دارنده درباره انتخاب Claude نسخه Global 1.2.0 در برابر Local 1.2.1 پاسخ می‌دهد. تنظیمات سفارشی، Marketplace و اولویت واقعی Loader بررسی نمی‌شوند؛ نبود هشدار اثبات فعال‌سازی نیست. Client را دوباره اجرا و مسیر و نسخه واقعاً بارگذاری‌شده را بررسی کنید. پیش‌بررسی Native و فعال‌سازی احراز هویت‌شده آزمون‌های جداگانه‌اند؛ شواهد جاری در #32 ثبت می‌شود.
 
 ### تفکیک ساخت کاندیدا از انتشار با تأیید مالک (#105/#157/#158/#160)
 
 نگهدارنده در 2026-11-30 ساخت کاندیدا بدون انتشار را تأیید کرد. حالت prepare در npm-publish.yml به main اصلی و Manifest پایدار و هماهنگ >=1.3.0 (با private:false برای یکسان بودن بایت بسته نهایی) نیاز دارد؛ Tag، اعتبارنامه Registry، Stage و محیط انتشار استفاده نمی‌شوند. یک Tarball دقیق Smoke-test و حفظ می‌شود، SPDX/CycloneDX اعتبارسنجی می‌شوند، Attestation در Job میزبان جدا تولید و امضا و ارتباط آرشیو/Receipt/SBOM/Source/Run در Job فقط‌خواندنی بررسی می‌شود. Helper اعتبارسنج امضا نیست و تأیید مستقل یا سطح SLSA ادعا نمی‌شود. بایت کاندیدا بعداً تغییر نمی‌کند. پیش از تکمیل #105، Tag پایدار ایجاد نشود. Stage نیازمند Tag دقیق روی تاریخچه main، اجرای موفق prepare از main در همان Commit، اعتبارسنجی تازه امضای GH به صورت فقط‌خواندنی، تمام شروط Gate موجود و دقیقاً یک خط `Approved npm candidate: vVERSION COMMIT_SHA RUN_ID TARBALL_SHA256 CANDIDATE_EVIDENCE_SHA256` در متن Issue پس از بازبینی مستقل واقعی است. Gate زنده و بایت دقیق پس از تأیید محیط npm-release و قبل از تنها دستور Stage دوباره بررسی می‌شوند. Stage بسته را دوباره نمی‌سازد؛ حالت Registry فقط‌خواندنی همان بایت تأییدشده را پس از Promotion با 2FA مالک مقایسه می‌کند. انقضای Artifact، Commit تازه یا اختلاف بایت نیازمند ساخت و بازبینی مجدد است. ردیف‌های چک‌لیست کم نشده‌اند و ساخت کاندیدا مجوز Tag/Stage/انتشار نیست. تغییر جداگانه Manifest نسخه 1.3.0 با تأیید مالک برای ساخت کاندیدا انجام می‌شود؛ private:false مجوز انتشار نیست. CI تازه، اجرای واقعی و بازبینی مستقل باقی است.
 
 
-یادداشت کاندیدای 1.3.0: نمونه‌های پیش‌نمایش خصوصی 1.2.1 تاریخی هستند. برای بسته جدید فقط حالت prepare استفاده شود؛ شواهد CI استانداردها جایگزین تأیید امضای کاندیدا نیستند.
+یادداشت کاندیدای 1.3.0: پیش‌نمایش‌های خصوصی قبلی 1.2.1 تاریخی هستند. برای بسته جدید فقط حالت prepare استفاده شود؛ شواهد CI استانداردها جایگزین تأیید امضای کاندیدا نیستند.
 
 ### آزمون رگرسیون چرخه واقعی کاندیدا
 
