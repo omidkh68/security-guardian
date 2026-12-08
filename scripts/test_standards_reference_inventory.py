@@ -310,7 +310,7 @@ class ReferenceInventoryTests(unittest.TestCase):
         def meta(name,ident,raw):
             return inv.full_mobile_metadata(name,{'id':ident,'blob_sha':inv.s.git_blob(raw)},raw)
         test=meta('MASTG','MASTG-TEST-0203',b'---\nid: MASTG-TEST-0203\nplatform: android\ntype: [dynamic, hooks]\nweakness: MASWE-0001\n---\nPRIVATE_CANARY')
-        weak=meta('MASWE','MASWE-0001',b'---\nid: MASWE-0001\nplatform: [android, ios]\nmappings:\n  masvs-v2: [MASVS-STORAGE-1, MASVS-STORAGE-2]\n---\n')
+        weak=meta('MASWE','MASWE-0001',b'---\nid: MASWE-0001\nplatform: [android, ios]\nmappings:\n  masvs-v2: [MASVS-STORAGE-1, MASVS-STORAGE-2]\n  maswe-beta: [MASWE-0001]\n---\n')
         rows=[{'id':'MASTG-TEST-0203','mapping_status':'PARTIAL','control_ids':['MOB-01'],'full_publisher_metadata':test},
               {'id':'MASTG-TEST-0001','mapping_status':'UNMAPPED','control_ids':[],
                'full_publisher_metadata':{**test,'publisher_status':'deprecated','publisher_weakness_ids':[]}}]
@@ -318,6 +318,21 @@ class ReferenceInventoryTests(unittest.TestCase):
             result=inv.mastg_procedure_worklist({'rows':rows},{'rows':[{'id':'MASWE-0001','full_publisher_metadata':weak}]},
                                               {'rows':[{'id':'MASVS-STORAGE-1'}]})
             self.assertEqual(result['rows'][0]['publisher_link_chains'][0]['masvs'][1]['identity_status'],'OUTSIDE_PINNED_INVENTORY')
+            self.assertEqual(result['rows'][0]['publisher_link_chains'][0]['weakness_status'],'EXPLICIT_BETA_BRIDGE')
+            collision={**weak,'publisher_beta_ids':[],'beta_link_status':'NOT_DECLARED'}
+            unresolved=inv.mastg_procedure_worklist({'rows':rows},{'rows':[{'id':'MASWE-0001','full_publisher_metadata':collision}]},{'rows':[{'id':'MASVS-STORAGE-1'}]})
+            chain=unresolved['rows'][0]['publisher_link_chains'][0]
+            self.assertEqual(chain['weakness_status'],'UNRESOLVED_BETA_BRIDGE')
+            self.assertEqual(chain['masvs'],[])
+            with patch.dict(inv.MOBILE_EXPECTED_COUNTS,{'MASWE':2}):
+                stable=[{'id':'MASWE-0001','full_publisher_metadata':collision},{'id':'MASWE-0005','full_publisher_metadata':weak}]
+                resolved=inv.mastg_procedure_worklist({'rows':rows},{'rows':stable},{'rows':[{'id':'MASVS-STORAGE-1'}]})
+                self.assertEqual(resolved['rows'][0]['publisher_link_chains'][0]['stable_weakness_candidates'],['MASWE-0005'])
+                stable[0]['full_publisher_metadata']=weak
+                ambiguous=inv.mastg_procedure_worklist({'rows':rows},{'rows':stable},{'rows':[{'id':'MASVS-STORAGE-1'}]})
+                chain=ambiguous['rows'][0]['publisher_link_chains'][0]
+                self.assertEqual(chain['weakness_status'],'AMBIGUOUS_BETA_BRIDGE')
+                self.assertEqual(chain['masvs'],[])
             self.assertEqual(result['rows'][0]['control_ids'],['MOB-01'])
             self.assertEqual(result['rows'][0]['automation_status'],'NOT_ASSESSED')
             self.assertEqual(result['rows'][1]['review_disposition'],'NON_CURRENT_OR_PLACEHOLDER')
@@ -349,7 +364,7 @@ class ReferenceInventoryTests(unittest.TestCase):
                  'relationship':'PARTIAL_REQUIREMENT','applicability':'MOBILE_WHERE_RELEVANT',
                  'rationale':'Storage aspect'}]}]}
         catalog={'controls':[{'id':'MOB-01','playbook':'storage'}]}
-        chain={'weakness_status':'PINNED_ID_PRESENT','masvs':[{'id':mapped,'identity_status':'PINNED_ID_PRESENT'}]}
+        chain={'weakness_status':'EXPLICIT_BETA_BRIDGE','masvs':[{'id':mapped,'identity_status':'PINNED_ID_PRESENT'}]}
         tests=[{'id':'MASTG-TEST-0001','publisher_status':'NOT_DECLARED','platforms':['android'],
                 'publisher_link_chains':[chain]},
                {'id':'MASTG-TEST-0002','publisher_status':'deprecated','platforms':['ios'],
