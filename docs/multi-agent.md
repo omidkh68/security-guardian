@@ -90,7 +90,7 @@ desktop terminal. CI without authorized accounts cannot attest to actual agent b
 
 ```mermaid
 flowchart LR
- A["Agent selection and approved installation"] --> B["Claude / Codex / Gemini destination"] --> C["Installation and update tests protect existing files and preserve one canonical package; real loader checks remain separate."]
+ A["Agent selection and approved installation"] --> B["Candidate destinations (Gemini legacy)"] --> C["Installation and update tests protect existing files and preserve one canonical package; real loader checks remain separate."]
 ```
 
-تست نصب و Update از فایل موجود محافظت و بسته مرجع واحد را حفظ می‌کند؛ تست Loader واقعی جداست.
+Installation and update tests protect existing files and preserve the canonical package; native loader validation is separate.
