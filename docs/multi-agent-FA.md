@@ -56,7 +56,7 @@ bash install-agent.sh --agent claude --user
 
 ```mermaid
 flowchart LR
- A["Agent selection and approved installation"] --> B["Claude / Codex / Gemini destination"] --> C["Installation and update tests protect existing files and preserve one canonical package; real loader checks remain separate."]
+ A["Agent selection and approved installation"] --> B["Candidate destinations (Gemini legacy)"] --> C["Installation and update tests protect existing files and preserve one canonical package; real loader checks remain separate."]
 ```
 
-undefined
+تست نصب و به‌روزرسانی از فایل‌های موجود محافظت می‌کند و بسته مرجع واحد را حفظ می‌کند؛ اعتبارسنجی Loader واقعی جداگانه است.
