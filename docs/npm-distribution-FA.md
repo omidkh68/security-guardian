@@ -1,5 +1,7 @@
 # توزیع npm — پیش‌نمایش محلی
 
+> **وضعیت پشتیبانی ایجنت‌ها (۲۰۲۶-۱۲-۱۴):** پشتیبانی Gemini CLI در این پروژه بازنشسته شده است ([#278](https://github.com/omidkh68/security-guardian/issues/278)). گزینه‌های موجود کاندیدا و شواهد قدیمی مربوط به Gemini، سابقه تاریخی هستند و توصیه فعلی پشتیبانی محسوب نمی‌شوند. بررسی جایگزین پیشنهادی Antigravity CLI در [#279](https://github.com/omidkh68/security-guardian/issues/279) ادامه دارد؛ فقط ورود، اتصال و آزمون ساده یک Skill عمومی بی‌خطر مشاهده شده است. پذیرش Native اختصاصی Security Guardian همچنان `NOT_RUN` است. هیچ مجوز انتشار یا تغییری در Release Gate ایجاد نشده است.
+
 نگه‌دارنده: @omidkh68 · اولویت P0 · Issue #46 · [English](npm-distribution.md)
 
 ## دسترسی و پیش‌نیازها
