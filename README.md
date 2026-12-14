@@ -6,7 +6,7 @@
 
 **Find security bugs. Fix them safely. Verify the result. Keep the evidence.**
 
-An open-source, stack-aware security skill for Claude Code, Codex and Gemini CLI.
+An open-source, stack-aware security skill. See the current agent support status below.
 
 [![CI](https://github.com/omidkh68/security-guardian/actions/workflows/ci.yml/badge.svg)](https://github.com/omidkh68/security-guardian/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -20,13 +20,16 @@ An open-source, stack-aware security skill for Claude Code, Codex and Gemini CLI
 
 </div>
 
+> **Agent support status (2026-12-14):** Gemini CLI is retired for this project ([#278](https://github.com/omidkh68/security-guardian/issues/278)). Existing candidate options and older evidence mentioning Gemini are legacy records, not a current support recommendation. Antigravity CLI is a proposed replacement under [#279](https://github.com/omidkh68/security-guardian/issues/279); only basic sign-in, connectivity and a harmless generic Skill smoke test have been observed. Security Guardian-specific native acceptance remains `NOT_RUN`. No release authorization or change to the release gate.
+
+
 ---
 
 ## Why Security Guardian?
 
 **Your agent can find a security bug. Security Guardian gives it an engineered way to find, fix, verify and remember security bugs.**
 
-A one-off security prompt can be useful, but the scope, depth, evidence and follow-up depend on how the review is requested and performed. Security Guardian adds a reusable, standards-informed workflow to Claude Code, Codex or Gemini CLI — without replacing your agent.
+A one-off security prompt can be useful, but the scope, depth, evidence and follow-up depend on how the review is requested and performed. Security Guardian adds a reusable, standards-informed workflow to the agent — without replacing it.
 
 | One-off security review | With Security Guardian |
 |---|---|
@@ -86,7 +89,6 @@ Use arrow keys and Space to select Claude Code, Codex and/or Gemini CLI; Enter a
 |---|---|
 | Claude Code | Ask to use the security-guardian skill (Marketplace command below). |
 | Codex | `Use $security-guardian to audit this repository` |
-| Gemini CLI | `Use the security-guardian skill to audit this repository` |
 
 For automation use `bash install-agent.sh --agent all --user` or see [multi-agent installation](docs/multi-agent.md). To enable optional automatic executive PDF exports, install `requirements-pdf.txt` in the Python environment used by the tracker. See [PDF reporting](docs/pdf-reporting.md).
 
@@ -417,7 +419,7 @@ Security Guardian's original implementation, playbooks and project documentation
 
 ## Portable Agent Skills and client PDF reports
 
-One canonical `SKILL.md` serves **Claude Code, OpenAI Codex and Gemini CLI**.
+The project maintains one canonical `SKILL.md`; historical platform references are subject to the support status above.
 Use the existing Claude Marketplace or the local `install-agent.sh` for
 `.agents/skills` installations. [Multi-agent instructions](docs/multi-agent.md).
 
