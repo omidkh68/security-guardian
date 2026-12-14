@@ -1,5 +1,7 @@
 # Skill قابل‌حمل Security Guardian برای Agentها
 
+> **وضعیت پشتیبانی ایجنت‌ها (۲۰۲۶-۱۲-۱۴):** پشتیبانی Gemini CLI در این پروژه بازنشسته شده است ([#278](https://github.com/omidkh68/security-guardian/issues/278)). گزینه‌های موجود کاندیدا و شواهد قدیمی مربوط به Gemini، سابقه تاریخی هستند و توصیه فعلی پشتیبانی محسوب نمی‌شوند. بررسی جایگزین پیشنهادی Antigravity CLI در [#279](https://github.com/omidkh68/security-guardian/issues/279) ادامه دارد؛ فقط ورود، اتصال و آزمون ساده یک Skill عمومی بی‌خطر مشاهده شده است. پذیرش Native اختصاصی Security Guardian همچنان `NOT_RUN` است. هیچ مجوز انتشار یا تغییری در Release Gate ایجاد نشده است.
+
 [English](multi-agent.md)
 
 استاندارد **Agent Skills** از `SKILL.md` و اسکریپت‌ها/مراجع همراه آن استفاده می‌کند. Security Guardian **یک بسته مرجع** نگهداری می‌کند: `plugins/security-guardian/skills/security-guardian`. منطق اختصاصی Agent را Fork یا کپی نکنید؛ Marketplace پلاگین Claude Code، Codex و Gemini CLI همگی محتوای Auditشده یکسان را مصرف می‌کنند.
