@@ -112,4 +112,4 @@ flowchart LR
  A["Candidate / reviewed finding"] --> B["Versioned run / cumulative ledger"] --> C["Tracker regression tests check identity, explicit lifecycle transitions and snapshot immutability; evidence still needs review."]
 ```
 
-undefined
+تست رگرسیون Tracker هویت، گذارهای صریح چرخه عمر و تغییرناپذیری Snapshot را بررسی می‌کند؛ شواهد همچنان نیازمند بازبینی هستند.
