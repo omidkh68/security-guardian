@@ -1,5 +1,7 @@
 # Portable Security Guardian Agent Skill
 
+> **Agent support status (2026-12-14):** Gemini CLI is retired for this project ([#278](https://github.com/omidkh68/security-guardian/issues/278)). Existing candidate options and older evidence mentioning Gemini are legacy records, not a current support recommendation. Antigravity CLI is a proposed replacement under [#279](https://github.com/omidkh68/security-guardian/issues/279); only basic sign-in, connectivity and a harmless generic Skill smoke test have been observed. Security Guardian-specific native acceptance remains `NOT_RUN`. No release authorization or change to the release gate.
+
 The **Agent Skills** standard uses `SKILL.md` + colocated scripts/references.
 Security Guardian maintains **one canonical package**:
 `plugins/security-guardian/skills/security-guardian`.
