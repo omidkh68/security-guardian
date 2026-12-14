@@ -121,4 +121,4 @@ flowchart LR
  A["Explicit destination and consent"] --> B["Canonical Skill copy / backup"] --> C["Local installation smoke tests check destinations and copy integrity, not authenticated agent loading."]
 ```
 
-Smoke نصب محلی مقصد و سلامت کپی را می‌سنجد، نه بارگذاری Agent احرازشده.
+Local installation smoke tests check destinations and copy integrity, not authenticated agent loading.
