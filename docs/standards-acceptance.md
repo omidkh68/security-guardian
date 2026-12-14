@@ -169,3 +169,18 @@ Each of the 24 pinned MASVS identities now gets a review row. Existing partial m
 MITRE [CWE-613](https://cwe.mitre.org/data/definitions/613.html) is deprecated in CWE 5.0 and prohibited for vulnerability mapping. Replace its IAM-09 topical association with two separate conditional relationships: [CWE-1463](https://cwe.mitre.org/data/definitions/1463.html) for absent/excessive idle or absolute timeout policy and [CWE-1464](https://cwe.mitre.org/data/definitions/1464.html) for failure to invalidate a session when required. Historical v4 records remain historical; do not automatically recategorize past findings without root-cause evidence. No automatic finding assignment. The pinned source XML digest is unchanged; the official source verifier rejects mapped deprecated IDs and duplicate weakness identities. Proposed v5 counts: 264 references, 352 relationships, 22/984 related CWE identities (962 unmapped), 105 partial and 40 unmapped handbook controls. CWE-400 remains a broad control-level association, not a finding-level recommendation. Fresh official-source CI and independent review required.
 
 Scorecard diagnostics additionally log only allowlisted workflow locations and numeric count pairs for dependency and code-review checks, bound to the same report SHA-256 and source revision. Unknown formats produce no recognized counts; raw detail strings are never logged by this diagnostic. The full artifact remains necessary for detailed review; no acceptance or score change is implied.
+
+## Mobile evidence reconciliation — 2026-12-14 (#151 / #152)
+
+Read-only comparison of the exact candidate source `29f32be20d7a8ba130a9b1f2e91b878dc15d088b`: `standards-crosswalk.json` (Git blob `c4db90e1865cdd936a085c113a846489efb6cc97`) and `masvs-gap-review.json` (Git blob `30d511afa7ff910aa5a2f4a37dab0786304286d3`). This is a structural reconciliation, not a new semantic mapping or test execution.
+
+| Edition | Publisher inventory (existing evidence) | Unique partial associations | Relationship rows | Unmapped identities |
+| --- | ---: | ---: | ---: | ---: |
+| MASVS 2.1.0 | 24 | 17 | 24 | 7 |
+| MASTG 2.0.0 | 292 | 15 | 15 | 277 |
+
+Every mapped mobile reference resolves in the shipped crosswalk; none of the seven MASVS gap identities overlaps with a mapped identity. The gap-review file records `NEW_CONTROL_REQUIRED` for MASVS-AUTH-2, MASVS-CODE-1 and MASVS-CODE-2, and `EXTENSION_REQUIRED` for MASVS-PRIVACY-2, MASVS-PRIVACY-3, MASVS-PRIVACY-4 and MASVS-RESILIENCE-4. These are the recorded gap dispositions, not a claim that the bounded review tools are absent or that target controls have been assessed.
+
+Existing [Standards #188](https://github.com/omidkh68/security-guardian/actions/runs/47833104427) completed both jobs successfully; GitHub still lists the `standards-preview-evidence` artifact (ID 16065452429, ZIP SHA-256 `d982870e7fd2bb147a7ba3f67618e42df8d9b5f2c642e6b50aa755ad455f37d8`). Prior reconciliation is recorded in [#151](https://github.com/omidkh68/security-guardian/issues/151) and [#152](https://github.com/omidkh68/security-guardian/issues/152); no new artifact replay or device test was performed in this checkpoint.
+
+The 72 platform rows remain device NOT_RUN according to the recorded evidence. Generic emulator readiness is not evidence for any target control. Unmapped or partially mapped identities are not failures, passes, or certification; the remaining acceptance rows, [#275](https://github.com/omidkh68/security-guardian/issues/275), [#273](https://github.com/omidkh68/security-guardian/issues/273) and [#105](https://github.com/omidkh68/security-guardian/issues/105) remain unchanged. No new deferral, runtime change, checklist change or release authorization.
