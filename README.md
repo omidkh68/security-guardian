@@ -83,7 +83,7 @@ cd security-guardian
 bash install-agent.sh
 ```
 
-Use arrow keys and Space to select Claude Code, Codex and/or Gemini CLI; Enter advances to Global or Local scope. Review destinations and approve installation. Existing valid copies are backed up; Codex and Gemini share a destination.
+The preserved candidate wizard still includes legacy Gemini choices. Their presence is not a recommendation or a support claim; use the support status above when interpreting older screenshots and examples.
 
 | Agent | Invocation in the target project |
 |---|---|
