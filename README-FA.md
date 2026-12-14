@@ -6,7 +6,7 @@
 
 **باگ‌های امنیتی را پیدا کنید. ایمن اصلاح کنید. نتیجه را راستی‌آزمایی کنید. شواهد را نگه دارید.**
 
-یک Skill امنیتی متن‌باز و آگاه از فناوری‌های پروژه برای Claude Code، Codex و Gemini CLI.
+یک Skill امنیتی متن‌باز و آگاه از فناوری‌های پروژه؛ وضعیت فعلی پشتیبانی ایجنت‌ها در ادامه آمده است.
 
 [![CI](https://github.com/omidkh68/security-guardian/actions/workflows/ci.yml/badge.svg)](https://github.com/omidkh68/security-guardian/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -20,6 +20,9 @@
 
 </div>
 
+> **وضعیت پشتیبانی ایجنت‌ها (۲۰۲۶-۱۲-۱۴):** پشتیبانی Gemini CLI در این پروژه بازنشسته شده است ([#278](https://github.com/omidkh68/security-guardian/issues/278)). گزینه‌های موجود کاندیدا و شواهد قدیمی مربوط به Gemini، سابقه تاریخی هستند و توصیه فعلی پشتیبانی محسوب نمی‌شوند. بررسی جایگزین پیشنهادی Antigravity CLI در [#279](https://github.com/omidkh68/security-guardian/issues/279) ادامه دارد؛ فقط ورود، اتصال و آزمون ساده یک Skill عمومی بی‌خطر مشاهده شده است. پذیرش Native اختصاصی Security Guardian همچنان `NOT_RUN` است. هیچ مجوز انتشار یا تغییری در Release Gate ایجاد نشده است.
+
+
 ---
 
 <a id="why-security-guardian"></a>
@@ -28,7 +31,7 @@
 
 **ایجنت شما می‌تواند یک باگ امنیتی پیدا کند؛ Security Guardian روش مهندسی‌شده‌ای برای کشف، اصلاح، راستی‌آزمایی و به‌خاطرسپردن باگ‌های امنیتی به آن می‌دهد.**
 
-یک پرامپت موردی امنیتی می‌تواند مفید باشد، اما محدوده بررسی، عمق تحلیل، شواهد و پیگیری آن به نحوه درخواست و اجرای بررسی بستگی دارد. Security Guardian بدون جایگزین‌کردن ایجنت شما، یک فرایند تکرارپذیر و مبتنی بر استانداردهای امنیتی را به Claude Code، Codex یا Gemini CLI اضافه می‌کند.
+یک پرامپت موردی امنیتی می‌تواند مفید باشد، اما محدوده بررسی، عمق تحلیل، شواهد و پیگیری آن به نحوه درخواست و اجرای بررسی بستگی دارد. Security Guardian بدون جایگزین‌کردن ایجنت شما، یک فرایند تکرارپذیر و مبتنی بر استانداردهای امنیتی را به ایجنت اضافه می‌کند.
 
 | بررسی امنیتی موردی | با Security Guardian |
 |---|---|
@@ -90,7 +93,6 @@ bash install-agent.sh
 |---|---|
 | Claude Code | درخواست استفاده از Skill به نام security-guardian؛ فرمان Marketplace در ادامه آمده است. |
 | Codex | `Use $security-guardian to audit this repository` |
-| Gemini CLI | `Use the security-guardian skill to audit this repository` |
 
 برای نصب خودکار از `bash install-agent.sh --agent all --user` استفاده کنید یا [راهنمای نصب چندایجنتی](docs/multi-agent-FA.md) را ببینید. برای فعال‌کردن خروجی اختیاری و خودکار گزارش مدیریتی PDF، وابستگی‌های `requirements-pdf.txt` را در محیط Python مورد استفاده Tracker نصب کنید. [راهنمای گزارش PDF](docs/pdf-reporting-FA.md).
 
@@ -422,7 +424,7 @@ False Positive یافته‌اید؟ پشتیبانی از یک فریم‌ور�
 
 ## Skill قابل‌حمل چندایجنتی و گزارش PDF
 
-یک فایل مرجع `SKILL.md` مشترک برای **Claude Code، OpenAI Codex و Gemini CLI** به‌کار می‌رود. از Claude Marketplace یا `install-agent.sh` محلی برای نصب در مسیرهای `.agents/skills` استفاده کنید. [راهنمای چندایجنتی](docs/multi-agent-FA.md).
+پروژه یک فایل مرجع `SKILL.md` نگهداری می‌کند؛ ارجاع‌های تاریخی به ایجنت‌ها تابع وضعیت پشتیبانی بالاست. از Claude Marketplace یا `install-agent.sh` محلی برای نصب در مسیرهای `.agents/skills` استفاده کنید. [راهنمای چندایجنتی](docs/multi-agent-FA.md).
 
 اجرای نهایی‌شده ممیزی در صورت نصب محلی ReportLab می‌تواند فایل‌های `RUN.pdf` و `CURRENT.pdf` را برای ارائه به ذی‌نفعان بسازد. این گزارش‌ها واقعیت‌های تأییدشده، کارهای انجام‌شده و ریسک‌ها را نشان می‌دهند، نه گواهی ساختگی امنیت یا انطباق. [راهنمای گزارش PDF](docs/pdf-reporting-FA.md).
 
