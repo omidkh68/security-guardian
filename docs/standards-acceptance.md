@@ -184,3 +184,15 @@ Every mapped mobile reference resolves in the shipped crosswalk; none of the sev
 Existing [Standards #188](https://github.com/omidkh68/security-guardian/actions/runs/47833104427) completed both jobs successfully; GitHub still lists the `standards-preview-evidence` artifact (ID 16065452429, ZIP SHA-256 `d982870e7fd2bb147a7ba3f67618e42df8d9b5f2c642e6b50aa755ad455f37d8`). Prior reconciliation is recorded in [#151](https://github.com/omidkh68/security-guardian/issues/151) and [#152](https://github.com/omidkh68/security-guardian/issues/152); no new artifact replay or device test was performed in this checkpoint.
 
 The 72 platform rows remain device NOT_RUN according to the recorded evidence. Generic emulator readiness is not evidence for any target control. Unmapped or partially mapped identities are not failures, passes, or certification; the remaining acceptance rows, [#275](https://github.com/omidkh68/security-guardian/issues/275), [#273](https://github.com/omidkh68/security-guardian/issues/273) and [#105](https://github.com/omidkh68/security-guardian/issues/105) remain unchanged. No new deferral, runtime change, checklist change or release authorization.
+
+### Privacy gap relationships (advisory review)
+
+The following table reconciles the existing gap-review relationships with the official OWASP MASVS control descriptions. These are related controls, not new formal crosswalk entries or proof of mobile-app compliance.
+
+| MASVS control | Related catalog control(s) | Remaining evidence boundary |
+| --- | --- | --- |
+| [MASVS-PRIVACY-2](https://mas.owasp.org/MASVS/controls/MASVS-PRIVACY-2/) | MOB-14 | Permission and SDK minimization are relevant, but do not demonstrate that user identity cannot be linked across purposes. |
+| [MASVS-PRIVACY-3](https://mas.owasp.org/MASVS/controls/MASVS-PRIVACY-3/) | MOB-14 | A permission purpose alone does not demonstrate accurate user-facing disclosures about collection, storage, and sharing. |
+| [MASVS-PRIVACY-4](https://mas.owasp.org/MASVS/controls/MASVS-PRIVACY-4/) | DATA-05, MOB-14 | Retention/deletion and minimization alone do not demonstrate user-directed data management and consent control. |
+
+All three retain the existing `EXTENSION_REQUIRED` gap disposition; the shipped formal crosswalk remains unchanged. The agent's own confidentiality policy and reported text-only behavior are not evidence of these controls in a mobile application. Independent mobile evidence and acceptance remain unverified.
