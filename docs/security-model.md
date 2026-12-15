@@ -31,6 +31,8 @@ Security Guardian is for defensive auditing and remediation of software **you ow
 
 ## Safe use
 
+Permission to inspect a project does not imply permission to disclose it. The Skill requires explicit owner approval for the destination and data scope before discretionary external disclosure of source, configuration, credentials, private findings, or reports. Minimize and redact data; hosted agents and model providers have their own data-handling limitations, so local execution or non-disclosure cannot be guaranteed by the Skill alone.
+
 1. Back up/commit your legitimate work separately and inspect `git status` before inviting modifications.
 2. Start with `audit` and read the findings; confirm actual trust boundaries.
 3. Prioritize P0 and realistic exploit impact, not percentages alone.
