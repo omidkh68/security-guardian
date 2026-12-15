@@ -207,3 +207,12 @@ These proposed review definitions address the documented version-support gaps. T
 | PROPOSED-MOBILE-APP-UPDATES | [MASVS-CODE-2](https://mas.owasp.org/MASVS/controls/MASVS-CODE-2/) | Define how an obsolete app version is identified and how users are directed to a supported version; document service-continuity, accessibility and exception handling. | Approved app-version policy, release/update documentation, and an independent reviewer disposition on the documented behavior and limitations. |
 
 Both existing gaps retain `NEW_CONTROL_REQUIRED`. These definitions are proposed manual review scope only. Documentary evidence does not itself establish enforcement on a device. No formal crosswalk, catalog count, runtime behavior, or release requirement changes.
+
+### Authentication and resilience gap boundaries (advisory review)
+
+| MASVS control | Recorded related catalog controls | Review boundary |
+| --- | --- | --- |
+| [MASVS-AUTH-2](https://mas.owasp.org/MASVS/controls/MASVS-AUTH-2/) | IAM-08, MOB-09 | The related controls do not establish a complete platform-local authentication policy. Manual review can examine documented authentication and authorization requirements, lifecycle, recovery and accessibility provisions, and independent reviewer findings. Existing relationships do not prove runtime enforcement. |
+| [MASVS-RESILIENCE-4](https://mas.owasp.org/MASVS/controls/MASVS-RESILIENCE-4/) | MOB-10, MOB-07 | Record scope, assessed security objectives, limitations and the independent review disposition. Related controls are not proof of effective runtime security or a guarantee against analysis. This entry is an evidence boundary, not a technical implementation or assessment procedure. |
+
+The recorded dispositions remain `NEW_CONTROL_REQUIRED` for MASVS-AUTH-2 and `EXTENSION_REQUIRED` for MASVS-RESILIENCE-4. This review does not add controls, mappings, automated detection or release acceptance. Independent runtime evidence remains unverified.
