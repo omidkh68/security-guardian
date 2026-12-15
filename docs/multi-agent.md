@@ -80,9 +80,11 @@ use or deployments. All platforms must use the same classification, review and
 ## Testing status
 
 Offline packaging, install smoke and Linux PTY regression tests run in CI.
-Local maintainer testing confirmed a real Codex CLI 0.169.0 audit and Gemini CLI
-0.68.0 skill activation and reading. A complete Gemini audit and new vendor
-versions still require separate testing. The malformed-input fix was also
+Historical maintainer testing recorded a Codex CLI 0.169.0 audit and Gemini CLI
+0.68.0 skill activation and reading. The retired Gemini CLI never established full
+native acceptance in that evidence; historical results do not transfer to Antigravity.
+Product-specific Antigravity acceptance remains NOT_RUN. Offline packaging tests
+also do not attest to how hosted agents or model providers handle project data. The malformed-input fix was also
 verified in a real isolated Linux PTY; this does not claim a re-test in every
 desktop terminal. CI without authorized accounts cannot attest to actual agent behavior.
 
