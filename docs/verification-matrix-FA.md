@@ -1,12 +1,14 @@
 # ماتریس راستی‌آزمایی و چک‌لیست انتشار نگهدارنده
 
+> **وضعیت پشتیبانی ایجنت‌ها (۲۰۲۶-۱۲-۱۴):** پشتیبانی Gemini CLI در این پروژه بازنشسته شده است ([#278](https://github.com/omidkh68/security-guardian/issues/278)). گزینه‌های موجود کاندیدا و شواهد قدیمی مربوط به Gemini، سابقه تاریخی هستند و توصیه فعلی پشتیبانی محسوب نمی‌شوند. بررسی جایگزین پیشنهادی Antigravity CLI در [#279](https://github.com/omidkh68/security-guardian/issues/279) ادامه دارد؛ فقط ورود، اتصال و آزمون ساده یک Skill عمومی بی‌خطر مشاهده شده است. پذیرش Native اختصاصی Security Guardian همچنان `NOT_RUN` است. هیچ مجوز انتشار یا تغییری در Release Gate ایجاد نشده است.
+
 [English](verification-matrix.md)
 
 Security Guardian سه Gate اعتبارسنجی عمداً جدا دارد. موفقیت یکی اثبات موفقیت بقیه نیست.
 
 ## Gate 1: اعتبارسنجی Python و بسته (GitHub Actions)
 
-`python3 scripts/validate_package.py` و `python3 -m unittest discover -s plugins/security-guardian/skills/security-guardian/tests -v` را اجرا کنید. CI روی Python 3.10/3.12/3.13 و Install/Upgrade Smoke مستقل اجرا می‌شود.
+`python3 scripts/validate_package.py` و `python3 -m unittest discover -s plugins/security-guardian/skills/security-guardian/tests -v` را اجرا کنید. CI روی Python 3.11/3.12/3.13 و Install/Upgrade Smoke مستقل اجرا می‌شود.
 
 ## Gate 2: اعتبارسنجی ایستای پلاگین بومی Claude (نیازمند Claude CLI)
 

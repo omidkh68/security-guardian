@@ -1,9 +1,11 @@
 # Verification matrix and maintainer release checklist
 
+> **Agent support status (2026-12-14):** Gemini CLI is retired for this project ([#278](https://github.com/omidkh68/security-guardian/issues/278)). Existing candidate options and older evidence mentioning Gemini are legacy records, not a current support recommendation. Antigravity CLI is a proposed replacement under [#279](https://github.com/omidkh68/security-guardian/issues/279); only basic sign-in, connectivity and a harmless generic Skill smoke test have been observed. Security Guardian-specific native acceptance remains `NOT_RUN`. No release authorization or change to the release gate.
+
 Security Guardian provides three deliberately distinct validation gates. Passing one is not proof that the others have passed.
 
 ## Gate 1: Python and package validation (GitHub Actions)
-Run `python3 scripts/validate_package.py` and `python3 -m unittest discover -s plugins/security-guardian/skills/security-guardian/tests -v`. CI runs Python 3.10/3.12/3.13 and a standalone install/upgrade smoke test.
+Run `python3 scripts/validate_package.py` and `python3 -m unittest discover -s plugins/security-guardian/skills/security-guardian/tests -v`. CI runs Python 3.11/3.12/3.13 and a standalone install/upgrade smoke test.
 
 ## Gate 2: Native Claude plugin static validation (requires Claude CLI)
 Run `bash scripts/verify_plugin.sh`. If `claude` is not installed, it exits 3 and reports NOT_EXECUTED. Validate the plugin directory and marketplace root separately. This does not prove successful interactive installation.
