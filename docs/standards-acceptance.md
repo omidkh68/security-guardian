@@ -196,3 +196,14 @@ The following table reconciles the existing gap-review relationships with the of
 | [MASVS-PRIVACY-4](https://mas.owasp.org/MASVS/controls/MASVS-PRIVACY-4/) | DATA-05, MOB-14 | Retention/deletion and minimization alone do not demonstrate user-directed data management and consent control. |
 
 All three retain the existing `EXTENSION_REQUIRED` gap disposition; the shipped formal crosswalk remains unchanged. The agent's own confidentiality policy and reported text-only behavior are not evidence of these controls in a mobile application. Independent mobile evidence and acceptance remain unverified.
+
+### Proposed manual version-support controls (design only)
+
+These proposed review definitions address the documented version-support gaps. They are not runtime catalog entries, scanner rules, executable playbooks or acceptance evidence.
+
+| Proposed review ID | Standard relationship | Defensive review requirement | Minimum documentary evidence |
+| --- | --- | --- | --- |
+| PROPOSED-MOBILE-OS-SUPPORT | [MASVS-CODE-1](https://mas.owasp.org/MASVS/controls/MASVS-CODE-1/) | Maintain a documented minimum supported mobile platform and security-maintenance policy; review unsupported-platform handling and policy exceptions. | Maintainer-approved support policy, applicable platform version declarations, and a dated review of exceptions and unsupported-platform handling. |
+| PROPOSED-MOBILE-APP-UPDATES | [MASVS-CODE-2](https://mas.owasp.org/MASVS/controls/MASVS-CODE-2/) | Define how an obsolete app version is identified and how users are directed to a supported version; document service-continuity, accessibility and exception handling. | Approved app-version policy, release/update documentation, and an independent reviewer disposition on the documented behavior and limitations. |
+
+Both existing gaps retain `NEW_CONTROL_REQUIRED`. These definitions are proposed manual review scope only. Documentary evidence does not itself establish enforcement on a device. No formal crosswalk, catalog count, runtime behavior, or release requirement changes.
