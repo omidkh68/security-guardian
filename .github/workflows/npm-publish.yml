@@ -400,7 +400,7 @@ jobs:
           downloaded=("$RUNNER_TEMP"/registry-download/*.tgz)
           test "${#downloaded[@]}" -eq 1
           cmp "${packages[0]}" "${downloaded[0]}"
-          test "$(npx --yes --ignore-scripts --registry https://registry.npmjs.org/ --package "$package" -- security-guardian --version)" = "$version"
+          test "$(npx --yes --ignore-scripts --registry https://registry.npmjs.org/ "$package" --version)" = "$version"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: registry-integrity
