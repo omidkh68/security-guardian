@@ -64,7 +64,7 @@
 
 ## وضعیت انتشار — نسخه 1.3.0
 
-نسخه 1.3.0 به‌صورت عمومی روی npm (`@omidkh68/security-guardian@1.3.0` با OIDC Trusted Publishing و امضای Provenance) و GitHub Releases (`v1.3.0`) منتشر شده است. پیگیری‌های پس از v1.3.0 در Issueهای #273، #275، #276، #277 و #279 باز هستند. قابلیت‌های زیر در main ادغام شده‌اند، اما انتشار عمومی 1.3.0 محسوب نمی‌شوند:
+نسخه 1.3.0 به‌صورت عمومی روی npm (`@omidkh68/security-guardian@1.3.0` با OIDC Trusted Publishing و امضای Provenance) و GitHub Releases (`v1.3.0`) منتشر شده است. پیگیری‌های پس از v1.3.0 در Issueهای #273، #275، #276، #277 و #279 باز هستند. جدول زیر خلاصه کارهای مهندسی ادغام‌شده و محدودیت شواهد آن‌هاست. برای مشاهده سورس دقیق نسخه منتشرشده به [تگ v1.3.0](https://github.com/omidkh68/security-guardian/tree/v1.3.0) مراجعه کنید:
 
 | قابلیت | شواهد و محدودیت |
 |---|---|
@@ -74,7 +74,7 @@
 | استاندارد و گزارش | [نگاشت](docs/standards-crosswalk-FA.md)، [PDF نسخه ۲ و شکاف پوشش](docs/pdf-reporting-FA.md): نگاشت مشورتی، نمای مدیریتی/فنی با حفظ حریم خصوصی. |
 | بنچمارک | [بسته شواهد](docs/independent-benchmark-FA.md): معیارهای جداگانه رگرسیون مصنوعی و بازپخش خارجی شناخته‌شده؛ بدون نرخ دقت تجمیعی. |
 
-یکپارچه‌سازی پروفایل ماندگار Agent (#32) در انتظار پذیرش کامل است؛ تست احرازشده Agent، بازبینی انسانی مستقل، پذیرش RFCهای باقی‌مانده و انتشار عمومی npm تکمیل نشده‌اند. [وضعیت جاری RFCها](docs/wiki/SG-Roadmap-and-RFCs-FA.md) و [تاریخچه منتشرنشده](CHANGELOG-FA.md) را ببینید. تغییرات توسعه را پشتیبانی منتشرشده تلقی نکنید.
+یکپارچه‌سازی پروفایل ماندگار Agent (#32) در انتظار پذیرش کامل است؛ موارد باقی‌مانده پذیرش احرازشده Agent، بازبینی انسانی مستقل و پذیرش RFCهای باز تکمیل نشده‌اند. [وضعیت جاری RFCها](docs/wiki/SG-Roadmap-and-RFCs-FA.md) و [تاریخچه منتشرنشده](CHANGELOG-FA.md) را ببینید. انتشار نسخه به معنی پذیرش کامل این قابلیت‌ها نیست.
 
 <a id="quick-start"></a>
 
@@ -445,7 +445,7 @@ False Positive یافته‌اید؟ پشتیبانی از یک فریم‌ور�
 
 فرمان [شواهد اجرای متصل به Tracker](docs/tracker-execution-evidence-FA.md) اجرای مستقیم محلی را از شواهد دستی تفکیک می‌کند. [English](docs/tracker-execution-evidence.md).
 
-برای مشارکت‌کنندگان: [پیش‌نمایش خصوصی توزیع npm/npx](docs/npm-distribution-FA.md) ([English](docs/npm-distribution.md)) — به‌صورت عمومی با نام `@omidkh68/security-guardian@1.3.0` در رجیستری npm منتشر شده است.
+برای مشارکت‌کنندگان: [مستندات توزیع npm/npx](docs/npm-distribution-FA.md) ([English](docs/npm-distribution.md)) — به‌صورت عمومی با نام `@omidkh68/security-guardian@1.3.0` در رجیستری npm منتشر شده است.
 
 [بسته نشانه‌های هسته وب](docs/web-core-FA.md) ([English](docs/web-core.md)): Candidateهای مشترک مرورگر در محدوده فریم‌ورک‌های کشف‌شده؛ نه تأیید اختصاصی فریم‌ورک.
 
