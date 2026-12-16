@@ -11,7 +11,8 @@ An open-source, stack-aware security skill. See the current agent support status
 [![CI](https://github.com/omidkh68/security-guardian/actions/workflows/ci.yml/badge.svg)](https://github.com/omidkh68/security-guardian/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)
-![Version](https://img.shields.io/badge/version-1.2.1-16a085)
+[![npm](https://img.shields.io/npm/v/@omidkh68/security-guardian?color=cb3837&logo=npm)](https://www.npmjs.com/package/@omidkh68/security-guardian)
+![Version](https://img.shields.io/badge/version-1.3.0-16a085)
 ![Offline Triage](https://img.shields.io/badge/scanner-offline%20%26%20read--only-brightgreen)
 
 **145 controls** · **13 security domains** · **107 playbooks** · **versioned audit history**
@@ -54,14 +55,14 @@ The value is not that a general-purpose agent lacks these abilities; it is that 
 | **04 · Evidence-based verification** | Test the security invariant, distinguish verified from unverified fixes, and disclose missing evidence. |
 | **05 · Persistent security memory** | Retain finding history, regressions, unresolved risks and next actions in the target repository. |
 
-**Available in v1.2.1:** portable skill installation, a 145-control knowledge base with 107 playbooks, scoped heuristic triage, six optional Semgrep rules, agent-led review/remediation, linked test records and versioned reports. **In development:** broader framework packs, explicit developer scope profiles and a stronger operational verification engine. [Measured baseline](docs/wiki/SG-Baseline-v1.2.1.md) · [Product vision & guardrails](docs/wiki/SG-Vision.md) · [Roadmap](docs/wiki/SG-Roadmap-and-RFCs.md).
+**Available in v1.3.0:** portable skill installation, a 145-control knowledge base with 107 playbooks, scoped heuristic triage, six optional Semgrep rules, agent-led review/remediation, linked test records and versioned reports. **In development:** broader framework packs, explicit developer scope profiles and a stronger operational verification engine. [Measured baseline](docs/wiki/SG-Baseline-v1.2.1.md) · [Product vision & guardrails](docs/wiki/SG-Vision.md) · [Roadmap](docs/wiki/SG-Roadmap-and-RFCs.md).
 
 > [!IMPORTANT]
 > A scanner signal is a candidate, not proof of a vulnerability; no signal is not proof of safety. Results depend on actual code, available evidence, authorized tests and your selected agent. Security Guardian is not a certification or an autonomous penetration tester. Audit does not edit application source; remediation requires appropriate authorization.
 
-## Development status — v1.3.0 (unreleased)
+## Release status — v1.3.0
 
-The version badge above refers to the released v1.2.1 baseline, not the current development tree. The following increments have been merged on main but are not a public v1.3.0 release:
+v1.3.0 is publicly published on npm (`@omidkh68/security-guardian@1.3.0` with OIDC Trusted Publishing and Sigstore provenance) and GitHub Releases (`v1.3.0`). Post-v1.3.0 follow-ups remain open in #273, #275, #276, #277, and #279. The following increments have been merged on main but are not a public v1.3.0 release:
 
 | Capability | Evidence and boundary |
 |---|---|
@@ -76,6 +77,14 @@ Persistent native agent profile integration (#32) remains pending full acceptanc
 ## 🚀 Quick start
 
 ### Recommended — Interactive multi-agent installation
+
+Quick start via npm/npx:
+
+```bash
+npx @omidkh68/security-guardian
+```
+
+Or install from source:
 
 ```bash
 git clone https://github.com/omidkh68/security-guardian.git
@@ -199,7 +208,7 @@ In the marketplace variant, prefix commands with `/security-guardian:security-gu
 > [!NOTE]
 > Operational audit modes write a new run under `.security-guardian/`, including `audit` and `plan`. Read-only mapping diagnostics and PDF re-export do not create runs. `audit` is **read-only with respect to application code**, not the entire repository filesystem.
 
-## 🧩 Current supported stacks and coverage (v1.2.1)
+## 🧩 Current supported stacks and coverage (v1.3.0)
 
 | Area | Example security questions |
 |---|---|
@@ -439,7 +448,7 @@ See the [engineering wiki source](docs/wiki/SG-Home.md) for the v1.2.1 baseline,
 
 The [tracker-bound execution evidence](docs/tracker-execution-evidence.md) command distinguishes direct local execution from manually reported evidence. [فارسی](docs/tracker-execution-evidence-FA.md).
 
-For contributors: [private npm/npx distribution preview](docs/npm-distribution.md) ([فارسی](docs/npm-distribution-FA.md)) — local tarball only; no public registry package has been published by this work.
+For contributors: [private npm/npx distribution preview](docs/npm-distribution.md) ([فارسی](docs/npm-distribution-FA.md)) — published publicly on npm as `@omidkh68/security-guardian@1.3.0`.
 
 [Web core indicator pack](docs/web-core.md) ([فارسی](docs/web-core-FA.md)): scoped browser candidates across discovered web frameworks; not framework-specific verification.
 
