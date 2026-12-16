@@ -62,7 +62,7 @@ The value is not that a general-purpose agent lacks these abilities; it is that 
 
 ## Release status — v1.3.0
 
-v1.3.0 is publicly published on npm (`@omidkh68/security-guardian@1.3.0` with OIDC Trusted Publishing and Sigstore provenance) and GitHub Releases (`v1.3.0`). Post-v1.3.0 follow-ups remain open in #273, #275, #276, #277, and #279. The following increments have been merged on main but are not a public v1.3.0 release:
+v1.3.0 is publicly published on npm (`@omidkh68/security-guardian@1.3.0` with OIDC Trusted Publishing and Sigstore provenance) and GitHub Releases (`v1.3.0`). Post-v1.3.0 follow-ups remain open in #273, #275, #276, #277, and #279. The following table summarizes merged engineering work and its evidence boundaries. Consult the [v1.3.0 tag](https://github.com/omidkh68/security-guardian/tree/v1.3.0) for the exact released source:
 
 | Capability | Evidence and boundary |
 |---|---|
@@ -72,7 +72,7 @@ v1.3.0 is publicly published on npm (`@omidkh68/security-guardian@1.3.0` with OI
 | Standards and reporting | [Crosswalk](docs/standards-crosswalk.md), [PDF v2 and coverage gaps](docs/pdf-reporting.md): advisory mappings, privacy-safe management/technical views. |
 | Benchmark | [Evidence bundle](docs/independent-benchmark.md): separate exposed synthetic and external replay metrics; no pooled accuracy. |
 
-Persistent native agent profile integration (#32) remains pending full acceptance; authenticated agent tests, independent human review, remaining RFC acceptance and public npm publication are not complete. See the [current RFC status](docs/wiki/SG-Roadmap-and-RFCs.md) and [Unreleased changelog](CHANGELOG.md). Do not treat these development changes as released support.
+Persistent native agent profile integration (#32) remains pending full acceptance; remaining authenticated agent acceptance, independent human review and outstanding RFC acceptance are not complete. See the [current RFC status](docs/wiki/SG-Roadmap-and-RFCs.md) and [Unreleased changelog](CHANGELOG.md). Publication does not establish full acceptance of these capabilities.
 
 ## 🚀 Quick start
 
@@ -448,7 +448,7 @@ See the [engineering wiki source](docs/wiki/SG-Home.md) for the v1.2.1 baseline,
 
 The [tracker-bound execution evidence](docs/tracker-execution-evidence.md) command distinguishes direct local execution from manually reported evidence. [فارسی](docs/tracker-execution-evidence-FA.md).
 
-For contributors: [private npm/npx distribution preview](docs/npm-distribution.md) ([فارسی](docs/npm-distribution-FA.md)) — published publicly on npm as `@omidkh68/security-guardian@1.3.0`.
+For contributors: [npm/npx distribution documentation](docs/npm-distribution.md) ([فارسی](docs/npm-distribution-FA.md)) — published publicly on npm as `@omidkh68/security-guardian@1.3.0`.
 
 [Web core indicator pack](docs/web-core.md) ([فارسی](docs/web-core-FA.md)): scoped browser candidates across discovered web frameworks; not framework-specific verification.
 
