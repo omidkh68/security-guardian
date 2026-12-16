@@ -5,6 +5,7 @@ import json
 import posixpath
 import re
 import subprocess
+import unicodedata
 from urllib.parse import unquote, urlsplit
 
 from validate_package import ROOT, is_human_documentation
@@ -13,9 +14,53 @@ FENCE=re.compile(r'^ {0,3}(`{3,}|~{3,})(.*)$')
 LINK=re.compile(r'(?<!!)\]\((<[^>\n]+>|[^\s()]+)(?:\s+["\'][^\n]*["\'])?\)')
 
 
-def inspect(path,text,tracked):
+ATX=re.compile(r'^ {0,3}#{1,6}[ \t]+(.+?)\s*$')
+CUSTOM_ANCHOR=re.compile(r'<(?:a\b[^>]*\b(?:id|name)|[a-z][^>]*\bid)\s*=',re.I)
+
+
+def heading_anchors(text):
+    """Approximate plain ATX heading anchors, excluding fenced examples.
+
+    A None result means custom HTML anchors were found and this document
+    cannot be assessed by the bounded heading model.
+    """
+    if CUSTOM_ANCHOR.search(text):
+        return None
+    fence=None
+    used=set()
+    for line in text.splitlines():
+        match=FENCE.match(line)
+        if fence:
+            if match and match[1][0]==fence[0] and len(match[1])>=fence[1] and not match[2].strip():
+                fence=None
+            continue
+        if match:
+            fence=(match[1][0],len(match[1]))
+            continue
+        header=ATX.match(line)
+        if not header:
+            continue
+        heading=re.sub(r'\s+#+\s*$','',header[1]).strip().lower()
+        # Complex headings are deliberately not interpreted.
+        if re.search(r'[<>\[\]\\]',heading):
+            return None
+        slug=''.join('-' if c.isspace() else c for c in heading
+                     if c.isspace() or c in '-_' or unicodedata.category(c)[0] in 'LMN')
+        if not slug:
+            continue
+        candidate=slug
+        counter=1
+        while candidate in used:
+            candidate=slug+'-'+str(counter)
+            counter+=1
+        used.add(candidate)
+    return used
+
+
+def inspect(path,text,tracked,anchors=None):
     problems=[]
-    links=mermaid=0
+    links=mermaid=anchors_checked=anchors_unassessed=0
+    anchor_candidates=[]
     fence=None
     mermaid_lines=0
     for n,line in enumerate(text.splitlines(),1):
@@ -43,7 +88,19 @@ def inspect(path,text,tracked):
             except ValueError:
                 problems.append({'line':n,'kind':'INVALID_LINK','target':dest})
                 continue
-            if url.scheme or url.netloc or not url.path:
+            if url.scheme or url.netloc:
+                continue
+            if url.fragment and anchors is not None:
+                target=(posixpath.normpath(posixpath.join(posixpath.dirname(path),unquote(url.path)))
+                        if url.path else path)
+                known=anchors.get(target)
+                if known is None:
+                    anchors_unassessed+=1
+                else:
+                    anchors_checked+=1
+                    if unquote(url.fragment) not in known:
+                        anchor_candidates.append({'line':n,'kind':'POSSIBLE_MISSING_HEADING_ANCHOR','target':dest})
+            if not url.path:
                 continue
             links+=1
             target=posixpath.normpath(posixpath.join(posixpath.dirname(path),unquote(url.path)))
@@ -53,21 +110,29 @@ def inspect(path,text,tracked):
                 problems.append({'line':n,'kind':'MISSING_LOCAL_TARGET','target':dest})
     if fence:
         problems.append({'line':len(text.splitlines()),'kind':'UNCLOSED_FENCE'})
-    return {'local_links_checked':links,'mermaid_blocks':mermaid,'problems':problems}
+    return {'local_links_checked':links,'mermaid_blocks':mermaid,'problems':problems,
+            'markdown_anchors_checked':anchors_checked,'markdown_anchors_unassessed':anchors_unassessed,
+            'anchor_review_candidates':anchor_candidates}
 
 
 def audit(root,tracked):
     docs=sorted(p for p in tracked if p.endswith('.md') and is_human_documentation(p))
     en={p for p in docs if not p.endswith('-FA.md')}
     fa={p[:-6]+'.md' for p in docs if p.endswith('-FA.md')}
-    results={p:inspect(p,(root/p).read_text(encoding='utf-8'),tracked) for p in docs}
+    texts={p:(root/p).read_text(encoding='utf-8') for p in docs}
+    anchors={p:heading_anchors(text) for p,text in texts.items()}
+    results={p:inspect(p,text,tracked,anchors) for p,text in texts.items()}
     return {'schema_version':1,'kind':'DOCUMENTATION_INVENTORY_AUDIT',
             'documents':len(docs),'english':len(en),'persian':len(fa),
             'pairs':len(en&fa),'missing_persian':sorted(en-fa),'orphan_persian':sorted(fa-en),
             'local_links_checked':sum(x['local_links_checked'] for x in results.values()),
             'mermaid_blocks':sum(x['mermaid_blocks'] for x in results.values()),
+            'markdown_anchors_checked':sum(x['markdown_anchors_checked'] for x in results.values()),
+            'markdown_anchors_unassessed':sum(x['markdown_anchors_unassessed'] for x in results.values()),
+            'anchor_review_candidates':[{'document':p,**q} for p,x in results.items() for q in x['anchor_review_candidates']],
             'problems':[{'document':p,**q} for p,x in results.items() for q in x['problems']],
-            'limitations':['Simple inline relative link targets only; external URLs, anchors, reference-style links and HTML links not validated.',
+            'limitations':['Simple inline relative link targets only; external URLs, reference-style links and HTML links not validated.',
+                           'Heading anchors: report-only approximate ATX model; custom HTML, complex headings, non-human documents and unsupported Markdown may need manual review. Candidates do not change the existing structural gate.',
                            'Mermaid fence presence and closure only; syntax, rendering and translation fidelity require separate review.',
                            'Optional structural gate only; no automatic edits or release certification.']}
 
