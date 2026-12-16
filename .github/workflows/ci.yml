@@ -267,26 +267,39 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  # One hosted macOS allocation per CI run; retain both Node versions.
   npm-macos-smoke:
-    name: npm macOS smoke (Node ${{ matrix.node-version }})
+    name: npm macOS smoke (Node 22 + 24)
     runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node-version: ['22', '24']
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: ${{ matrix.node-version }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        id: python
         with:
           python-version: '3.12'
-      - name: Test installer safety and release manifest
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Node 22 — Test installer safety and release manifest
         run: node --test tests/npm-cli.test.mjs tests/npm-release.test.mjs
-      - name: Verify exact tarball and isolated offline install-to-report
+      - name: Node 22 — Verify exact tarball and isolated offline install-to-report
+        run: node scripts/verify-npm-package.mjs
+      # Evaluate Node 24 independently even if a Node 22-specific step failed.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        id: node24
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && steps.python.outcome == 'success' }}
+        with:
+          node-version: '24'
+      - name: Node 24 — Test installer safety and release manifest
+        id: node24_tests
+        if: ${{ !cancelled() && steps.node24.outcome == 'success' }}
+        run: node --test tests/npm-cli.test.mjs tests/npm-release.test.mjs
+      - name: Node 24 — Verify exact tarball and isolated offline install-to-report
+        if: ${{ !cancelled() && steps.node24_tests.outcome == 'success' }}
         run: node scripts/verify-npm-package.mjs
 
   npm-windows-smoke:
