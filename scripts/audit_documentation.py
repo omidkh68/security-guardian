@@ -60,9 +60,41 @@ def heading_anchors(text):
     return used
 
 
-def inspect(path,text,tracked,anchors=None):
+LITERAL_ANCHOR=re.compile(r"""^ {0,3}<a[ \t]+id=(["'])([A-Za-z0-9][A-Za-z0-9_-]*)\1[ \t]*></a>[ \t]*$""")
+
+
+def literal_anchors(text):
+    """Recognize unique standalone empty HTML anchors, not arbitrary HTML."""
+    fence=None
+    in_comment=False
+    seen=set()
+    duplicates=set()
+    for line in text.splitlines():
+        match=FENCE.match(line)
+        if fence:
+            if match and match[1][0]==fence[0] and len(match[1])>=fence[1] and not match[2].strip():
+                fence=None
+            continue
+        if in_comment:
+            if '-->' in line:in_comment=False
+            continue
+        if '<!--' in line:
+            in_comment='-->' not in line.split('<!--',1)[1]
+            continue
+        if match:
+            fence=(match[1][0],len(match[1]))
+            continue
+        anchor=LITERAL_ANCHOR.fullmatch(line)
+        if anchor:
+            ident=anchor[2]
+            if ident in seen:duplicates.add(ident)
+            seen.add(ident)
+    return seen-duplicates
+
+
+def inspect(path,text,tracked,anchors=None,literal=None):
     problems=[]
-    links=mermaid=anchors_checked=anchors_unassessed=0
+    links=mermaid=anchors_checked=anchors_unassessed=literal_matches=0
     anchor_candidates=[]
     anchor_unassessed_details=[]
     fence=None
@@ -98,7 +130,11 @@ def inspect(path,text,tracked,anchors=None):
                 target=(posixpath.normpath(posixpath.join(posixpath.dirname(path),unquote(url.path)))
                         if url.path else path)
                 known=anchors.get(target)
-                if known is None:
+                fragment=unquote(url.fragment)
+                if literal is not None and fragment in literal.get(target,set()):
+                    anchors_checked+=1
+                    literal_matches+=1
+                elif known is None:
                     anchors_unassessed+=1
                     anchor_unassessed_details.append({'line':n,'target':dest,
                         'reason':'COMPLEX_OR_CUSTOM_HEADING' if target in anchors else 'TARGET_OUTSIDE_HEADING_MODEL'})
@@ -118,6 +154,7 @@ def inspect(path,text,tracked,anchors=None):
         problems.append({'line':len(text.splitlines()),'kind':'UNCLOSED_FENCE'})
     return {'local_links_checked':links,'mermaid_blocks':mermaid,'problems':problems,
             'markdown_anchors_checked':anchors_checked,'markdown_anchors_unassessed':anchors_unassessed,
+            'literal_anchors_matched':literal_matches,
             'anchor_review_candidates':anchor_candidates,
             'anchor_unassessed_details':anchor_unassessed_details}
 
@@ -128,7 +165,8 @@ def audit(root,tracked):
     fa={p[:-6]+'.md' for p in docs if p.endswith('-FA.md')}
     texts={p:(root/p).read_text(encoding='utf-8') for p in docs}
     anchors={p:heading_anchors(text) for p,text in texts.items()}
-    results={p:inspect(p,text,tracked,anchors) for p,text in texts.items()}
+    literal={p:literal_anchors(text) for p,text in texts.items()}
+    results={p:inspect(p,text,tracked,anchors,literal) for p,text in texts.items()}
     return {'schema_version':1,'kind':'DOCUMENTATION_INVENTORY_AUDIT',
             'documents':len(docs),'english':len(en),'persian':len(fa),
             'pairs':len(en&fa),'missing_persian':sorted(en-fa),'orphan_persian':sorted(fa-en),
@@ -136,11 +174,12 @@ def audit(root,tracked):
             'mermaid_blocks':sum(x['mermaid_blocks'] for x in results.values()),
             'markdown_anchors_checked':sum(x['markdown_anchors_checked'] for x in results.values()),
             'markdown_anchors_unassessed':sum(x['markdown_anchors_unassessed'] for x in results.values()),
+            'literal_anchors_matched':sum(x['literal_anchors_matched'] for x in results.values()),
             'anchor_review_candidates':[{'document':p,**q} for p,x in results.items() for q in x['anchor_review_candidates']],
             'anchor_unassessed_details':[{'document':p,**q} for p,x in results.items() for q in x['anchor_unassessed_details']],
             'problems':[{'document':p,**q} for p,x in results.items() for q in x['problems']],
             'limitations':['Simple inline relative link targets only; external URLs, reference-style links and HTML links not validated.',
-                           'Heading anchors: report-only approximate ATX model; custom HTML, complex headings, non-human documents and unsupported Markdown may need manual review. Candidates do not change the existing structural gate.',
+                           'Heading anchors: report-only approximate ATX model and exact unique standalone empty HTML id anchors; arbitrary HTML, duplicate ids, complex headings, non-human documents and unsupported Markdown may need manual review. Candidates do not change the existing structural gate.',
                            'Mermaid fence presence and closure only; syntax, rendering and translation fidelity require separate review.',
                            'Optional structural gate only; no automatic edits or release certification.']}
 

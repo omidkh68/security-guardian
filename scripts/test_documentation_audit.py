@@ -43,6 +43,24 @@ class DocumentationAuditTests(unittest.TestCase):
         self.assertEqual(r['anchor_review_candidates'],[])
         self.assertEqual(r['markdown_anchors_checked'],1)
 
+    def test_literal_anchors_match_without_assuming_other_html(self):
+        text='\n'.join(['<a id="intro"></a>',"<a id='guide'></a>",
+                         '<a id="duplicate"></a>','<a id="duplicate"></a>',
+                         '```html','<a id="fenced"></a>','```',
+                         '<!--','<a id="commented"></a>','-->',
+                         '<div id="complex"></div>'])
+        literal=audit.literal_anchors(text)
+        self.assertEqual(literal,{'intro','guide'})
+        self.assertIsNone(audit.heading_anchors(text))
+        links='[one](#intro) [two](#guide) [duplicate](#duplicate) [unknown](#complex)'
+        r=audit.inspect('README-FA.md',links,{'README-FA.md'},
+                        {'README-FA.md':None},{'README-FA.md':literal})
+        self.assertEqual(r['markdown_anchors_checked'],2)
+        self.assertEqual(r['literal_anchors_matched'],2)
+        self.assertEqual(r['markdown_anchors_unassessed'],2)
+        self.assertEqual(r['anchor_review_candidates'],[])
+        self.assertEqual(r['problems'],[])
+
     def test_anchor_candidates_report_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
