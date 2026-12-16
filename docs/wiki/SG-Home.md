@@ -1,10 +1,12 @@
 # Security Guardian — engineering wiki
 
-**Product baseline:** [v1.2.1](https://github.com/omidkh68/security-guardian/releases/tag/v1.2.1) · **Assessment:** 2026-11-18 UTC · **Next design:** proposed, pending RFC review.
+**Historical product baseline:** [v1.2.1](https://github.com/omidkh68/security-guardian/releases/tag/v1.2.1) · **Assessment:** 2026-11-18 UTC · **Design at assessment:** proposed, pending RFC review.
+
+**Release update (2026-12-16):** [v1.3.0](https://github.com/omidkh68/security-guardian/releases/tag/v1.3.0) was published on GitHub on 2026-12-15; the npm package `@omidkh68/security-guardian@1.3.0` has also been published according to maintainer-provided registry metadata. This page retains the v1.2.1 assessment and proposed design as historical context, not a statement of current coverage or complete acceptance. See [roadmap and RFCs](SG-Roadmap-and-RFCs.md) for the dated checkpoint.
 
 Security Guardian is a portable, developer-first security skill that helps developers find, understand and fix important security defects in their own stack. It is not an enterprise autonomous penetration tester, a replacement for Codex Security/Claude Code Security, or a certification authority.
 
-![Product architecture](assets/sg-target-architecture.svg)
+![Proposed target architecture at the historical assessment](assets/sg-target-architecture.svg)
 
 ## Read in order
 
@@ -24,6 +26,6 @@ Security Guardian is a portable, developer-first security skill that helps devel
 
 145 internal controls, 13 domains, 107 playbooks, 34 regex rules (28 distinct controls), six optional structural Semgrep rules and 34 passing package/regression tests in the release preparation Python 3.12 job. These numbers are **not** measured vulnerability recall, formal standards coverage or proof that a target project is secure.
 
-Current sources: [immutable release source](https://github.com/omidkh68/security-guardian/tree/v1.2.1/), [changelog](https://github.com/omidkh68/security-guardian/tree/v1.2.1/CHANGELOG.md), [provenance](https://github.com/omidkh68/security-guardian/tree/v1.2.1/docs/provenance.md), [verification matrix](https://github.com/omidkh68/security-guardian/tree/v1.2.1/docs/verification-matrix.md). Historical assessment stays frozen; future design and release changes should be dated.
+Sources for the historical v1.2.1 assessment: [immutable release source](https://github.com/omidkh68/security-guardian/tree/v1.2.1/), [changelog](https://github.com/omidkh68/security-guardian/tree/v1.2.1/CHANGELOG.md), [provenance](https://github.com/omidkh68/security-guardian/tree/v1.2.1/docs/provenance.md), [verification matrix](https://github.com/omidkh68/security-guardian/tree/v1.2.1/docs/verification-matrix.md). Historical assessment stays frozen; future design and release changes should be dated.
 
 This wiki documentation is maintained in the project repository under `docs/wiki/` and synchronized into the separate GitHub wiki repository. Do not publish target-project findings, source paths, secrets or private audit logs.
