@@ -91,3 +91,8 @@ Synthetic short, long-value and multi-page tests check evidence co-location, row
 ### Report cover metadata (#9)
 
 The PDF cover shows the validated run ID, UTC start time, evidence status, structured scope, and confidentiality notice. Project or organization names are not read from project data by default. Optional `--report-label` accepts an explicit share-safe display label (1–64 ASCII characters) and requires an explicit output outside tracking storage. Do not enter sensitive data; review before sharing. JSON and Markdown use the same cover metadata.
+
+
+### Accountability and snapshot comparison (#9)
+
+Management and technical reports now display report-local owner references such as OWNER-001 without exporting actual owner names; UNASSIGNED means no owner was recorded. Consult private records for actual assignment. Aliases are not stable identities across reports. The before/after table compares only the validated finalized predecessor snapshot and the selected snapshot. Missing predecessor evidence produces unavailable before/change values, never zero. Recorded counts do not establish remediation or independent verification.

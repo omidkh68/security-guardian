@@ -189,6 +189,50 @@ def preceding_audit(store, run):
     return None
 
 
+COMPARISON_METRICS=('findings','residual_findings','recorded_verified_fixed','recorded_superseded')
+
+def preceding_snapshot_totals(store,run):
+    """Read aggregate counts from the validated immediate predecessor, never the live ledger."""
+    ident=run.get('previous_run_id')
+    if not isinstance(ident,str) or not re.fullmatch(r'v\d{4,}-\d{8}T\d{6}Z-[0-9a-f]{6}',ident):
+        return None
+    directory=store/'runs'/ident
+    if store.is_symlink() or (store/'runs').is_symlink() or directory.is_symlink():
+        return None
+    try:
+        prior=read_evidence(directory/'manifest.json')
+        if (not isinstance(prior,dict) or prior.get('id')!=ident or
+            prior.get('status') not in RUN_STATES or type(prior.get('version')) is not int or
+            type(run.get('version')) is not int or not 0<prior['version']<run['version']):
+            return None
+        ledger=read_evidence(directory/'findings.json')
+        findings=ledger.get('findings') if isinstance(ledger,dict) else None
+        if not isinstance(findings,dict) or len(findings)>5000:
+            return None
+        if any(not isinstance(f,dict) or not isinstance(f.get('status'),str)
+               or f['status'] not in STATUS_ACTIONS for f in findings.values()):
+            return None
+        counts=Counter(f['status'] for f in findings.values())
+        return {'version':prior['version'],'findings':len(findings),
+                'residual_findings':sum(n for status,n in counts.items() if status not in CLOSED),
+                'recorded_verified_fixed':counts['VERIFIED_FIXED'],
+                'recorded_superseded':counts['SUPERSEDED']}
+    except (OSError,ValueError,RecursionError):
+        return None
+
+
+def snapshot_comparison(prior,rows,statuses):
+    after={'findings':len(rows),'residual_findings':sum(f['residual_risk'] for f in rows),
+           'recorded_verified_fixed':statuses['VERIFIED_FIXED'],'recorded_superseded':statuses['SUPERSEDED']}
+    before={k:count(obj(prior).get(k)) for k in COMPARISON_METRICS}
+    available=all(v is not None for v in before.values()) and count(obj(prior).get('version')) is not None
+    if not available:before={k:None for k in COMPARISON_METRICS}
+    return {'status':'RECORDED_PREDECESSOR' if available else 'PREDECESSOR_NOT_AVAILABLE',
+            'prior_version':prior['version'] if available else None,
+            'before':before,'after':after,
+            'change':{k:after[k]-before[k] if available else None for k in COMPARISON_METRICS}}
+
+
 def cover_metadata(run,report_label=None):
     """Expose only generated run metadata and an explicitly supplied display label."""
     if report_label is not None:
@@ -206,7 +250,7 @@ def cover_metadata(run,report_label=None):
     return {'report_label':report_label,'run_id':run_id,'run_started_utc':run_date}
 
 
-def build_export(run,ledger,scan,*,view='management',cumulative=False,private_details=False,prior_audit=None,report_label=None):
+def build_export(run,ledger,scan,*,view='management',cumulative=False,private_details=False,prior_audit=None,report_label=None,prior_snapshot=None):
     """Project-controlled prose is excluded by construction unless explicitly private."""
     if view not in {'management','technical'}:raise ValueError('Unknown report view')
     crosswalk=standards.load()
@@ -259,7 +303,7 @@ def build_export(run,ledger,scan,*,view='management',cumulative=False,private_de
             test_rows[-1]['private_reason']=safe_text(t.get('reason'),2000)
     for tid in duplicate_test_ids:
         test_by_id.pop(tid,None)
-    rows=[];ref_ids=set()
+    rows=[];ref_ids=set();owner_refs={}
     for n,(key,f) in enumerate(sorted(findings.items()),1):
         f=obj(f);cid=f.get('control_id')
         cid=cid if isinstance(cid,str) and cid in catalog else 'UNKNOWN'
@@ -277,7 +321,12 @@ def build_export(run,ledger,scan,*,view='management',cumulative=False,private_de
         evidence_status='LINKED_PASS_IN_SELECTED_RUN' if linked_ok else 'PRIOR_OR_UNAVAILABLE_LINK' if status=='VERIFIED_FIXED' else 'NO_LINKED_PASS_IN_SELECTED_RUN'
         links=cross.get(cid,{}).get('mappings',[])
         ref_ids.update(m['reference'] for m in links)
-        row={'id':ident,'control_id':cid,'title':c.get('name','Unknown handbook control'),'severity':severity,'status':status,
+        owner=f.get('owner')
+        owner_ref='UNASSIGNED'
+        if present(owner):
+            owner_key=owner.strip()
+            owner_ref=owner_refs.setdefault(owner_key,'OWNER-'+str(len(owner_refs)+1).zfill(3))
+        row={'id':ident,'owner_reference':owner_ref,'owner_recorded':present(owner),'control_id':cid,'title':c.get('name','Unknown handbook control'),'severity':severity,'status':status,
              'residual_risk':status not in CLOSED,'reviewed_in_selected_run':f.get('last_reviewed_run')==run['id'],
              'reason':reason,'next_action':action,'verification_condition':c.get('acceptance','Review the private control and obtain scoped evidence.'),
              'recorded_reason_present':present(f.get('reason')),'recorded_action_present':present(f.get('next_action')),
@@ -290,7 +339,7 @@ def build_export(run,ledger,scan,*,view='management',cumulative=False,private_de
         if view=='technical':
             row.update(implementation=c.get('implementation','Not available'),playbook=c.get('playbook','Not available'),
                        history_events=number_of(f.get('history')),fix_recorded=present(obj(f.get('fix')).get('summary')),
-                       owner_recorded=present(f.get('owner')),approver_recorded=present(f.get('approver')))
+                       approver_recorded=present(f.get('approver')))
         if private_details:
             for k in ('title','location','reason','next_action'):
                 row['private_'+k]=safe_text(f.get(k),2000)
@@ -325,6 +374,7 @@ def build_export(run,ledger,scan,*,view='management',cumulative=False,private_de
                  'residual_severity':dict(sorted(severity.items())),'test_records':len(test_rows),'test_results':dict(sorted(results.items())),
                  'test_evidence_quality':dict(sorted(qualities.items()))},
        'delta':{k:count(obj(run.get('delta')).get(k)) for k in DELTA_FIELDS},
+       'comparison':snapshot_comparison(prior_snapshot,rows,statuses),
        'standards':{'crosswalk_version':crosswalk['crosswalk_version'],'assessment':'NOT_ASSESSED','verification':'NOT_VERIFIED','references':ref_data},
        'findings':rows,'tests':test_rows,
        'limitations':['No compliance or penetration test certification.','Counts are finding/test records, not passed controls or individual test cases.',
@@ -334,6 +384,8 @@ def build_export(run,ledger,scan,*,view='management',cumulative=False,private_de
                       'Skipped counts are file or directory events, not a count of unique uninspected files. Global and per-control omissions can overlap; do not add them.',
                       'Recorded project reasons, commands, paths, raw evidence and logs are private by default; displayed reason and action are status-based guidance.',
                       'Crosswalk relationships are from the installed edition, not historical proof of compliance.',
+                      'Owner references are report-local aliases, not names or stable cross-report identities; consult private records for assignment.',
+                      'Before/after counts describe two finalized snapshots, not proof of remediation; missing predecessor evidence stays unknown.',
                       'Review even structured summaries before sharing; finding IDs and risk counts can be sensitive.']}
     if private_details:d['private_scope']=safe_text(run.get('scope'),2000);d['private_notes']=safe_text(run.get('notes'),2000)
     return d
@@ -354,6 +406,14 @@ def markdown(d):
     for heading,key in [('Audit context','assessment_context'),('Scope','scope'),('Coverage','coverage'),('Changes in this run','delta')]:
         lines.extend(['','## '+heading,''])
         lines.extend('- '+esc(k)+': '+esc(v) for k,v in d[key].items())
+    comp=d.get('comparison')
+    if comp:
+        lines.extend(['','## Before and after - recorded snapshots','',
+                      'Predecessor: '+esc(comp['status'])+' | Version: '+esc(comp['prior_version'] if comp['prior_version'] is not None else 'Not available'),''])
+        lines.extend(['| Metric | Before | After | Change |','|---|---:|---:|---:|'])
+        for k in COMPARISON_METRICS:
+            values=[comp[v][k] for v in ('before','after','change')]
+            lines.append('| '+esc(k)+' | '+' | '.join('Not available' if v is None else str(v) for v in values)+' |')
     lines.extend(['','## Findings and residual risks',''])
     for f in d['findings']:
         lines.extend(['### '+esc(f['id'])+' - '+esc(f['title']),''])
@@ -573,11 +633,21 @@ def render_pdf(d,output,font=None,*,synthetic_demo=False):
     story.append(p('Priority actions','heading'))
     story.append(p('Up to five residual findings, ordered by recorded severity, then confirmed-open status, then ID. Not a risk score or a remediation SLA.','small'))
     if data['priorities']:
-        rows=[[p('Finding / severity','label'),p('Recorded status','label'),p('Next action','label')]]
+        rows=[[p('Finding / severity','label'),p('Status / owner','label'),p('Next action','label')]]
         for f in data['priorities']:
-            rows.append([p(f['id']+' / '+f['severity'],'small'),p(f['status'],'small'),p(f['next_action'])])
+            rows.append([p(f['id']+' / '+f['severity'],'small'),p(f['status']+' / '+f.get('owner_reference','UNASSIGNED'),'small'),p(f['next_action'])])
         story.append(table(rows,[width*.30,width*.23,width*.47],header=True))
     else:story.append(band('No residual findings to prioritize; review scope and coverage before making security claims.'))
+    story.append(p('Owner references are report-local; consult private records for actual assignment. Unassigned means no owner was recorded.','small'))
+    comp=d.get('comparison')
+    if comp:
+        story.append(p('Before and after - recorded snapshots','heading'))
+        story.append(p('Predecessor: '+comp['status']+' | Version: '+readable(comp['prior_version']),'small'))
+        rows=[[p('Metric','label'),p('Before','label'),p('After','label'),p('Change','label')]]
+        for k in COMPARISON_METRICS:
+            rows.append([p(label(k),'small')]+[p(readable(comp[v][k])) for v in ('before','after','change')])
+        story.append(table(rows,[width*.43,width*.19,width*.19,width*.19],header=True))
+        story.append(p('These are recorded snapshot counts, not proof of remediation. Missing predecessor counts remain unknown.','small'))
     # This fixed-size summary (chart, three counts and caveat) fits one page.
     # Keep the evidence qualification attached to the counts it qualifies.
     evidence=[p('Evidence at a glance','heading')]
@@ -715,7 +785,7 @@ def export_report(store,rdir,run,*,cumulative=False,output=None,font=None,view='
         raise ValueError('Explicit output inside tracking storage must use the designated report path')
     # Entire immutable snapshot includes previous unresolved findings. Never read the live ledger.
     ledger=read_evidence(rdir/'findings.json');scan=read_evidence(rdir/'scanner.json')
-    d=build_export(run,ledger,scan,view=view,cumulative=cumulative,private_details=private_details,prior_audit=preceding_audit(store,run),report_label=report_label)
+    d=build_export(run,ledger,scan,view=view,cumulative=cumulative,private_details=private_details,prior_audit=preceding_audit(store,run),report_label=report_label,prior_snapshot=preceding_snapshot_totals(store,run))
     target.parent.mkdir(parents=True,exist_ok=True)
     fd,tmp=tempfile.mkstemp(prefix='.sg-report-',suffix='.'+format,dir=target.parent);os.close(fd)
     temp=Path(tmp)
