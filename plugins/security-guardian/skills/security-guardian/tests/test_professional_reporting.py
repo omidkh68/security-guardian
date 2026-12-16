@@ -301,6 +301,62 @@ class ProfessionalReportTests(unittest.TestCase):
             self.assertEqual(snapshots,{p:p.read_bytes() for p in snapshots})
             self.assertEqual((store/'ledger.json').read_text(),'{"findings":{}}')
 
+    @unittest.skipUnless(importlib.util.find_spec('reportlab') and importlib.util.find_spec('pypdf'),'optional PDF renderer/extractor')
+    def test_management_owner_references_and_recorded_comparison(self):
+        from pypdf import PdfReader
+        first,old,scan=fixture(2)
+        first['tests']=[]
+        for f in old['findings'].values():f['status']='CONFIRMED_OPEN'
+        second=copy.deepcopy(first)
+        second.update(id='v0002-20261125T120001Z-abcdef',version=2,previous_run_id=first['id'])
+        _,new,_=fixture(4)
+        identifiers=sorted(new['findings'])
+        for f in new['findings'].values():
+            f['status']='CONFIRMED_OPEN'
+            f['verification']={}
+        new['findings'][identifiers[0]]['status']='VERIFIED_FIXED'
+        new['findings'][identifiers[1]]['owner']=SECRET
+        new['findings'][identifiers[2]]['owner']='OTHER_PRIVATE_OWNER_399'
+        new['findings'][identifiers[3]]['owner']=''
+        with tempfile.TemporaryDirectory() as tmp:
+            store=Path(tmp)/'store'
+            for run,ledger in ((first,old),(second,new)):
+                rd=store/'runs'/run['id'];rd.mkdir(parents=True)
+                for name,data in (('manifest.json',run),('findings.json',ledger),('scanner.json',scan)):
+                    (rd/name).write_text(json.dumps(data))
+            rd=store/'runs'/second['id']
+            (store/'ledger.json').write_text('{"findings":{}}')
+            original={p:p.read_bytes() for p in store.rglob('*.json')}
+            result=json.loads(r.export_report(store,rd,second,format='json').read_text())
+            by_id={f['id']:f for f in result['findings']}
+            self.assertEqual(by_id[identifiers[0]]['owner_reference'],by_id[identifiers[1]]['owner_reference'])
+            self.assertNotEqual(by_id[identifiers[1]]['owner_reference'],by_id[identifiers[2]]['owner_reference'])
+            self.assertEqual(by_id[identifiers[3]]['owner_reference'],'UNASSIGNED')
+            self.assertFalse(by_id[identifiers[3]]['owner_recorded'])
+            comp=result['comparison']
+            self.assertEqual(comp['status'],'RECORDED_PREDECESSOR')
+            self.assertEqual(comp['prior_version'],1)
+            self.assertEqual(comp['before']['findings'],2)
+            self.assertEqual(comp['after']['findings'],4)
+            self.assertEqual(comp['change']['findings'],2)
+            self.assertEqual(comp['change']['residual_findings'],1)
+            self.assertEqual(comp['change']['recorded_verified_fixed'],1)
+            pdf=r.export_report(store,rd,second)
+            text='\n'.join(page.extract_text() or '' for page in PdfReader(pdf).pages)
+            for label in ('Before and after - recorded snapshots','OWNER-001','OWNER-002','UNASSIGNED'):
+                self.assertIn(label,text)
+            for secret in (SECRET,'OTHER_PRIVATE_OWNER_399'):
+                self.assertNotIn(secret,text)
+                self.assertNotIn(secret,json.dumps(result))
+                self.assertNotIn(secret,r.markdown(result))
+            self.assertEqual(original,{p:p.read_bytes() for p in original})
+            (store/'runs'/first['id']/'findings.json').unlink()
+            missing=json.loads(r.export_report(store,rd,second,format='json').read_text())['comparison']
+            self.assertEqual(missing['status'],'PREDECESSOR_NOT_AVAILABLE')
+            self.assertIsNone(missing['before']['findings'])
+            self.assertIsNone(missing['change']['findings'])
+            self.assertEqual(missing['after']['findings'],4)
+
     def test_visual_summary_uses_only_projected_snapshot_counts(self):
         run,ledger,scan=fixture(125)
         d=r.build_export(run,ledger,scan)
