@@ -206,6 +206,84 @@ def command_pair_review(texts,pairs):
     return reviewed
 
 
+REFERENCE_DEF=re.compile(r'^ {0,3}\[([^\[\]\n]+)\]:[ \t]*(<[^>\n]+>|[^\s]+)(?:[ \t]+["\'][^\n]*["\'])?[ \t]*$')
+REFERENCE_USE=re.compile(r'(?<!!)\[([^\[\]\n]+)\]\[([^\[\]\n]*)\]')
+
+
+def prose_lines(text):
+    """Yield lines outside fenced blocks and HTML comments, with inline code removed."""
+    fence=None
+    in_comment=False
+    for n,line in enumerate(text.splitlines(),1):
+        match=FENCE.match(line)
+        if fence:
+            if match and match[1][0]==fence[0] and len(match[1])>=fence[1] and not match[2].strip():
+                fence=None
+            continue
+        if in_comment:
+            if '-->' in line:in_comment=False
+            continue
+        if '<!--' in line:
+            in_comment='-->' not in line.split('<!--',1)[1]
+            continue
+        if match:
+            fence=(match[1][0],len(match[1]))
+            continue
+        yield n,re.sub(r'\x60[^\x60]*\x60','',line)
+
+
+def reference_review(path,text,tracked):
+    """Bounded explicit/collapsed references and external-link inventory; no requests."""
+    definitions={}
+    uses=[]
+    candidates=[]
+    external_inline=external_defs=local_defs=reference_uses=0
+    def label(value):
+        return ' '.join(value.split()).casefold()
+    for n,line in prose_lines(text):
+        match=REFERENCE_DEF.fullmatch(line)
+        if match:
+            ident=label(match[1])
+            if ident in definitions:
+                candidates.append({'line':n,'kind':'DUPLICATE_REFERENCE_DEFINITION'})
+                continue
+            dest=match[2].strip('<>')
+            definitions[ident]=(n,dest)
+            continue
+        uses.extend((n,label(m[2] or m[1])) for m in REFERENCE_USE.finditer(line))
+        for m in LINK.finditer(line):
+            try:
+                if urlsplit(m[1].strip('<>')).scheme.lower() in ('http','https'):external_inline+=1
+            except ValueError:
+                pass
+    for n,ident in uses:
+        reference_uses+=1
+        if ident not in definitions:
+            candidates.append({'line':n,'kind':'UNRESOLVED_SIMPLE_REFERENCE'})
+    for n,dest in definitions.values():
+        try:
+            url=urlsplit(dest)
+        except ValueError:
+            candidates.append({'line':n,'kind':'INVALID_REFERENCE_DESTINATION'})
+            continue
+        if url.scheme.lower() in ('http','https'):
+            external_defs+=1
+            if not url.hostname:
+                candidates.append({'line':n,'kind':'HTTP_REFERENCE_WITHOUT_HOST'})
+            continue
+        if url.scheme or url.netloc or not url.path:
+            continue
+        local_defs+=1
+        target=posixpath.normpath(posixpath.join(posixpath.dirname(path),unquote(url.path)))
+        if target.startswith('/') or target=='..' or target.startswith('../'):
+            candidates.append({'line':n,'kind':'REFERENCE_OUTSIDE_REPOSITORY'})
+        elif target not in tracked and not any(p.startswith(target.rstrip('/')+'/') for p in tracked):
+            candidates.append({'line':n,'kind':'POSSIBLE_MISSING_REFERENCE_TARGET'})
+    return {'reference_definitions':len(definitions),'simple_reference_uses':reference_uses,
+            'local_reference_targets_checked':local_defs,'external_http_inline_occurrences':external_inline,
+            'external_http_reference_definitions':external_defs,'reference_review_candidates':candidates}
+
+
 def audit(root,tracked):
     docs=sorted(p for p in tracked if p.endswith('.md') and is_human_documentation(p))
     en={p for p in docs if not p.endswith('-FA.md')}
@@ -215,12 +293,16 @@ def audit(root,tracked):
     literal={p:literal_anchors(text) for p,text in texts.items()}
     results={p:inspect(p,text,tracked,anchors,literal) for p,text in texts.items()}
     command_reviews=command_pair_review(texts,en&fa)
+    reference_reviews={p:reference_review(p,text,tracked) for p,text in texts.items()}
     return {'schema_version':1,'kind':'DOCUMENTATION_INVENTORY_AUDIT',
             'documents':len(docs),'english':len(en),'persian':len(fa),
             'pairs':len(en&fa),'missing_persian':sorted(en-fa),'orphan_persian':sorted(fa-en),
             'command_fence_pairs_reviewed':len(command_reviews),
             'command_fence_pairs_literal_match':sum(x['literal_match'] for x in command_reviews),
             'command_fence_pair_reviews':command_reviews,
+            **{k:sum(x[k] for x in reference_reviews.values()) for k in
+               ('reference_definitions','simple_reference_uses','local_reference_targets_checked','external_http_inline_occurrences','external_http_reference_definitions')},
+            'reference_review_candidates':[{'document':p,**q} for p,x in reference_reviews.items() for q in x['reference_review_candidates']],
             'local_links_checked':sum(x['local_links_checked'] for x in results.values()),
             'mermaid_blocks':sum(x['mermaid_blocks'] for x in results.values()),
             'markdown_anchors_checked':sum(x['markdown_anchors_checked'] for x in results.values()),
@@ -229,7 +311,7 @@ def audit(root,tracked):
             'anchor_review_candidates':[{'document':p,**q} for p,x in results.items() for q in x['anchor_review_candidates']],
             'anchor_unassessed_details':[{'document':p,**q} for p,x in results.items() for q in x['anchor_unassessed_details']],
             'problems':[{'document':p,**q} for p,x in results.items() for q in x['problems']],
-            'limitations':['Simple inline relative link targets only; external URLs, reference-style links and HTML links not validated.',
+            'limitations':['Simple inline relative link targets plus report-only bounded explicit/collapsed reference definitions and uses; shortcut references, reference fragments and arbitrary HTML links need separate review. HTTP(S) counts are inventory only; no requests or availability validation.',
                            'Heading anchors: report-only approximate ATX model and exact unique standalone empty HTML id anchors; arbitrary HTML, duplicate ids, complex headings, non-human documents and unsupported Markdown may need manual review. Candidates do not change the existing structural gate.',
                            'Labeled command fences: report-only literal ordered comparison, not execution, syntax, safety or semantic equivalence; inline and unlabeled commands are not assessed. Reports contain counts and positions only.',
                            'Mermaid fence presence and closure only; syntax, rendering and translation fidelity require separate review.',

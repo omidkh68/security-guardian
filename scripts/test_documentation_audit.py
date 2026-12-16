@@ -77,6 +77,24 @@ class DocumentationAuditTests(unittest.TestCase):
         self.assertEqual(audit.command_pair_review(texts,{'docs/example.md'})[0]['review_positions'],[2])
         self.assertEqual(audit.command_fences('```bash\nnever closed'),[])
 
+    def test_reference_review_is_bounded_and_no_external_requests(self):
+        text='\n'.join(['[guide][local] [local][] [remote][external] [bad][missing]',
+                         '[direct](https://example.invalid)',
+                         '[local]: guide-FA.md','[external]: https://example.invalid/docs',
+                         '[broken]: absent.md','[outside]: ../../outside.md',
+                         '[local]: duplicate.md','```md','[example]: ignored.md','```',
+                         '<!--','[comment]: ignored.md','-->'])
+        r=audit.reference_review('docs/guide.md',text,{'docs/guide-FA.md'})
+        self.assertEqual(r['reference_definitions'],4)
+        self.assertEqual(r['simple_reference_uses'],4)
+        self.assertEqual(r['local_reference_targets_checked'],3)
+        self.assertEqual(r['external_http_inline_occurrences'],1)
+        self.assertEqual(r['external_http_reference_definitions'],1)
+        self.assertEqual({x['kind'] for x in r['reference_review_candidates']},
+                         {'DUPLICATE_REFERENCE_DEFINITION','UNRESOLVED_SIMPLE_REFERENCE',
+                          'POSSIBLE_MISSING_REFERENCE_TARGET','REFERENCE_OUTSIDE_REPOSITORY'})
+        self.assertNotIn('example.invalid',str(r))
+
     def test_anchor_candidates_report_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
