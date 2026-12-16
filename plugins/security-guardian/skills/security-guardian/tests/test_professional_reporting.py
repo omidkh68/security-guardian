@@ -234,6 +234,73 @@ class ProfessionalReportTests(unittest.TestCase):
             with self.assertRaises(ValueError):r.export_report(store,rd,run,format='json',output=store/'ledger.json')
             with self.assertRaises(ValueError):r.export_report(store,rd,dict(run,status='IN_PROGRESS'),format='json')
             self.assertEqual(original,{p:p.read_bytes() for p in original})
+    @unittest.skipUnless(importlib.util.find_spec('reportlab') and importlib.util.find_spec('pypdf'),'optional PDF renderer/extractor')
+    def test_versioned_reports_preserve_synthetic_status_transitions(self):
+        from pypdf import PdfReader
+        first,old,scan=fixture(2)
+        first['tests']=[]
+        first['delta']={'new_findings_or_candidates':2}
+        first_ids=sorted(old['findings'])
+        for f in old['findings'].values():
+            f['status']='CONFIRMED_OPEN'
+            f['verification']={}
+        second=copy.deepcopy(first)
+        second.update(id='v0002-20261125T120001Z-abcdef',version=2,
+                      previous_run_id=first['id'],
+                      delta={'new_findings_or_candidates':1,'new_verified_fixes':1,'reclassified_findings':1})
+        new=copy.deepcopy(old)
+        _,third,_=fixture(3)
+        new_id=next(k for k in third['findings'] if k not in new['findings'])
+        new['findings'][new_id]=copy.deepcopy(third['findings'][new_id])
+        new['findings'][first_ids[0]]['status']='VERIFIED_FIXED'
+        new['findings'][first_ids[1]]['status']='SUPERSEDED'
+        new['findings'][new_id]['status']='CONFIRMED_OPEN'
+        for f in new['findings'].values():
+            f['last_reviewed_run']=second['id']
+            f['verification']={}
+        with tempfile.TemporaryDirectory() as tmp:
+            store=Path(tmp)/'store'
+            snapshots={}
+            for manifest,ledger in ((first,old),(second,new)):
+                rd=store/'runs'/manifest['id']
+                rd.mkdir(parents=True)
+                for name,data in (('manifest.json',manifest),('findings.json',ledger),('scanner.json',scan)):
+                    file=rd/name
+                    file.write_text(json.dumps(data))
+                    snapshots[file]=file.read_bytes()
+            (store/'ledger.json').write_text('{"findings":{}}')
+            old_dir=store/'runs'/first['id']
+            new_dir=store/'runs'/second['id']
+            old_json=r.export_report(store,old_dir,first,format='json')
+            old_pdf=r.export_report(store,old_dir,first)
+            original_reports={old_json:old_json.read_bytes(),old_pdf:old_pdf.read_bytes()}
+            prior=json.loads(old_json.read_text())
+            self.assertEqual(prior['counts']['status'],{'CONFIRMED_OPEN':2})
+            self.assertEqual(prior['counts']['test_records'],0)
+            current_json=r.export_report(store,new_dir,second,format='json',cumulative=True)
+            current_pdf=r.export_report(store,new_dir,second,cumulative=True)
+            current=json.loads(current_json.read_text())
+            self.assertEqual(current['counts']['status'],
+                             {'CONFIRMED_OPEN':1,'SUPERSEDED':1,'VERIFIED_FIXED':1})
+            self.assertEqual(current['counts']['residual_findings'],1)
+            self.assertEqual(current['counts']['test_records'],0)
+            for name in ('new_findings_or_candidates','new_verified_fixes','reclassified_findings'):
+                self.assertEqual(current['delta'][name],1)
+            row=next(f for f in current['findings'] if f['status']=='VERIFIED_FIXED')
+            self.assertEqual(row['verification_evidence'],'PRIOR_OR_UNAVAILABLE_LINK')
+            self.assertIsNone(row['linked_test'])
+            self.assertIn('NO EXECUTABLE TESTS RECORDED',r.markdown(current))
+            for pdf,ids,missing in ((old_pdf,first_ids,new_id),(current_pdf,[*first_ids,new_id],None)):
+                reader=PdfReader(pdf)
+                self.assertGreater(len(reader.pages),1)
+                text='\n'.join(page.extract_text() or '' for page in reader.pages)
+                for ident in ids:self.assertIn(ident,text)
+                if missing:self.assertNotIn(missing,text)
+                self.assertNotIn(SECRET,text)
+            self.assertEqual(original_reports,{p:p.read_bytes() for p in original_reports})
+            self.assertEqual(snapshots,{p:p.read_bytes() for p in snapshots})
+            self.assertEqual((store/'ledger.json').read_text(),'{"findings":{}}')
+
     def test_visual_summary_uses_only_projected_snapshot_counts(self):
         run,ledger,scan=fixture(125)
         d=r.build_export(run,ledger,scan)
