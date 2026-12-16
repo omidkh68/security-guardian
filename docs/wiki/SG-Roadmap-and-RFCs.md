@@ -66,7 +66,7 @@ See [vision](SG-Vision.md) and [profiles](SG-Stack-Profiles.md).
 
 Snapshot: 2026-11-26; development main after PR #145, not a release announcement. The table above is the historical proposal sequence, not the current completion status.
 
-| RFC | Current evidence | Outstanding |
+| RFC | Evidence at snapshot | Outstanding at snapshot |
 |---|---|---|
 | #31 | Closed; explicit scope discovery | No claim of complete discovery |
 | #32 | Open; PR #141, native CLI installation and offline Codex prompt input validated | Authenticated three-client acceptance; integration on current main |
@@ -77,4 +77,6 @@ Snapshot: 2026-11-26; development main after PR #145, not a release announcement
 | #37 | Open; PR #145 merged, separate benchmark evidence artifact | Fresh blind holdout, agent evaluation and comparisons |
 | #54 / #105 | Open; documentation and quality review | Final evidence and release gate |
 
-See [architecture index](../architecture-index.md) and [Unreleased changelog](../../CHANGELOG.md). The public npm release and v1.3.0 tag remain pending. No proposal is closed merely because an implementation increment was merged.
+At that checkpoint, the public npm release and v1.3.0 tag were pending. The table records that historical state; it is not a live issue-status table.
+
+**Release update (2026-12-16):** [v1.3.0](https://github.com/omidkh68/security-guardian/releases/tag/v1.3.0) was published on GitHub on 2026-12-15; the maintainer also provided npm registry metadata confirming publication of `@omidkh68/security-guardian@1.3.0`. See the [architecture index](../architecture-index.md) and [changelog](../../CHANGELOG.md). Release publication does not establish that every RFC or acceptance criterion is complete. Refer to the linked issues for their current status and remaining evidence.
