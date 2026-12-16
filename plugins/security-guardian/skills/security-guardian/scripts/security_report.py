@@ -189,7 +189,24 @@ def preceding_audit(store, run):
     return None
 
 
-def build_export(run,ledger,scan,*,view='management',cumulative=False,private_details=False,prior_audit=None):
+def cover_metadata(run,report_label=None):
+    """Expose only generated run metadata and an explicitly supplied display label."""
+    if report_label is not None:
+        if not isinstance(report_label,str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9 ._&-]{0,63}',report_label):
+            raise ValueError('Report label must be 1-64 ASCII letters, digits, spaces or . _ & -')
+    run_id=run.get('id')
+    run_date=None
+    if isinstance(run_id,str) and re.fullmatch(r'v\d{4,}-\d{8}T\d{6}Z-[0-9a-f]{6}',run_id):
+        try:
+            run_date=datetime.strptime(run_id.split('-')[1],'%Y%m%dT%H%M%SZ').strftime('%Y-%m-%d %H:%M:%S UTC')
+        except ValueError:
+            run_id=None
+    else:
+        run_id=None
+    return {'report_label':report_label,'run_id':run_id,'run_started_utc':run_date}
+
+
+def build_export(run,ledger,scan,*,view='management',cumulative=False,private_details=False,prior_audit=None,report_label=None):
     """Project-controlled prose is excluded by construction unless explicitly private."""
     if view not in {'management','technical'}:raise ValueError('Unknown report view')
     crosswalk=standards.load()
@@ -289,6 +306,7 @@ def build_export(run,ledger,scan,*,view='management',cumulative=False,private_de
     ref_data={k:{x:crosswalk['references'][k][x] for x in ('standard','id','version','source_url','topic')} for k in sorted(ref_ids)}
     d={'schema_version':1,'view':view,'privacy':'PRIVATE_DETAILS_REVIEW_REQUIRED' if private_details else 'STRUCTURED_SUMMARY_NO_PROJECT_PROSE',
        'snapshot_kind':'CUMULATIVE_AT_FINALIZATION' if cumulative else 'VERSIONED_AT_FINALIZATION',
+       'cover':cover_metadata(run,report_label),
        'run':{'version':count(run.get('version')),'status':enum(run.get('status'),RUN_STATES),'mode':enum(run.get('mode'),MODES)},
        'assessment_context':audit_context(run if run.get('mode')=='audit' else prior_audit, set(catalog)),
        'scope':{'status':enum(scope.get('status'),('RESOLVED','NEEDS_SELECTION','LEGACY_UNSCOPED')),
@@ -327,7 +345,10 @@ def markdown(d):
     lines=['# Security Guardian | '+d['view'].title()+' security report','',
            '**Confidential - authorized recipients only**','',
            'Privacy: '+d['privacy'],'Snapshot: '+d['snapshot_kind'],
-           'Run version: '+str(d['run']['version'])+' | '+d['run']['status']+' | '+d['run']['mode'],'',
+           'Run version: '+str(d['run']['version'])+' | '+d['run']['status']+' | '+d['run']['mode'],
+           'Project label: '+esc(d.get('cover',{}).get('report_label') or 'Not supplied (private by default)'),
+           'Run ID: '+esc(d.get('cover',{}).get('run_id') or 'Not available'),
+           'Run started: '+esc(d.get('cover',{}).get('run_started_utc') or 'Not available'),' ',
            '## Executive summary','']
     for k,v in d['counts'].items():lines.append('- '+esc(k)+': '+esc(json.dumps(v,sort_keys=True)))
     for heading,key in [('Audit context','assessment_context'),('Scope','scope'),('Coverage','coverage'),('Changes in this run','delta')]:
@@ -464,7 +485,11 @@ def render_pdf(d,output,font=None,*,synthetic_demo=False):
         ('LINEABOVE',(0,0),(-1,0),5,teal),('LEFTPADDING',(0,0),(-1,-1),24),
         ('RIGHTPADDING',(0,0),(-1,-1),24),('TOPPADDING',(0,0),(-1,-1),12),
         ('BOTTOMPADDING',(0,0),(-1,-1),10)]))
-    story.extend([Spacer(1,22),cover,Spacer(1,16),
+    cover_info=d.get('cover',{})
+    story.extend([Spacer(1,16),cover,Spacer(1,10),
+                  p('Project / organization: '+(cover_info.get('report_label') or 'Not supplied (private by default)'),'sub'),
+                  p('Run ID: '+(cover_info.get('run_id') or 'Not available')+' | Started: '+(cover_info.get('run_started_utc') or 'Not available'),'small'),
+                  p('Scope: '+readable(d['scope']['status'])+' | Profile: '+readable(d['scope']['profile'])+' | Selected components: '+readable(d['scope']['selected_components']),'small'),
                   p('CONFIDENTIAL  /  REVIEW BEFORE SHARING','sub'),
                   p(d['privacy'].replace('_',' '),'small'),
                   p('Based on recorded evidence in the selected finalized snapshot. Not a compliance certificate or a guarantee of security.'),
@@ -672,7 +697,7 @@ def render_pdf(d,output,font=None,*,synthetic_demo=False):
         canvas.restoreState()
     doc.build(story,onFirstPage=decorate,onLaterPages=decorate)
 
-def export_report(store,rdir,run,*,cumulative=False,output=None,font=None,view='management',format='pdf',private_details=False):
+def export_report(store,rdir,run,*,cumulative=False,output=None,font=None,view='management',format='pdf',private_details=False,report_label=None):
     if format not in {'pdf','json','md'}:raise ValueError('Unknown format')
     if run.get('status') not in RUN_STATES:raise ValueError('Export requires a finalized run')
     base='CURRENT' if cumulative else 'RUN'
@@ -683,12 +708,14 @@ def export_report(store,rdir,run,*,cumulative=False,output=None,font=None,view='
     target=Path(output).expanduser() if output is not None else default
     if target.is_symlink() or any(p.is_symlink() for p in target.parents):raise ValueError('Refusing symlinked output path')
     target=target.resolve()
+    if report_label is not None and (output is None or target.is_relative_to(store.resolve())):
+        raise ValueError('A labelled report requires an explicit output outside tracking storage')
     if target.suffix.lower()!='.'+format:raise ValueError('Output extension must match format')
     if target.is_relative_to(store.resolve()) and target!=default.resolve():
         raise ValueError('Explicit output inside tracking storage must use the designated report path')
     # Entire immutable snapshot includes previous unresolved findings. Never read the live ledger.
     ledger=read_evidence(rdir/'findings.json');scan=read_evidence(rdir/'scanner.json')
-    d=build_export(run,ledger,scan,view=view,cumulative=cumulative,private_details=private_details,prior_audit=preceding_audit(store,run))
+    d=build_export(run,ledger,scan,view=view,cumulative=cumulative,private_details=private_details,prior_audit=preceding_audit(store,run),report_label=report_label)
     target.parent.mkdir(parents=True,exist_ok=True)
     fd,tmp=tempfile.mkstemp(prefix='.sg-report-',suffix='.'+format,dir=target.parent);os.close(fd)
     temp=Path(tmp)
@@ -713,6 +740,7 @@ def main(argv=None):
     parser.add_argument('--view',choices=('management','technical'),default='management')
     parser.add_argument('--format',choices=('pdf','json','md'),default='pdf')
     parser.add_argument('--private-details',action='store_true',help='Include best-effort-redacted project prose; private review only')
+    parser.add_argument('--report-label',help='Optional public-safe display label; requires explicit output outside tracking storage')
     args=parser.parse_args(argv)
     try:
         store,rdir,run=resolve_paths(Path(args.root),args.run)
@@ -720,7 +748,7 @@ def main(argv=None):
             latest=read_evidence(store/'index.json')['runs'][-1]
             if run['id']!=latest['id'] and (not args.output or Path(args.output).expanduser().resolve().is_relative_to(store.resolve())):
                 raise ValueError('Historical cumulative export requires an explicit output outside tracking storage')
-        path=export_report(store,rdir,run,cumulative=args.cumulative,output=args.output,font=args.font,view=args.view,format=args.format,private_details=args.private_details)
+        path=export_report(store,rdir,run,cumulative=args.cumulative,output=args.output,font=args.font,view=args.view,format=args.format,private_details=args.private_details,report_label=args.report_label)
     except (ValueError,OSError,KeyError,TypeError,RuntimeError) as exc:
         print('Security Guardian export error: '+str(exc),file=sys.stderr);return 2
     result={'run_id':run['id'],'output':str(path),'cumulative':args.cumulative,'format':args.format,'view':args.view}
