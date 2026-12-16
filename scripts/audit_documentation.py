@@ -44,8 +44,11 @@ def heading_anchors(text):
         # Complex headings are deliberately not interpreted.
         if re.search(r'[<>\[\]\\]',heading):
             return None
+        # Emoji presentation/ideographic variation selectors are not heading text.
+        # Preserve ordinary combining marks, including those in Persian text.
         slug=''.join('-' if c.isspace() else c for c in heading
-                     if c.isspace() or c in '-_' or unicodedata.category(c)[0] in 'LMN')
+                     if not (0xFE00<=ord(c)<=0xFE0F or 0xE0100<=ord(c)<=0xE01EF)
+                     and (c.isspace() or c in '-_' or unicodedata.category(c)[0] in 'LMN'))
         if not slug:
             continue
         candidate=slug
@@ -61,6 +64,7 @@ def inspect(path,text,tracked,anchors=None):
     problems=[]
     links=mermaid=anchors_checked=anchors_unassessed=0
     anchor_candidates=[]
+    anchor_unassessed_details=[]
     fence=None
     mermaid_lines=0
     for n,line in enumerate(text.splitlines(),1):
@@ -96,6 +100,8 @@ def inspect(path,text,tracked,anchors=None):
                 known=anchors.get(target)
                 if known is None:
                     anchors_unassessed+=1
+                    anchor_unassessed_details.append({'line':n,'target':dest,
+                        'reason':'COMPLEX_OR_CUSTOM_HEADING' if target in anchors else 'TARGET_OUTSIDE_HEADING_MODEL'})
                 else:
                     anchors_checked+=1
                     if unquote(url.fragment) not in known:
@@ -112,7 +118,8 @@ def inspect(path,text,tracked,anchors=None):
         problems.append({'line':len(text.splitlines()),'kind':'UNCLOSED_FENCE'})
     return {'local_links_checked':links,'mermaid_blocks':mermaid,'problems':problems,
             'markdown_anchors_checked':anchors_checked,'markdown_anchors_unassessed':anchors_unassessed,
-            'anchor_review_candidates':anchor_candidates}
+            'anchor_review_candidates':anchor_candidates,
+            'anchor_unassessed_details':anchor_unassessed_details}
 
 
 def audit(root,tracked):
@@ -130,6 +137,7 @@ def audit(root,tracked):
             'markdown_anchors_checked':sum(x['markdown_anchors_checked'] for x in results.values()),
             'markdown_anchors_unassessed':sum(x['markdown_anchors_unassessed'] for x in results.values()),
             'anchor_review_candidates':[{'document':p,**q} for p,x in results.items() for q in x['anchor_review_candidates']],
+            'anchor_unassessed_details':[{'document':p,**q} for p,x in results.items() for q in x['anchor_unassessed_details']],
             'problems':[{'document':p,**q} for p,x in results.items() for q in x['problems']],
             'limitations':['Simple inline relative link targets only; external URLs, reference-style links and HTML links not validated.',
                            'Heading anchors: report-only approximate ATX model; custom HTML, complex headings, non-human documents and unsupported Markdown may need manual review. Candidates do not change the existing structural gate.',

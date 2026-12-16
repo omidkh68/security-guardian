@@ -72,7 +72,7 @@ v1.3.0 is publicly published on npm (`@omidkh68/security-guardian@1.3.0` with OI
 | Standards and reporting | [Crosswalk](docs/standards-crosswalk.md), [PDF v2 and coverage gaps](docs/pdf-reporting.md): advisory mappings, privacy-safe management/technical views. |
 | Benchmark | [Evidence bundle](docs/independent-benchmark.md): separate exposed synthetic and external replay metrics; no pooled accuracy. |
 
-Persistent native agent profile integration (#32) remains pending full acceptance; remaining authenticated agent acceptance, independent human review and outstanding RFC acceptance are not complete. See the [current RFC status](docs/wiki/SG-Roadmap-and-RFCs.md) and [Unreleased changelog](CHANGELOG.md). Publication does not establish full acceptance of these capabilities.
+Persistent native agent profile integration (#32) remains pending full acceptance; remaining authenticated agent acceptance, independent human review and outstanding RFC acceptance are not complete. See the [current RFC status](docs/wiki/SG-Roadmap-and-RFCs.md) and [changelog](CHANGELOG.md). Publication does not establish full acceptance of these capabilities.
 
 ## 🚀 Quick start
 

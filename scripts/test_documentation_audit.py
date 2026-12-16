@@ -28,9 +28,20 @@ class DocumentationAuditTests(unittest.TestCase):
         r=audit.inspect("docs/guide.md",text,tracked,{"docs/guide.md":{"start"},"docs/guide-FA.md":known})
         self.assertEqual(r["markdown_anchors_checked"],4)
         self.assertEqual(r["markdown_anchors_unassessed"],1)
+        self.assertEqual(r['anchor_unassessed_details'],[{'line':6,'target':'other.md#part','reason':'TARGET_OUTSIDE_HEADING_MODEL'}])
         self.assertEqual([x["kind"] for x in r["anchor_review_candidates"]],["POSSIBLE_MISSING_HEADING_ANCHOR"])
         self.assertEqual(r["problems"],[])
         self.assertIsNone(audit.heading_anchors('<a id="custom"></a>\n# Intro'))
+
+    def test_emoji_variation_selector_not_in_heading_anchor(self):
+        text='## 🗂️ Versioned findings & audit history\n## راهنمایِ فارسی'
+        known=audit.heading_anchors(text)
+        self.assertIn('-versioned-findings--audit-history',known)
+        self.assertIn('راهنمایِ-فارسی',known)
+        r=audit.inspect('README.md','[Tracking](#-versioned-findings--audit-history)',
+                        {'README.md'},{'README.md':known})
+        self.assertEqual(r['anchor_review_candidates'],[])
+        self.assertEqual(r['markdown_anchors_checked'],1)
 
     def test_anchor_candidates_report_only(self):
         with tempfile.TemporaryDirectory() as tmp:
