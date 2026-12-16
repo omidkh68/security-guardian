@@ -61,6 +61,22 @@ class DocumentationAuditTests(unittest.TestCase):
         self.assertEqual(r['anchor_review_candidates'],[])
         self.assertEqual(r['problems'],[])
 
+    def test_command_fence_pair_review_counts_only(self):
+        left='\n'.join(['```bash','echo sample','```','```powershell','Write-Output sample','```',
+                        '```text','not a command','```'])
+        right='\n'.join(['```sh','echo sample','```','```pwsh','Write-Output translated','```'])
+        texts={'docs/example.md':left,'docs/example-FA.md':right}
+        review=audit.command_pair_review(texts,{'docs/example.md'})
+        self.assertEqual(review,[{'english_document':'docs/example.md','persian_document':'docs/example-FA.md',
+                                  'english_blocks':2,'persian_blocks':2,'literal_match':False,'review_positions':[2]}])
+        self.assertNotIn('sample',str(review))
+        self.assertNotIn('translated',str(review))
+        texts['docs/example-FA.md']=left
+        self.assertTrue(audit.command_pair_review(texts,{'docs/example.md'})[0]['literal_match'])
+        texts['docs/example-FA.md']='```bash\necho sample\n```'
+        self.assertEqual(audit.command_pair_review(texts,{'docs/example.md'})[0]['review_positions'],[2])
+        self.assertEqual(audit.command_fences('```bash\nnever closed'),[])
+
     def test_anchor_candidates_report_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
