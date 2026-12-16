@@ -159,6 +159,53 @@ def inspect(path,text,tracked,anchors=None,literal=None):
             'anchor_unassessed_details':anchor_unassessed_details}
 
 
+COMMAND_FENCE_LANGUAGES={
+    'bash':'shell','sh':'shell','shell':'shell','zsh':'shell',
+    'shell-session':'console','console':'console','terminal':'console',
+    'powershell':'powershell','pwsh':'powershell','ps1':'powershell',
+    'cmd':'cmd','bat':'cmd','batch':'cmd'
+}
+
+
+def command_fences(text):
+    """Collect labeled command blocks for literal comparison only; never execute."""
+    fence=None
+    blocks=[]
+    lines=[]
+    for line in text.splitlines():
+        match=FENCE.match(line)
+        if fence:
+            if match and match[1][0]==fence[0] and len(match[1])>=fence[1] and not match[2].strip():
+                if fence[2] is not None:blocks.append((fence[2],tuple(lines)))
+                fence=None
+                lines=[]
+            elif fence[2] is not None:
+                lines.append(line)
+            continue
+        if match:
+            info=match[2].strip().lower().split()
+            language=COMMAND_FENCE_LANGUAGES.get(info[0]) if info else None
+            fence=(match[1][0],len(match[1]),language)
+    return blocks
+
+
+def command_pair_review(texts,pairs):
+    """Report counts and mismatched positions, never the command text or hashes."""
+    reviewed=[]
+    for en in sorted(pairs):
+        fa=en[:-3]+'-FA.md'
+        left=command_fences(texts[en])
+        right=command_fences(texts[fa])
+        if not left and not right:
+            continue
+        mismatches=[i+1 for i in range(max(len(left),len(right)))
+                    if i>=len(left) or i>=len(right) or left[i]!=right[i]]
+        reviewed.append({'english_document':en,'persian_document':fa,
+                         'english_blocks':len(left),'persian_blocks':len(right),
+                         'literal_match':not mismatches,'review_positions':mismatches})
+    return reviewed
+
+
 def audit(root,tracked):
     docs=sorted(p for p in tracked if p.endswith('.md') and is_human_documentation(p))
     en={p for p in docs if not p.endswith('-FA.md')}
@@ -167,9 +214,13 @@ def audit(root,tracked):
     anchors={p:heading_anchors(text) for p,text in texts.items()}
     literal={p:literal_anchors(text) for p,text in texts.items()}
     results={p:inspect(p,text,tracked,anchors,literal) for p,text in texts.items()}
+    command_reviews=command_pair_review(texts,en&fa)
     return {'schema_version':1,'kind':'DOCUMENTATION_INVENTORY_AUDIT',
             'documents':len(docs),'english':len(en),'persian':len(fa),
             'pairs':len(en&fa),'missing_persian':sorted(en-fa),'orphan_persian':sorted(fa-en),
+            'command_fence_pairs_reviewed':len(command_reviews),
+            'command_fence_pairs_literal_match':sum(x['literal_match'] for x in command_reviews),
+            'command_fence_pair_reviews':command_reviews,
             'local_links_checked':sum(x['local_links_checked'] for x in results.values()),
             'mermaid_blocks':sum(x['mermaid_blocks'] for x in results.values()),
             'markdown_anchors_checked':sum(x['markdown_anchors_checked'] for x in results.values()),
@@ -180,6 +231,7 @@ def audit(root,tracked):
             'problems':[{'document':p,**q} for p,x in results.items() for q in x['problems']],
             'limitations':['Simple inline relative link targets only; external URLs, reference-style links and HTML links not validated.',
                            'Heading anchors: report-only approximate ATX model and exact unique standalone empty HTML id anchors; arbitrary HTML, duplicate ids, complex headings, non-human documents and unsupported Markdown may need manual review. Candidates do not change the existing structural gate.',
+                           'Labeled command fences: report-only literal ordered comparison, not execution, syntax, safety or semantic equivalence; inline and unlabeled commands are not assessed. Reports contain counts and positions only.',
                            'Mermaid fence presence and closure only; syntax, rendering and translation fidelity require separate review.',
                            'Optional structural gate only; no automatic edits or release certification.']}
 
