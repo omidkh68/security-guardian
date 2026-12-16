@@ -43,7 +43,7 @@ jobs:
           python -m unittest discover -s scripts -p test_documentation_audit.py -v
           set -o pipefail
           python scripts/audit_documentation.py --require-clean | tee "$RUNNER_TEMP/documentation-audit.json"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.python-version == '3.12'
         with:
           name: documentation-audit
@@ -62,7 +62,7 @@ jobs:
           npm ci --prefix "$RUNNER_TEMP/sg-mermaid" --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
           cmp scripts/fixtures/mermaid/package-lock.json "$RUNNER_TEMP/sg-mermaid/package-lock.json"
           node scripts/validate_mermaid_browser.mjs "$RUNNER_TEMP/mermaid-input.json" "$RUNNER_TEMP/sg-mermaid" "$RUNNER_TEMP/documentation-audit.json" | tee "$RUNNER_TEMP/mermaid-validation.json"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && matrix.python-version == '3.12'
         with:
           name: mermaid-validation
@@ -115,7 +115,7 @@ jobs:
       - name: Revalidate exact pinned official standards references
         if: matrix.python-version == '3.12'
         run: python scripts/verify_standards_sources.py --fetch-official --asvs-inventory-output "$RUNNER_TEMP/asvs-inventory.json" --asvs-review-evidence-output "$RUNNER_TEMP/asvs-review-evidence.json" --source-commit "$GITHUB_SHA"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.python-version == '3.12'
         with:
           name: asvs-requirement-inventory
@@ -127,7 +127,7 @@ jobs:
       - name: Render synthetic management and technical PDF review artifacts
         if: matrix.python-version == '3.12'
         run: python scripts/export_synthetic_review_reports.py "$RUNNER_TEMP/sg-pdf-review"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.python-version == '3.12'
         with:
           name: synthetic-pdf-review
@@ -192,7 +192,7 @@ jobs:
           python scripts/benchmark_external_dom.py --typescript-module "$PARSER" | tee "$REPORTS/external_dom.json"
           cp "$REPORTS/external_dom.json" "$RUNNER_TEMP/external-dom-probe.json"
           python scripts/benchmark_release_evidence.py --reports "$REPORTS" --typescript-module "$PARSER" | tee "$RUNNER_TEMP/benchmark-evidence.json"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.python-version == '3.12'
         with:
           name: benchmark-evidence
@@ -260,7 +260,7 @@ jobs:
         run: node --test tests/npm-artifact-evidence.test.mjs tests/release-gate.test.mjs tests/registry-artifact.test.mjs
       - name: Verify exact tarball manifest and offline npx install-to-report
         run: node scripts/verify-npm-package.mjs --artifact-dir "$RUNNER_TEMP/sg-tested-npm"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tested-npm-node-${{ matrix.node-version }}
           path: ${{ runner.temp }}/sg-tested-npm/

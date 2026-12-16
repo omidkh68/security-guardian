@@ -37,7 +37,7 @@ jobs:
           "$PY" -m pip --isolated install --no-index --find-links "$RUNNER_TEMP/sg-wheels" --only-binary=:all: --no-deps --require-hashes -r "$RUNNER_TEMP/sg-lock-candidate/requirements-candidate.txt"
           "$PY" -m pip check
           "$PY" scripts/test_framework_verification.py -v
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: python-fixture-lock-candidate
           path: ${{ runner.temp }}/sg-lock-candidate/
@@ -79,7 +79,7 @@ jobs:
           Path(sys.argv[1]).write_bytes(raw)
           PY
           SG_EXTERNAL_STANDARDS_TEST=1 SG_SARIF_SCHEMA="$RUNNER_TEMP/sarif-schema.json" "$PY" -m unittest discover -s scripts -p test_standards_batch.py -v
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: python-standards-lock-candidate
           path: ${{ runner.temp }}/sg-standards-lock-candidate/
@@ -143,7 +143,7 @@ jobs:
           "$PY" -c 'import sys, PIL; assert sys.version_info[:2] == (3,11); assert PIL.__version__ == "13.0.0"; print(sys.version, PIL.__version__)'
           "$PY" scripts/validate_package.py
           "$PY" -m unittest discover -s plugins/security-guardian/skills/security-guardian/tests -v
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: python-pdf-lock-candidate-${{ matrix.label }}
           path: ${{ runner.temp }}/sg-pdf-lock-candidate/
