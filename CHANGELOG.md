@@ -4,6 +4,10 @@ All notable changes to this open-source distribution are documented here. Dates 
 
 ## [Unreleased]
 
+## [1.3.0] — 2026-12-15
+
+- GitHub stable release published on 2026-12-15. Registry metadata, ownership and download digest were reported by the maintainer and reconciled with GitHub release evidence. Remaining acceptance limitations are tracked in #46, #64, #273 and #277; publication is not full acceptance.
+
 - RC5 blockers: separate bounded unrelated-untracked preservation (1024 files) from selected verification (256), retaining existing byte/path/approval safeguards; group PDF evidence qualifications and flow scope tables by row. Engineering regressions only; fresh candidate acceptance pending review.
 
 
@@ -14,7 +18,7 @@ All notable changes to this open-source distribution are documented here. Dates 
 - Preserve preceding audit status and unrun control counts in verification reports; distinguish handbook mapping from standards mapping.
 
 ### Release candidate
-- Prepare coherent v1.3.0 manifests for exact non-publishing candidate evidence; no tag, staging or publication authorized. Existing release gate remains mandatory (#105).
+- Prepared coherent v1.3.0 manifests for exact non-publishing candidate evidence before the stable release. The candidate preparation itself did not authorize tagging, staging or publication (#105).
 
 ### Compatibility
 - Supported Python minimum becomes 3.11 (from 3.10), confirmed by the maintainer with fresh green CI (#647 on 5a80851); Linux PDF CI uses reviewed Pillow 13.0.0 locks. Existing core and PDF test coverage is retained on 3.11/3.12/3.13 (#159).
