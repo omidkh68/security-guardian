@@ -17,6 +17,31 @@ class DocumentationAuditTests(unittest.TestCase):
         self.assertEqual([p["kind"] for p in r["problems"]],
                          ["MISSING_LOCAL_TARGET", "OUTSIDE_REPOSITORY"])
 
+    def test_heading_anchor_report(self):
+        headings="# Intro\n## Intro\n## راهنما فارسی\n\x60\x60\x60md\n# Hidden\n\x60\x60\x60"
+        known=audit.heading_anchors(headings)
+        self.assertEqual(known,{"intro","intro-1","راهنما-فارسی"})
+        text="\n".join(["[same](#start)","[duplicate](guide-FA.md#intro-1)",
+                        "[Persian](guide-FA.md#راهنما-فارسی)","[bad](guide-FA.md#hidden)",
+                        "[external](https://example.invalid/#unknown)","[outside coverage](other.md#part)"])
+        tracked={"docs/guide.md","docs/guide-FA.md","docs/other.md"}
+        r=audit.inspect("docs/guide.md",text,tracked,{"docs/guide.md":{"start"},"docs/guide-FA.md":known})
+        self.assertEqual(r["markdown_anchors_checked"],4)
+        self.assertEqual(r["markdown_anchors_unassessed"],1)
+        self.assertEqual([x["kind"] for x in r["anchor_review_candidates"]],["POSSIBLE_MISSING_HEADING_ANCHOR"])
+        self.assertEqual(r["problems"],[])
+        self.assertIsNone(audit.heading_anchors('<a id="custom"></a>\n# Intro'))
+
+    def test_anchor_candidates_report_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"README.md").write_text("# Intro\n[missing](#absent)",encoding="utf-8")
+            (root/"README-FA.md").write_text("# راهنما",encoding="utf-8")
+            r=audit.audit(root,{"README.md","README-FA.md"})
+            self.assertEqual(r["markdown_anchors_checked"],1)
+            self.assertEqual(len(r["anchor_review_candidates"]),1)
+            self.assertTrue(audit.structural_ok(r))
+
     def test_empty_or_unclosed_mermaid(self):
         r = audit.inspect("README.md", "```mermaid\n```\n~~~mermaid\nA --> B", set())
         self.assertEqual(r["mermaid_blocks"], 2)
