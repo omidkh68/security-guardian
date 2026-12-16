@@ -10,6 +10,13 @@ Thanks for improving the project. We welcome security control mappings, test cas
 4. Add tests for scanner/tracker changes; create only synthetic test data.
 5. Submit a PR describing control IDs, threat model, change, test evidence, and rollback strategy.
 
+## Issue acceptance and closure
+
+- Keep a parent issue open while any required acceptance criterion remains unverified. Use non-closing references in partial or stacked PRs; reserve closing keywords for changes that demonstrably satisfy the remaining required criteria.
+- Before closing, reconcile each original checklist item against the merged revision, relevant test or review evidence, and documented limitations. A passing CI run alone does not prove unrelated acceptance criteria.
+- If a criterion genuinely remains pending, keep the issue open or record an explicitly approved scope decision with a linked follow-up. Never mark a failed, unrun, or unknown check as passed.
+- A historical process deviation cannot be repaired retroactively. Preserve the original unchecked criterion, record the actual chronology and corrective action, and distinguish eventual deliverable acceptance from historical process compliance.
+
 ## Product design review
 
 Before proposing a new feature, read the [product vision](docs/wiki/SG-Vision.md) and [RFC review gates](docs/wiki/SG-Roadmap-and-RFCs.md). State which pillar it improves: stack intelligence, practical detection, safe remediation, evidence-based verification or persistent security memory. Identify a real developer scenario, smallest feasible solution, relevant scope, non-goals, failure paths and acceptance tests.
