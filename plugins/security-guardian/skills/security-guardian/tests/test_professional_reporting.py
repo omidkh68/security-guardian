@@ -92,6 +92,50 @@ class ProfessionalReportTests(unittest.TestCase):
             self.assertNotIn('id-secret',json.dumps(d))
             self.assertEqual('implementation' in d['findings'][0],view=='technical')
         self.assertIn(SECRET,json.dumps(r.build_export(run,ledger,scan,private_details=True)))
+    def test_cover_metadata_privacy_and_label_validation(self):
+        run,ledger,scan=fixture(0)
+        d=r.build_export(run,ledger,scan)
+        self.assertEqual(d['cover'],{'report_label':None,'run_id':run['id'],
+            'run_started_utc':'2026-11-25 12:00:00 UTC'})
+        self.assertNotIn(SECRET,json.dumps(d))
+        label='Example Project & QA'
+        d=r.build_export(run,ledger,scan,report_label=label)
+        self.assertEqual(d['cover']['report_label'],label)
+        self.assertIn(label,r.markdown(d))
+        for bad in ('', 'a'*65, 'x\nprivate', '<tag>'):
+            with self.assertRaises(ValueError):r.cover_metadata(run,bad)
+        for invalid in (SECRET,'v0001-20260231T120000Z-abcdef'):
+            self.assertIsNone(r.cover_metadata({'id':invalid})['run_id'])
+        with tempfile.TemporaryDirectory() as tmp:
+            store=Path(tmp)/'store';rd=store/'run';rd.mkdir(parents=True)
+            (rd/'findings.json').write_text(json.dumps(ledger));(rd/'scanner.json').write_text(json.dumps(scan))
+            for output in (None,rd/'RUN.json'):
+                with self.assertRaisesRegex(ValueError,'explicit output outside'):
+                    r.export_report(store,rd,run,format='json',output=output,report_label=label)
+            out=Path(tmp)/'labelled.json'
+            r.export_report(store,rd,run,format='json',output=out,report_label=label)
+            self.assertEqual(json.loads(out.read_text())['cover']['report_label'],label)
+            self.assertFalse((rd/'RUN.json').exists())
+
+    @unittest.skipUnless(importlib.util.find_spec('reportlab') and importlib.util.find_spec('pypdf'),'optional PDF renderer/extractor')
+    def test_cover_metadata_first_page(self):
+        from pypdf import PdfReader
+        run,ledger,scan=fixture(0)
+        with tempfile.TemporaryDirectory() as tmp:
+            for label in (None,'Example Project & QA'):
+                path=Path(tmp)/'cover.pdf'
+                r.render_pdf(r.build_export(run,ledger,scan,report_label=label),path)
+                reader=PdfReader(path)
+                cover=reader.pages[0].extract_text()
+                self.assertIn(label or 'Not supplied (private by default)',cover)
+                self.assertIn(run['id'],cover)
+                self.assertIn('2026-11-25 12:00:00 UTC',cover)
+                self.assertIn('Scope: RESOLVED',cover)
+                self.assertIn('PARTIAL',cover)
+                self.assertIn('CONFIDENTIAL',cover)
+                self.assertNotIn(SECRET,cover)
+                self.assertGreaterEqual(len(reader.pages[0].get('/Annots',[])),6)
+
     def test_linked_evidence_quality_and_prior_fix(self):
         run,ledger,scan=fixture()
         # fixture index 7 is VERIFIED_FIXED; link an exact current test.
