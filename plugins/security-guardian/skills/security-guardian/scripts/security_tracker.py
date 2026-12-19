@@ -1165,7 +1165,7 @@ def main():
     try:
         options = parser.parse_args()
         subroot = getattr(options, 'subcommand_root', None)
-        if options.root is not None and subroot is not None and Path(options.root).resolve() != Path(subroot).resolve():
+        if options.root is not None and subroot is not None and Path(options.root).expanduser().resolve() != Path(subroot).expanduser().resolve():
             parser.error('conflicting --root values')
         options.root = subroot if subroot is not None else (options.root if options.root is not None else '.')
         options.fn(options)

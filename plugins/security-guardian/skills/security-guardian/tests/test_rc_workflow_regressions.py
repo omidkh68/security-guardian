@@ -57,6 +57,40 @@ class ReleaseCandidateRegressions(unittest.TestCase):
             self.assertEqual(failed.returncode, 2)
             self.assertFalse((other/'.security-guardian').exists())
 
+    def test_root_conflict_rejected_for_all_subcommands_before_write(self):
+        tracker = [sys.executable, str(SCRIPTS / 'security_tracker.py')]
+        subcommand_args = {
+            'begin': [],
+            'record': ['--run', 'run-1'],
+            'link-evidence': ['--run', 'run-1', '--report', 'r.json', '--plan', 'p.json'],
+            'test': ['--run', 'run-1'],
+            'run-test': ['--run', 'run-1', '--finding-id', 'F-1', '--test-file', 't.py'],
+            'prepare-fix': [
+                '--run', 'run-1', '--finding-id', 'F-1', '--file', 'a.js',
+                '--risk', 'LOW', '--approver', 'owner', '--approval-ref', 'ref-1',
+                '--change-summary', 'fix', '--rollback-plan', 'revert',
+            ],
+            'review-fix': ['--run', 'run-1', '--plan-id', 'plan-1'],
+            'finish': ['--run', 'run-1'],
+            'mapping-audit': [],
+            'reclassify': [
+                '--run', 'run-1', '--id', 'F-1', '--new-control-id', 'IAM-02',
+                '--category', 'object_level_authorization', '--reason', 'review',
+            ],
+            'summary': [],
+            'history': ['--id', 'F-1'],
+        }
+        with tempfile.TemporaryDirectory() as cwd:
+            other = Path(cwd)
+            for subcmd, extra in subcommand_args.items():
+                with self.subTest(subcommand=subcmd):
+                    args = ['--root', str(other), subcmd, '--root', str(self.root), *extra]
+                    failed = subprocess.run(tracker + args, cwd=other, capture_output=True, text=True)
+                    self.assertEqual(failed.returncode, 2, msg=failed.stderr)
+                    self.assertIn('conflicting --root values', failed.stderr)
+                    self.assertFalse((other / '.security-guardian').exists())
+                    self.assertFalse((self.root / '.security-guardian').exists())
+
     def test_missing_identifier_candidate(self):
         for expression in ('u.tenantId === d.tenantId && u.id === d.ownerId',
                            'u?.tenantId === d?.tenantId && u?.id === d?.ownerId'):
