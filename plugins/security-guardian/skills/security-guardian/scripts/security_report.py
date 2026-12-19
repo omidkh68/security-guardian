@@ -272,9 +272,11 @@ def build_export(run,ledger,scan,*,view='management',cumulative=False,private_de
         result=enum(t.get('result'),TEST_RESULTS)
         quality=enum(t.get('evidence_quality','MANUAL_REPORTED'),QUALITIES)
         receipt=t.get('execution_receipt')
+        receipt_status='NOT_APPLICABLE'
         if quality=='LOCAL_EXECUTION':
             if not isinstance(receipt,dict):
                 quality='UNKNOWN'
+                receipt_status='MISSING'
             elif result=='PASS':
                 counts=receipt.get('counts')
                 keys={'tests_run','failures','errors','skipped','expected_failures','unexpected_successes'}
@@ -287,12 +289,20 @@ def build_export(run,ledger,scan,*,view='management',cumulative=False,private_de
                         or type(receipt.get('exit_code')) is not int or receipt['exit_code']!=0
                         or receipt.get('independently_verified_fix') is not False
                         or not isinstance(counts,dict) or set(counts)!=keys
-                        or any(type(n) is not int for n in counts.values())
+                        or any(type(c_val) is not int for c_val in counts.values())
                         or counts['tests_run']<=0 or any(counts[k]!=0 for k in keys-{'tests_run'})):
                     quality='UNKNOWN'
-        if quality=='MANUAL_REPORTED' and 'execution_receipt' in t:quality='UNKNOWN'
+                    receipt_status='INVALID'
+                else:
+                    receipt_status='VALID'
+            else:
+                receipt_status='RECORDED'
+        if quality=='MANUAL_REPORTED' and 'execution_receipt' in t:
+            quality='UNKNOWN'
+            receipt_status='UNEXPECTED'
         tid='T-'+str(n).zfill(4)
-        test_rows.append({'ref':tid,'result':result,'evidence_quality':quality,'executed_recorded':t.get('executed') is True,
+        test_rows.append({'ref':tid,'result':result,'evidence_quality':quality,'receipt_status':receipt_status,
+                          'executed_recorded':t.get('executed') is True,
                           'evidence_items':number_of(t.get('evidence')),'reason_recorded':present(t.get('reason'))})
         if isinstance(t.get('test_id'),str):
             if t['test_id'] in test_by_id:
@@ -344,6 +354,8 @@ def build_export(run,ledger,scan,*,view='management',cumulative=False,private_de
             for k in ('title','location','reason','next_action'):
                 row['private_'+k]=safe_text(f.get(k),2000)
             row['private_fix']=safe_text(obj(f.get('fix')).get('summary'),2000)
+            if view=='technical':
+                row['private_approver']=safe_text(f.get('approver'),500)
         rows.append(row)
     rows.sort(key=lambda r:(not r['residual_risk'],SEVERITIES.index(r['severity']),r['status'],r['id']))
     statuses=Counter(r['status'] for r in rows)
