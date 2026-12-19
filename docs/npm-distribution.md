@@ -1,4 +1,4 @@
-# npm distribution — local preview
+# npm distribution — release status and historical preview
 
 > **Agent support status (2026-12-14):** Gemini CLI is retired for this project ([#278](https://github.com/omidkh68/security-guardian/issues/278)). Existing candidate options and older evidence mentioning Gemini are legacy records, not a current support recommendation. Antigravity CLI is a proposed replacement under [#279](https://github.com/omidkh68/security-guardian/issues/279); only basic sign-in, connectivity and a harmless generic Skill smoke test have been observed. Security Guardian-specific native acceptance remains `NOT_RUN`. No release authorization or change to the release gate.
 
@@ -6,7 +6,7 @@ Maintainer: @omidkh68 · P0 · Issue #46 · [فارسی](npm-distribution-FA.md)
 
 ## Availability and prerequisites
 
-This is an unpublished v1.3.0 release candidate, `@omidkh68/security-guardian`. The executable is `security-guardian`. The manifest matches the canonical Skill version and uses `private: false` for tested byte identity; this does not authorize publication. No registry publish, credential setup or package reservation is performed here.
+The [GitHub v1.3.0 release](https://github.com/omidkh68/security-guardian/releases/tag/v1.3.0) is public. The maintainer reports publication of `@omidkh68/security-guardian@1.3.0` to npm; the reported registry archive digest matches the recorded candidate and provenance evidence ([#46](https://github.com/omidkh68/security-guardian/issues/46), [#64](https://github.com/omidkh68/security-guardian/issues/64)). Independent registry download and remaining exact-version/native smoke evidence are not established. The executable is `security-guardian`. The preview, candidate and pre-publication checkpoints below are historical records, not current release status or new release authorization.
 
 Node.js 22+ on Linux/macOS is required; CI exercises Node 22 and 24 on Linux. Python 3.11+ and a supported coding agent are still needed for the security workflow. No external Node runtime dependencies or install lifecycle scripts are used. The CLI copies the canonical runtime assets and does not execute them.
 
@@ -41,7 +41,7 @@ The pack smoke checks the exact tracked runtime manifest, file bytes, local tarb
 
 ## Owner-controlled staged publishing (planned release)
 
-The maintainer reports npm account `omidkh68` with 2FA. Confirm locally with `npm whoami --registry=https://registry.npmjs.org/`; never share credentials or OTPs. The [npm dual-use policy](https://docs.npmjs.com/policies/dual-use/) (2026-07-28) requires persistent declaration and 2FA for promotion of declared packages. The candidate is unpublished. No staging, public placeholder, release or tag is authorized here.
+The maintainer reports npm account `omidkh68` with 2FA. Confirm locally with `npm whoami --registry=https://registry.npmjs.org/`; never share credentials or OTPs. The [npm dual-use policy](https://docs.npmjs.com/policies/dual-use/) (2026-07-28) requires persistent declaration and 2FA for promotion of declared packages. This paragraph records pre-publication account and policy context; see the current availability status above. No new staging, release, tag or credential change is authorized by this document.
 
 Dispatch `npm-publish.yml` on canonical main with `mode=prepare` (default) before creating a release tag. It tests, packs, attests and verifies the exact tarball without staging or publishing. Download the npm-release artifact and verify its checksum, receipt and GitHub attestation against the reviewed main commit. Only after #105 is completed and the exact candidate is independently reviewed and explicitly approved may the owner create the stable tag at that same commit. Use npm >=11.15.0. For first publication before a Trusted Publisher exists, authenticate as the owner locally and run `npm stage publish ./EXACT-TESTED.tgz --access public --tag latest --ignore-scripts` with the verified file, not the checkout. Staging a new package may create a public 0.0.0-stage placeholder; require explicit release authorization first.
 
