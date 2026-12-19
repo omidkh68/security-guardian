@@ -12,7 +12,7 @@ const HELP = 'Usage: security-guardian --agent claude|codex|gemini|all --user|--
   + 'Recovery: security-guardian --recover --user|--project DIR [--dry-run|--yes]\n'
   + 'Comma-separated agent names are supported. Without --yes, only --dry-run is permitted.\n'
   + 'Installs bundled Skill files; never starts an agent, downloads tools, or runs an audit.\n'
-  + 'Use --help or --version for information. Local package preview; public npm release not yet available.';
+  + 'Use --help or --version for information. Review the intended destination and preserve backups before approving changes.';
 
 function fail(message) { throw new Error(message); }
 function stat(p) {
