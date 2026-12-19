@@ -92,6 +92,28 @@ class ProfessionalReportTests(unittest.TestCase):
             self.assertNotIn('id-secret',json.dumps(d))
             self.assertEqual('implementation' in d['findings'][0],view=='technical')
         self.assertIn(SECRET,json.dumps(r.build_export(run,ledger,scan,private_details=True)))
+    def test_inconsistent_privacy_projection_fails_closed(self):
+        summary='STRUCTURED_SUMMARY_NO_PROJECT_PROSE'
+        private='PRIVATE_DETAILS_REVIEW_REQUIRED'
+        for invalid in (
+            {},
+            {'privacy':'UNKNOWN'},
+            {'privacy':summary,'private_notes':'SYNTHETIC_PRIVATE'},
+            {'privacy':summary,'tests':[{'private_name':'SYNTHETIC_PRIVATE'}]},
+        ):
+            with self.subTest(projection=invalid):
+                with self.assertRaises(ValueError):
+                    r.validate_report_privacy(invalid)
+                with self.assertRaises(ValueError):
+                    r.markdown(invalid)
+                with tempfile.TemporaryDirectory() as tmp:
+                    output=Path(tmp)/'report.pdf'
+                    with self.assertRaises(ValueError):
+                        r.render_pdf(invalid,output)
+                    self.assertFalse(output.exists())
+        r.validate_report_privacy({'privacy':summary,'notes':[]})
+        r.validate_report_privacy({'privacy':private,'private_notes':'SYNTHETIC_PRIVATE'})
+
     def test_cover_metadata_privacy_and_label_validation(self):
         run,ledger,scan=fixture(0)
         d=r.build_export(run,ledger,scan)

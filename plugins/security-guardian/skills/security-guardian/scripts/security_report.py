@@ -390,7 +390,26 @@ def build_export(run,ledger,scan,*,view='management',cumulative=False,private_de
     if private_details:d['private_scope']=safe_text(run.get('scope'),2000);d['private_notes']=safe_text(run.get('notes'),2000)
     return d
 
+def validate_report_privacy(d):
+    """Reject contradictory privacy labels before writing any report content."""
+    privacy=d.get('privacy')
+    if privacy not in ('STRUCTURED_SUMMARY_NO_PROJECT_PROSE','PRIVATE_DETAILS_REVIEW_REQUIRED'):
+        raise ValueError('Unknown report privacy classification')
+    if privacy=='PRIVATE_DETAILS_REVIEW_REQUIRED':
+        return
+    pending=[d]
+    while pending:
+        value=pending.pop()
+        if isinstance(value,dict):
+            if any(isinstance(k,str) and k.startswith('private_') for k in value):
+                raise ValueError('Structured report contains private fields; refusing export')
+            pending.extend(value.values())
+        elif isinstance(value,list):
+            pending.extend(value)
+
+
 def markdown(d):
+    validate_report_privacy(d)
     # All formats consume exactly the same projection. Escape Markdown in private prose.
     def esc(v):
         return re.sub(r'([\\\x60*_\[\]<>|#!])',r'\\\1',str(v)).replace('\n',' ')
@@ -447,6 +466,7 @@ def visual_summary(d):
 
 
 def render_pdf(d,output,font=None,*,synthetic_demo=False):
+    validate_report_privacy(d)
     try:
         from reportlab.lib import colors
         from reportlab.lib.pagesizes import A4
@@ -786,6 +806,7 @@ def export_report(store,rdir,run,*,cumulative=False,output=None,font=None,view='
     # Entire immutable snapshot includes previous unresolved findings. Never read the live ledger.
     ledger=read_evidence(rdir/'findings.json');scan=read_evidence(rdir/'scanner.json')
     d=build_export(run,ledger,scan,view=view,cumulative=cumulative,private_details=private_details,prior_audit=preceding_audit(store,run),report_label=report_label,prior_snapshot=preceding_snapshot_totals(store,run))
+    validate_report_privacy(d)
     target.parent.mkdir(parents=True,exist_ok=True)
     fd,tmp=tempfile.mkstemp(prefix='.sg-report-',suffix='.'+format,dir=target.parent);os.close(fd)
     temp=Path(tmp)
