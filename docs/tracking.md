@@ -122,3 +122,5 @@ flowchart LR
 ```
 
 Tracker regression tests check identity, explicit lifecycle transitions and snapshot immutability; evidence still requires review.
+
+Conflicting `--root` values placed before and after any of the 12 tracker subcommands are normalized with `expanduser().resolve()` and rejected with exit code `2` before any write.
