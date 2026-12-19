@@ -100,3 +100,5 @@ The PDF cover shows the validated run ID, UTC start time, evidence status, struc
 ### Accountability and snapshot comparison (#9)
 
 Management and technical reports now display report-local owner references such as OWNER-001 without exporting actual owner names; UNASSIGNED means no owner was recorded. Consult private records for actual assignment. Aliases are not stable identities across reports. The before/after table compares only the validated finalized predecessor snapshot and the selected snapshot. Missing predecessor evidence produces unavailable before/change values, never zero. Recorded counts do not establish remediation or independent verification.
+
+Test rows include a privacy-safe `receipt_status` enum (`VALID`, `RECORDED`, `MISSING`, `INVALID`, `UNEXPECTED`, or `NOT_APPLICABLE`) so downgrades to `UNKNOWN` stay diagnosable, and `private_approver` is exported only in private `technical` views.
