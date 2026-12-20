@@ -12,7 +12,7 @@
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)
 [![npm](https://img.shields.io/npm/v/@omidkh68/security-guardian?color=cb3837&logo=npm)](https://www.npmjs.com/package/@omidkh68/security-guardian)
-![Version](https://img.shields.io/badge/version-1.3.0-16a085)
+![Version](https://img.shields.io/badge/version-1.3.1-16a085)
 ![Offline Triage](https://img.shields.io/badge/scanner-offline%20%26%20read--only-brightgreen)
 
 **۱۴۵ کنترل** · **۱۳ حوزه امنیتی** · **۱۰۷ Playbook** · **تاریخچه نسخه‌دار ممیزی**
