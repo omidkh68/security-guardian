@@ -6,9 +6,9 @@ Security Guardian itself reviews security-sensitive projects. **Do not disclose 
 
 | Version | Status |
 |---|---|
-| 1.2.1 | Current documented release baseline |
-| 1.3.0 development | Unreleased; not a production release |
-| 1.1.x and older | Earlier versions; review upgrade availability |
+| 1.3.0 | Current published npm and GitHub release |
+| 1.3.1 development | Release candidate in preparation; not yet published |
+| 1.2.x and older | Earlier versions; review upgrade availability |
 
 ## Report a vulnerability privately
 
