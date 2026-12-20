@@ -2,17 +2,19 @@
 
 All notable changes to this open-source distribution are documented here. Dates are UTC and versions follow semantic versioning.
 
-## [1.3.1] - 2026-12-19
+## [1.3.1] - 2026-12-20
 
 ### Fixed and Verified
 - **Tracker root isolation (`#258`, PR `#307`, `16c5a34`):** Normalized `--root` conflict comparisons with `expanduser().resolve()` to match `root_and_store`, and added regression tests rejecting conflicting `--root` values across all 12 tracker subcommands with exit code `2` before any write.
 - **Report receipt diagnostics and private approver visibility (`#277`, PR `#308`, `dd4a5b1`):** Added a privacy-safe `receipt_status` enum (`VALID`, `RECORDED`, `MISSING`, `INVALID`, `UNEXPECTED`, `NOT_APPLICABLE`) on test rows so downgrades to `UNKNOWN` remain diagnosable, and included `private_approver` only in private `technical` exports (`private_details=True`).
-- **Bilingual documentation sync (`#258`, `#277`, `#54`):** Updated English and Persian documentation pairs (`docs/tracking*.md`, `docs/pdf-reporting*.md`), validated by `scripts/validate_package.py` and `scripts/audit_documentation.py` (62/62 EN/FA pairs, 32/32 command fences matched).
+- **Bilingual documentation and security policy sync (`#258`, `#277`, `#54`, PRs `#311`, `#312`, `#313`):** Updated English and Persian documentation pairs (`docs/tracking*.md`, `docs/pdf-reporting*.md`, `docs/npm-distribution*.md`, `SECURITY.md`, `SECURITY-FA.md`), validated by `scripts/validate_package.py` and `scripts/audit_documentation.py` (62/62 EN/FA pairs, 32/32 command fences matched).
+- **Fresh OpenSSF Scorecard and standards revalidation (`#159`, `#277`):** Executed `Standards acceptance evidence` run `#213` (`50603690646`) on `main` (`ca1bb1e`): OpenSSF Scorecard `v5.7.0` observed 9-check aggregate `8.5/10` (`Token-Permissions 10/10`, `Pinned-Dependencies 9/10` across four `npm install --package-lock-only` SBOM/lock steps, `Code-Review 0/10` with `independent_human_review: NOT_RUN`), and FIRST CVSS differential check `PASS` (0 mismatches).
 
 ### Known Limitations and Pending Independent Evidence
 - **Git tracking boundary (`#256`):** `.gitignore` rules protect newly generated evidence only; files already tracked in Git are not retroactively protected.
 - **Physical power-cut testing (`#46`):** Remains `NOT_RUN` (accepted scope exclusion).
-- **Pending native/human acceptance:** Fresh native RC3/RC4 acceptance including real PDF review (`#256`, `#258`), end-to-end `install -> discovery -> audit -> report` acceptance on the published npm package (`#46`), authenticated Gemini native acceptance (`#32`), independent benchmark/holdout evaluation (`#37`), and independent human review (`#273`).
+- **Pending native/human acceptance:** Fresh native RC3/RC4 acceptance including real PDF review (`#256`, `#258`), end-to-end `install -> discovery -> audit -> report` acceptance on the published npm package (`#46`), retired Gemini CLI (`#278`) and unverified Antigravity CLI replacement (`#279`, `NOT_RUN`), and independent benchmark/holdout evaluation (`#37`).
+- **Historical v1.3.0 deferrals (`#105`, `#273`, `#275`, `#276`):** Independent human review (`#273`), authorized real Android/iOS device testing (`#275`), and remaining MASVS/MASTG backlog (`#276`) are preserved as historical v1.3.0 decisions and are not automatically extended to `v1.3.1` without explicit maintainer approval.
 - **Supply-chain follow-up:** Post-publish npm registry byte and SLSA provenance verification (`#160`) and OpenSSF Scorecard `Code-Review` improvements (`#159`) remain open.
 
 ## [Unreleased]
