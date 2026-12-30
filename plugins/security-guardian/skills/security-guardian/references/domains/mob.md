@@ -1,7 +1,7 @@
 # MOB - Flutter, Android & iOS
 
 **Scope:** Flutter
-**Source:** Security Handbook 2026 EN; 14 controls.
+**Source:** Security Handbook 2026 EN + OWASP MASVS 2.1.0 extensions; 17 controls.
 
 ## Domain audit and remediation practice
 
@@ -104,12 +104,12 @@ Priority: **P0** | Implementation difficulty: **90%** | Ease: **10%** | PDF p. 1
 - **Remediate when applicable:** Trace the actual code/config and failure mechanism, implement the smallest compatible change meeting the acceptance criterion, add a negative test where feasible; request approval for sensitive behavior, network, secrets, payments and PKI.
 - **Result:** VERIFIED_PASS only with executed/evidenced checks; FINDING only with supporting evidence; otherwise NEEDS_REVIEW, OUT_OF_SCOPE or NOT_APPLICABLE with rationale.
 
-### MOB-10 - Release hardening and anti-tamper signals
+### MOB-10 - Release hardening, anti-tamper and runtime analysis resistance
 Priority: **P1** | Implementation difficulty: **45%** | Ease: **55%** | PDF p. 16
 
-- **Audit implementation:** Ship release builds without debug flags, sensitive logs or test endpoints; use measured obfuscation without mistaking it for encryption.
-- **Acceptance test / evidence:** Release APK/IPA contains no hardcoded secret or privileged hidden URL.
-- **Suggested tool:** Flutter obfuscation, MobSF
+- **Audit implementation:** Ship release builds without debug flags, sensitive logs or test endpoints; use measured obfuscation without mistaking it for encryption; define threat-model-dependent runtime analysis resistance (debugger/instrumentation detection), false-positive handling and fail-safe response policy with server authority.
+- **Acceptance test / evidence:** Release APK/IPA contains no hardcoded secret or privileged hidden URL; authorized lab instrumentation verifies runtime integrity detection, fail-safe behavior and server authority.
+- **Suggested tool:** Flutter obfuscation, MobSF, security_mobile_control_review.py
 - **Specialist playbook:** `references/playbooks/flutter-release-hardening.md`
 - **Remediate when applicable:** Trace the actual code/config and failure mechanism, implement the smallest compatible change meeting the acceptance criterion, add a negative test where feasible; request approval for sensitive behavior, network, secrets, payments and PKI.
 - **Result:** VERIFIED_PASS only with executed/evidenced checks; FINDING only with supporting evidence; otherwise NEEDS_REVIEW, OUT_OF_SCOPE or NOT_APPLICABLE with rationale.
@@ -144,13 +144,42 @@ Priority: **P0** | Implementation difficulty: **80%** | Ease: **20%** | PDF p. 1
 - **Remediate when applicable:** Trace the actual code/config and failure mechanism, implement the smallest compatible change meeting the acceptance criterion, add a negative test where feasible; request approval for sensitive behavior, network, secrets, payments and PKI.
 - **Result:** VERIFIED_PASS only with executed/evidenced checks; FINDING only with supporting evidence; otherwise NEEDS_REVIEW, OUT_OF_SCOPE or NOT_APPLICABLE with rationale.
 
-### MOB-14 - Minimize permissions and SDK tracking
+### MOB-14 - Minimize permissions, SDK tracking, privacy disclosure and user data controls
 Priority: **P1** | Implementation difficulty: **40%** | Ease: **60%** | PDF p. 17
 
-- **Audit implementation:** Request camera, files, location, notification permissions only as needed; strip unnecessary analytics/third- party tracking data.
-- **Acceptance test / evidence:** Every permission has a documented feature and purpose.
-- **Suggested tool:** Manifest/Info.plist audit, SDK inventory
+- **Audit implementation:** Request camera, files, location and notification permissions only as needed; strip unnecessary analytics and third-party tracking; isolate identity, fraud and analytics signals by purpose for unlinkability; keep user-facing privacy disclosures and platform declarations accurate to actual data flows; support user-driven data access, correction, deletion, consent withdrawal and renewed consent with downstream propagation.
+- **Acceptance test / evidence:** Every permission has a documented purpose; fraud and analytics signals are isolated across synthetic accounts; actual data flows match privacy notices/store declarations; user data access, correction, deletion and consent withdrawal propagate downstream.
+- **Suggested tool:** Manifest/Info.plist audit, SDK inventory, security_mobile_observations.py, security_mobile_control_review.py
 - **Specialist playbook:** `references/playbooks/mobile-privacy-review.md`
 - **Remediate when applicable:** Trace the actual code/config and failure mechanism, implement the smallest compatible change meeting the acceptance criterion, add a negative test where feasible; request approval for sensitive behavior, network, secrets, payments and PKI.
 - **Result:** VERIFIED_PASS only with executed/evidenced checks; FINDING only with supporting evidence; otherwise NEEDS_REVIEW, OUT_OF_SCOPE or NOT_APPLICABLE with rationale.
 
+### MOB-15 - Local authentication lifecycle and platform key binding
+Priority: **P0** | Implementation difficulty: **75%** | Ease: **25%** | MASVS 2.1.0 (`MASVS-AUTH-2`)
+
+- **Audit implementation:** Enforce platform local authentication (BiometricPrompt/LAContext) backed by hardware keystore/keychain CryptoObject or access-control key binding rather than boolean bypass checks; invalidate keys on biometric enrollment changes and fail closed on cancellation, lockout or unauthorized access.
+- **Acceptance test / evidence:** Platform authentication binds cryptographic key usage rather than a client boolean flag; cancellation, failed authentication, enrollment changes and unauthorized access fail closed on an owned test device.
+- **Suggested tool:** BiometricPrompt, LocalAuthentication, security_mobile_observations.py
+- **Specialist playbook:** `references/playbooks/flutter-native-crypto-review.md`
+- **Remediate when applicable:** Trace the actual code/config and failure mechanism, implement the smallest compatible change meeting the acceptance criterion, add a negative test where feasible; request approval for sensitive behavior, network, secrets, payments and PKI.
+- **Result:** VERIFIED_PASS only with executed/evidenced checks; FINDING only with supporting evidence; otherwise NEEDS_REVIEW, OUT_OF_SCOPE or NOT_APPLICABLE with rationale.
+
+### MOB-16 - Minimum supported OS and security-patch policy
+Priority: **P1** | Implementation difficulty: **45%** | Ease: **55%** | MASVS 2.1.0 (`MASVS-CODE-1`)
+
+- **Audit implementation:** Define and enforce a minimum supported Android/iOS OS version and security-patch baseline aligned to the product threat model in build manifests (minSdk/IPHONEOS_DEPLOYMENT_TARGET) and runtime policy.
+- **Acceptance test / evidence:** Build manifests meet the documented minimum OS security policy and unsupported OS versions fail safely or present an enforced upgrade requirement.
+- **Suggested tool:** Gradle minSdk, Xcode deployment target, security_mobile_policy.py
+- **Specialist playbook:** `references/playbooks/mobile-release-supply-chain.md`
+- **Remediate when applicable:** Trace the actual code/config and failure mechanism, implement the smallest compatible change meeting the acceptance criterion, add a negative test where feasible; request approval for sensitive behavior, network, secrets, payments and PKI.
+- **Result:** VERIFIED_PASS only with executed/evidenced checks; FINDING only with supporting evidence; otherwise NEEDS_REVIEW, OUT_OF_SCOPE or NOT_APPLICABLE with rationale.
+
+### MOB-17 - Signed minimum safe app version and forced-update enforcement
+Priority: **P0** | Implementation difficulty: **65%** | Ease: **35%** | MASVS 2.1.0 (`MASVS-CODE-2`)
+
+- **Audit implementation:** Publish a signed minimum safe app version policy enforced authoritatively on the server for sensitive operations, defining fail-closed behavior for outdated clients, network failure, rollout exceptions and authorized update recovery.
+- **Acceptance test / evidence:** Outdated app versions cannot complete sensitive operations; signed version policy validation, network-failure handling, rollout exceptions and authorized update recovery are tested.
+- **Suggested tool:** Signed version policy, server enforcement, security_mobile_update.py
+- **Specialist playbook:** `references/playbooks/mobile-release-supply-chain.md`
+- **Remediate when applicable:** Trace the actual code/config and failure mechanism, implement the smallest compatible change meeting the acceptance criterion, add a negative test where feasible; request approval for sensitive behavior, network, secrets, payments and PKI.
+- **Result:** VERIFIED_PASS only with executed/evidenced checks; FINDING only with supporting evidence; otherwise NEEDS_REVIEW, OUT_OF_SCOPE or NOT_APPLICABLE with rationale.

@@ -632,7 +632,7 @@ def masvs_platform_worklist(inventory,mastg,crosswalk,catalog,repo_root):
     if len(books)!=len(catalog['controls']):
         raise ValueError('Duplicate handbook controls')
     gaps={g['id']:g for g in inventory['gap_review']['gaps']}
-    if (len(gaps)!=len(inventory['gap_review']['gaps']) or set(gaps)!=set(MASVS_GAP_TOOLS)
+    if (len(gaps)!=len(inventory['gap_review']['gaps']) or not set(gaps)<=set(MASVS_GAP_TOOLS)
         or set(gaps)!={r['id'] for r in rows if r['mapping_status']=='UNMAPPED'}
         or set(refs)!=ids-set(gaps)):
         raise ValueError('MASVS gap/reference review drift')

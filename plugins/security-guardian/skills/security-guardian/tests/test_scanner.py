@@ -14,8 +14,8 @@ class ScanTests(unittest.TestCase):
     def test_complete_handbook_catalog_and_metadata(self):
         data=json.loads((SCRIPT.parent.parent/'references'/'controls.json').read_text())
         rows=data['controls']
-        self.assertEqual(len(rows),145)
-        self.assertEqual(len(set(c['id'] for c in rows)),145)
+        self.assertEqual(len(rows),148)
+        self.assertEqual(len(set(c['id'] for c in rows)),148)
         self.assertEqual(len(set(c['playbook'] for c in rows)),107)
         self.assertEqual(set(c['domain'] for c in rows),
            {'GOV','IAM','ANG','API','BIZ','MOB','PKI','DATA','HOST','CLOUD','SDLC','OPS','TEST'})
@@ -42,7 +42,7 @@ class ScanTests(unittest.TestCase):
             self.assertTrue({'Angular','NestJS','Flutter','Docker/Compose'}.issubset(stack))
             ids={x['control_id'] for x in result['signals']}
             self.assertTrue({'ANG-01','API-01','MOB-02','CLOUD-02','CLOUD-04'}.issubset(ids))
-            self.assertEqual(len(result['controls']),145)
+            self.assertEqual(len(result['controls']),148)
             self.assertTrue(all(c['verification']!='VERIFIED_PASS' for c in result['controls']))
 
     def test_multiple_distinct_signals_on_one_line(self):

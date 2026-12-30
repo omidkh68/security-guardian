@@ -78,7 +78,7 @@ Every ID below has its full details in `controls.json` and its domain file. **No
 - `BIZ-11` **P1** | Tamper-evident business audit trail | difficulty 70% | `audit-trail-review`
 - `BIZ-12` **P0** | Ownership-transfer and privileged lifecycle | difficulty 70% | `workflow-abuse-case-tester`
 
-## MOB: Flutter, Android & iOS (14)
+## MOB: Flutter, Android & iOS (17)
 
 - `MOB-01` **P0** | Secure storage for keys and tokens | difficulty 70% | `flutter-storage-audit`
 - `MOB-02` **P0** | TLS and platform network policy | difficulty 45% | `flutter-network-security`
@@ -89,11 +89,14 @@ Every ID below has its full details in `controls.json` and its domain file. **No
 - `MOB-07` **P1** | App integrity attestation signals | difficulty 85% | `mobile-attestation-review`
 - `MOB-08` **P0** | MethodChannel and native crypto boundary | difficulty 80% | `flutter-native-crypto-review`
 - `MOB-09` **P0** | Hardware-backed key handling where available | difficulty 90% | `flutter-native-crypto-review`
-- `MOB-10` **P1** | Release hardening and anti-tamper signals | difficulty 45% | `flutter-release-hardening`
+- `MOB-10` **P1** | Release hardening, anti-tamper and runtime analysis resistance | difficulty 45% | `flutter-release-hardening`
 - `MOB-11` **P1** | Protect sensitive UI, screenshots and clipboard | difficulty 55% | `mobile-ui-privacy-review`
 - `MOB-12` **P0** | Protect app signing and release distribution | difficulty 75% | `mobile-release-supply-chain`
 - `MOB-13` **P0** | Offline/retry and persisted-state integrity | difficulty 80% | `flutter-registration-state-audit`
-- `MOB-14` **P1** | Minimize permissions and SDK tracking | difficulty 40% | `mobile-privacy-review`
+- `MOB-14` **P1** | Minimize permissions, SDK tracking, privacy disclosure and user data controls | difficulty 40% | `mobile-privacy-review`
+- `MOB-15` **P0** | Local authentication lifecycle and platform key binding | difficulty 75% | `flutter-native-crypto-review`
+- `MOB-16` **P1** | Minimum supported OS and security-patch policy | difficulty 45% | `mobile-release-supply-chain`
+- `MOB-17` **P0** | Signed minimum safe app version and forced-update enforcement | difficulty 65% | `mobile-release-supply-chain`
 
 ## PKI: PKI, certificate and signing security (7)
 

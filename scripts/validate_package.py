@@ -98,7 +98,7 @@ def validate():
     assert source.resolve() == PLUGIN.parent.parent.resolve(), 'marketplace source does not match plugin root'
     controls = json.loads((SKILL/'references/controls.json').read_text())
     rows = controls['controls']
-    assert len(rows) == controls['controls_count'] == 145
+    assert len(rows) == controls['controls_count'] == 148
     assert len({r['id'] for r in rows}) == len(rows)
     assert len({r['domain'] for r in rows}) == controls['domains_count'] == 13
     assert len({r['playbook'] for r in rows}) == controls['playbooks_count'] == 107
@@ -125,7 +125,7 @@ def validate():
             p = Path(rel)
             assert '__pycache__' not in p.parts and p.suffix != '.pyc', f'generated artifact tracked {rel}'
             assert '.security-guardian' not in p.parts, f'private audit record tracked {rel}'
-    return f'OK: v{v}; 145 controls, 13 domains, 107 playbooks; marketplace + plugin metadata valid'
+    return f'OK: v{v}; 148 controls, 13 domains, 107 playbooks; marketplace + plugin metadata valid'
 
 if __name__ == '__main__':
     try: print(validate())

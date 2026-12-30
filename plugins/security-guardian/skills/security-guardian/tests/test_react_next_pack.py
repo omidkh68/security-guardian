@@ -49,7 +49,7 @@ class ReactNextPackTests(unittest.TestCase):
         self.assertEqual(p['next_roots'],['.'])
         self.assertEqual([x['matches'] for x in p['rules']],[1,1,1])
         self.assertIn('React/Next core v1', scan.markdown(r))
-        self.assertEqual(len(r['controls']),145)
+        self.assertEqual(len(r['controls']),148)
 
     def test_scope_and_legacy(self):
         self.package('web','react')

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "crosswalk_version": 5,
-  "catalog_blob_sha": "7d939ce0b3d83250b6eb47adf172e16a98f5f1f2",
+  "crosswalk_version": 6,
+  "catalog_blob_sha": "dbf3b45ed0120ce4dc517ec547ecf8205ecd2e65",
   "review_status": "AUTHOR_REVIEWED_NOT_INDEPENDENTLY_APPROVED",
   "sources": {
     "ASVS": {
@@ -2418,6 +2418,69 @@
       "source_path": null,
       "source_blob_sha": null,
       "topic": "Improper Session Invalidation"
+    },
+    "MASVS:MASVS-AUTH-2": {
+      "standard": "MASVS",
+      "id": "MASVS-AUTH-2",
+      "version": "2.1.0",
+      "source_url": "https://github.com/OWASP/masvs/blob/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-AUTH-2.md",
+      "source_path": "controls/MASVS-AUTH-2.md",
+      "source_blob_sha": "1a7d6a671cafaf9185c1eeecc6f4e680555eaebc",
+      "topic": "Mobile requirement AUTH-2"
+    },
+    "MASVS:MASVS-CODE-1": {
+      "standard": "MASVS",
+      "id": "MASVS-CODE-1",
+      "version": "2.1.0",
+      "source_url": "https://github.com/OWASP/masvs/blob/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-CODE-1.md",
+      "source_path": "controls/MASVS-CODE-1.md",
+      "source_blob_sha": "f4484bedd287559082c79f789cf2a90ed4b916af",
+      "topic": "Mobile requirement CODE-1"
+    },
+    "MASVS:MASVS-CODE-2": {
+      "standard": "MASVS",
+      "id": "MASVS-CODE-2",
+      "version": "2.1.0",
+      "source_url": "https://github.com/OWASP/masvs/blob/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-CODE-2.md",
+      "source_path": "controls/MASVS-CODE-2.md",
+      "source_blob_sha": "e7fa97b3b0dd1ae789f4bc3b92897faf09660ca7",
+      "topic": "Mobile requirement CODE-2"
+    },
+    "MASVS:MASVS-PRIVACY-2": {
+      "standard": "MASVS",
+      "id": "MASVS-PRIVACY-2",
+      "version": "2.1.0",
+      "source_url": "https://github.com/OWASP/masvs/blob/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-PRIVACY-2.md",
+      "source_path": "controls/MASVS-PRIVACY-2.md",
+      "source_blob_sha": "b01d587c0bece44e75bd210c5f6a8a4f5933dbeb",
+      "topic": "Mobile requirement PRIVACY-2"
+    },
+    "MASVS:MASVS-PRIVACY-3": {
+      "standard": "MASVS",
+      "id": "MASVS-PRIVACY-3",
+      "version": "2.1.0",
+      "source_url": "https://github.com/OWASP/masvs/blob/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-PRIVACY-3.md",
+      "source_path": "controls/MASVS-PRIVACY-3.md",
+      "source_blob_sha": "a7608be0779aea587814044fd3ff863364b02eaf",
+      "topic": "Mobile requirement PRIVACY-3"
+    },
+    "MASVS:MASVS-PRIVACY-4": {
+      "standard": "MASVS",
+      "id": "MASVS-PRIVACY-4",
+      "version": "2.1.0",
+      "source_url": "https://github.com/OWASP/masvs/blob/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-PRIVACY-4.md",
+      "source_path": "controls/MASVS-PRIVACY-4.md",
+      "source_blob_sha": "45bc9666290491cf4a2f64ff2013936f6553df0a",
+      "topic": "Mobile requirement PRIVACY-4"
+    },
+    "MASVS:MASVS-RESILIENCE-4": {
+      "standard": "MASVS",
+      "id": "MASVS-RESILIENCE-4",
+      "version": "2.1.0",
+      "source_url": "https://github.com/OWASP/masvs/blob/8e133d09f4140518ed04cc254b18be9ff4990ffc/controls/MASVS-RESILIENCE-4.md",
+      "source_path": "controls/MASVS-RESILIENCE-4.md",
+      "source_blob_sha": "3a0d3329e12eed2e5c14399cfa92000479fc1c8b",
+      "topic": "Mobile requirement RESILIENCE-4"
     }
   },
   "controls": [
@@ -4503,6 +4566,12 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Sensitive mobile logs overlap release log hygiene.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASVS:MASVS-RESILIENCE-4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Runtime analysis resistance, instrumentation detection and fail-safe response policy with server authority; device instrumentation verification remains unrun.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4572,6 +4641,63 @@
           "reference": "MASVS:MASVS-PRIVACY-1",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Permission minimization and SDK tracking review address data minimization; consent and third-party enforcement remain separate.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASVS:MASVS-PRIVACY-2",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Purpose-separation and unlinkability of identity, fraud and analytics signals across mobile SDKs; live traffic verification remains unrun.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASVS:MASVS-PRIVACY-3",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "User-facing privacy disclosure and platform declarations aligned to actual mobile data flows and SDK sharing; live audit remains unrun.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASVS:MASVS-PRIVACY-4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "User-driven data access, correction, deletion, consent withdrawal and renewed consent controls in mobile clients; downstream verification remains unrun.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        }
+      ],
+      "unmapped_reason": null,
+      "status": "PARTIAL"
+    },
+    {
+      "control_id": "MOB-15",
+      "mappings": [
+        {
+          "reference": "MASVS:MASVS-AUTH-2",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Local authentication lifecycle with platform keystore/keychain key binding and enrollment-change invalidation; owned-device verification remains unrun.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        }
+      ],
+      "unmapped_reason": null,
+      "status": "PARTIAL"
+    },
+    {
+      "control_id": "MOB-16",
+      "mappings": [
+        {
+          "reference": "MASVS:MASVS-CODE-1",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Minimum supported Android/iOS OS and security-patch baseline in build manifests and runtime policy; device matrix verification remains unrun.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        }
+      ],
+      "unmapped_reason": null,
+      "status": "PARTIAL"
+    },
+    {
+      "control_id": "MOB-17",
+      "mappings": [
+        {
+          "reference": "MASVS:MASVS-CODE-2",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Signed minimum safe app version policy enforced authoritatively on the server with fail-closed outdated-client handling; live rollout testing remains unrun.",
           "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
@@ -4745,6 +4871,12 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Retention and deletion",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASVS:MASVS-PRIVACY-4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Backend retention and verified deletion support mobile user-driven deletion and consent withdrawal propagation; project verification remains unrun.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,

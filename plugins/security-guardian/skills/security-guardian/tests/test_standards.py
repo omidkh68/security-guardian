@@ -15,16 +15,16 @@ class StandardsTests(unittest.TestCase):
         self.blob=self.data['catalog_blob_sha']
     def test_catalog_complete(self):
         r=s.report(self.data)
-        self.assertEqual(r['mapping_counts'],{'partial':105,'unmapped':40,'selected_controls':145})
-        self.assertEqual(len(r['references']),264)
+        self.assertEqual(r['mapping_counts'],{'partial':108,'unmapped':40,'selected_controls':148})
+        self.assertEqual(len(r['references']),271)
         self.assertEqual(r['verification_status'],'NOT_VERIFIED')
         self.assertTrue(all(x['applicability_status']=='NOT_ASSESSED' and x['verification_status']=='NOT_VERIFIED' for x in r['controls']))
     def test_expanded_reference_edition(self):
         from collections import Counter
-        self.assertEqual(self.data['crosswalk_version'],5)
+        self.assertEqual(self.data['crosswalk_version'],6)
         self.assertEqual(Counter(r['standard'] for r in self.data['references'].values()),
-                         {'ASVS':172,'WSTG':23,'MASVS':17,'MASTG':15,'MASWE':15,'CWE':22})
-        self.assertEqual(sum(len(r['mappings']) for r in self.data['controls']),352)
+                         {'ASVS':172,'WSTG':23,'MASVS':24,'MASTG':15,'MASWE':15,'CWE':22})
+        self.assertEqual(sum(len(r['mappings']) for r in self.data['controls']),360)
         for cid,key in [('IAM-07','ASVS:6.5.1'),('IAM-04','WSTG:WSTG-v42-SESS-02'),
                         ('MOB-11','MASVS:MASVS-PLATFORM-3'),('MOB-10','MASTG:MASTG-TEST-0203'),
                         ('MOB-01','MASWE:MASWE-0001'),('OPS-01','CWE:CWE-532')]:
@@ -46,8 +46,29 @@ class StandardsTests(unittest.TestCase):
                 self.assertEqual(result['assessment_status'],'NOT_ASSESSED')
                 self.assertEqual(result['review_status'],'AUTHOR_REVIEWED_NOT_INDEPENDENTLY_APPROVED')
         previous=copy.deepcopy(self.data)
-        previous['crosswalk_version']=4
+        previous['crosswalk_version']=5
         with self.assertRaises(ValueError):s.validate(previous,self.ids,self.blob)
+
+
+    def test_masvs_full_24_control_mapping(self):
+        pairs=[
+            ('MOB-15','MASVS:MASVS-AUTH-2'),
+            ('MOB-16','MASVS:MASVS-CODE-1'),
+            ('MOB-17','MASVS:MASVS-CODE-2'),
+            ('MOB-14','MASVS:MASVS-PRIVACY-2'),
+            ('MOB-14','MASVS:MASVS-PRIVACY-3'),
+            ('MOB-14','MASVS:MASVS-PRIVACY-4'),
+            ('DATA-05','MASVS:MASVS-PRIVACY-4'),
+            ('MOB-10','MASVS:MASVS-RESILIENCE-4'),
+        ]
+        for cid,key in pairs:
+            with self.subTest(control=cid,reference=key):
+                result=s.report(self.data,[cid])
+                self.assertIn(key,result['references'])
+                self.assertEqual(result['controls'][0]['status'],'PARTIAL')
+                self.assertEqual(result['controls'][0]['verification_status'],'NOT_VERIFIED')
+                self.assertEqual(result['assessment_status'],'NOT_ASSESSED')
+                self.assertEqual(result['review_status'],'AUTHOR_REVIEWED_NOT_INDEPENDENTLY_APPROVED')
 
     def test_mobile_and_cwe_acceptance_batch(self):
         for cid,key in [["MOB-02","MASTG:MASTG-TEST-0218"],["MOB-02","MASTG:MASTG-TEST-0233"],["MOB-02","MASTG:MASTG-TEST-0234"],["MOB-02","MASTG:MASTG-TEST-0235"],["MOB-05","MASTG:MASTG-TEST-0250"],["MOB-05","MASTG:MASTG-TEST-0251"],["MOB-05","MASTG:MASTG-TEST-0252"],["MOB-05","MASTG:MASTG-TEST-0253"],["MOB-02","MASWE:MASWE-0027"],["MOB-04","MASWE:MASWE-0029"],["MOB-11","MASWE:MASWE-0030"],["MOB-04","MASWE:MASWE-0032"],["MOB-05","MASWE:MASWE-0033"],["MOB-05","MASWE:MASWE-0034"],["MOB-05","MASWE:MASWE-0035"],["MOB-02","CWE:CWE-295"],["MOB-02","CWE:CWE-297"],["ANG-11","CWE:CWE-601"],["API-10","CWE:CWE-209"],["API-09","CWE:CWE-22"]]:

@@ -71,7 +71,7 @@ class ExpressFastifyTests(unittest.TestCase):
         self.write('app.ts','const config = { trustProxy: false, attachValidation: false };')
         r=scan.process(self.root,'backend')
         self.assertFalse(r['signals'])
-        self.assertEqual(len(r['controls']),145)
+        self.assertEqual(len(r['controls']),148)
         self.assertFalse(any(c['verification']=='VERIFIED_PASS' for c in r['controls']))
 
 if __name__ == '__main__':

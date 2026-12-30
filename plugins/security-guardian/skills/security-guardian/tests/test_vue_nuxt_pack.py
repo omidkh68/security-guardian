@@ -71,7 +71,7 @@ class VueNuxtPackTests(unittest.TestCase):
         r=scan.process(self.root,'frontend')
         self.assertFalse(r['signals'])
         self.assertEqual(r['summary']['vue_nuxt']['status'],'HEURISTIC_REVIEW_ONLY')
-        self.assertEqual(len(r['controls']),145)
+        self.assertEqual(len(r['controls']),148)
         self.assertFalse(any(c['verification']=='VERIFIED_PASS' for c in r['controls']))
 
 
