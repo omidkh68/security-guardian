@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "crosswalk_version": 5,
+  "crosswalk_version": 6,
   "catalog_blob_sha": "7d939ce0b3d83250b6eb47adf172e16a98f5f1f2",
   "review_status": "AUTHOR_REVIEWED_NOT_INDEPENDENTLY_APPROVED",
   "sources": {
@@ -2418,6 +2418,1644 @@
       "source_path": null,
       "source_blob_sha": null,
       "topic": "Improper Session Invalidation"
+    },
+    "MASTG:MASTG-TEST-0326": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0326",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-AUTH/MASTG-TEST-0326.md",
+      "source_path": "tests-beta/android/MASVS-AUTH/MASTG-TEST-0326.md",
+      "source_blob_sha": "8ea0ad130e88b67aa3ace31a13db2d2f070b2cfe",
+      "topic": "Android beta test 0326"
+    },
+    "MASTG:MASTG-TEST-0327": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0327",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-AUTH/MASTG-TEST-0327.md",
+      "source_path": "tests-beta/android/MASVS-AUTH/MASTG-TEST-0327.md",
+      "source_blob_sha": "7812f6d94f2c26a21d9385fc3ee2bd629feb8472",
+      "topic": "Android beta test 0327"
+    },
+    "MASTG:MASTG-TEST-0328": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0328",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-AUTH/MASTG-TEST-0328.md",
+      "source_path": "tests-beta/android/MASVS-AUTH/MASTG-TEST-0328.md",
+      "source_blob_sha": "add7b1f1987eff94ee157733802cfa420b4cb5d7",
+      "topic": "Android beta test 0328"
+    },
+    "MASTG:MASTG-TEST-0329": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0329",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-AUTH/MASTG-TEST-0329.md",
+      "source_path": "tests-beta/android/MASVS-AUTH/MASTG-TEST-0329.md",
+      "source_blob_sha": "6294d18b6efed815b85fc71724104bf62fa1e7fd",
+      "topic": "Android beta test 0329"
+    },
+    "MASTG:MASTG-TEST-0330": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0330",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-AUTH/MASTG-TEST-0330.md",
+      "source_path": "tests-beta/android/MASVS-AUTH/MASTG-TEST-0330.md",
+      "source_blob_sha": "92a76122e7c2a48652d80276baf346c312cb8a45",
+      "topic": "Android beta test 0330"
+    },
+    "MASTG:MASTG-TEST-0222": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0222",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0222.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0222.md",
+      "source_blob_sha": "e9f31604e333173b699730fdfb59e835f5b05fa0",
+      "topic": "Android beta test 0222"
+    },
+    "MASTG:MASTG-TEST-0223": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0223",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0223.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0223.md",
+      "source_blob_sha": "c229f53ec2cf76584476e96a7aae0e283f567bc9",
+      "topic": "Android beta test 0223"
+    },
+    "MASTG:MASTG-TEST-0245": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0245",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0245.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0245.md",
+      "source_blob_sha": "c29097f6098f4259215d8d1da1bace7d27fabf17",
+      "topic": "Android beta test 0245"
+    },
+    "MASTG:MASTG-TEST-0272": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0272",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0272.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0272.md",
+      "source_blob_sha": "cede3936056197c6bae225f65345ba21acf38fce",
+      "topic": "Android beta test 0272"
+    },
+    "MASTG:MASTG-TEST-0274": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0274",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0274.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0274.md",
+      "source_blob_sha": "f1f9369682255261132eed2dcfd55583f7730bb1",
+      "topic": "Android beta test 0274"
+    },
+    "MASTG:MASTG-TEST-0337": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0337",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0337.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0337.md",
+      "source_blob_sha": "9e63a757ed18b63b0ac6cae0668646d0a9ea534d",
+      "topic": "Android beta test 0337"
+    },
+    "MASTG:MASTG-TEST-0339": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0339",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0339.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0339.md",
+      "source_blob_sha": "a6dc24c5977ff2adea9ba75ab570b05cfbcb36d9",
+      "topic": "Android beta test 0339"
+    },
+    "MASTG:MASTG-TEST-0372": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0372",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0372.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0372.md",
+      "source_blob_sha": "65d211b61824d271eaefcd9ae51482b1f75c1017",
+      "topic": "Android beta test 0372"
+    },
+    "MASTG:MASTG-TEST-0374": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0374",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0374.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0374.md",
+      "source_blob_sha": "2eb2039380b06dbc9693b2919d9fb1bc6c2ad57d",
+      "topic": "Android beta test 0374"
+    },
+    "MASTG:MASTG-TEST-0375": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0375",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0375.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0375.md",
+      "source_blob_sha": "3c90ef602a076b29614755bd2f86feac4e0bbaf3",
+      "topic": "Android beta test 0375"
+    },
+    "MASTG:MASTG-TEST-0382": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0382",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0382.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0382.md",
+      "source_blob_sha": "a20649b9d2bbf93b33b3c49cfbcccb97a7cece18",
+      "topic": "Android beta test 0382"
+    },
+    "MASTG:MASTG-TEST-0392": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0392",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0392.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0392.md",
+      "source_blob_sha": "27129bd79ca9f636899b8c5f6591ae5bd0971ef5",
+      "topic": "Android beta test 0392"
+    },
+    "MASTG:MASTG-TEST-0398": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0398",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0398.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0398.md",
+      "source_blob_sha": "6dca166a41a9d367c2a8071c57a4555f0f5d52ca",
+      "topic": "Android beta test 0398"
+    },
+    "MASTG:MASTG-TEST-0399": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0399",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0399.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0399.md",
+      "source_blob_sha": "20540462cd39eaac6fbe209ee583daa82893e9f8",
+      "topic": "Android beta test 0399"
+    },
+    "MASTG:MASTG-TEST-0400": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0400",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CODE/MASTG-TEST-0400.md",
+      "source_path": "tests-beta/android/MASVS-CODE/MASTG-TEST-0400.md",
+      "source_blob_sha": "784e8fbc8217edb5fcd133b42e1d8be140d50a9b",
+      "topic": "Android beta test 0400"
+    },
+    "MASTG:MASTG-TEST-0204": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0204",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0204.md",
+      "source_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0204.md",
+      "source_blob_sha": "b46bbf87ff8ba764c501a1f8c2f99dac41d69c9a",
+      "topic": "Android beta test 0204"
+    },
+    "MASTG:MASTG-TEST-0205": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0205",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0205.md",
+      "source_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0205.md",
+      "source_blob_sha": "31441e0f5aaec7df9fb7edaa4fda5e173bec502b",
+      "topic": "Android beta test 0205"
+    },
+    "MASTG:MASTG-TEST-0208": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0208",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0208.md",
+      "source_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0208.md",
+      "source_blob_sha": "2c57c40b747bf06a6dc8930e394c7288f6bc1a45",
+      "topic": "Android beta test 0208"
+    },
+    "MASTG:MASTG-TEST-0212": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0212",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0212.md",
+      "source_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0212.md",
+      "source_blob_sha": "b7e012cf5bbc1e5fce14b726cc83fbf88ac5c283",
+      "topic": "Android beta test 0212"
+    },
+    "MASTG:MASTG-TEST-0221": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0221",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0221.md",
+      "source_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0221.md",
+      "source_blob_sha": "21139bd89d856a42b23af5a4672305e4a513abaa",
+      "topic": "Android beta test 0221"
+    },
+    "MASTG:MASTG-TEST-0232": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0232",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0232.md",
+      "source_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0232.md",
+      "source_blob_sha": "941bc4749e0ad6d21e6737d35109145e73d03f41",
+      "topic": "Android beta test 0232"
+    },
+    "MASTG:MASTG-TEST-0307": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0307",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0307.md",
+      "source_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0307.md",
+      "source_blob_sha": "5fccfa8e423322511ee4ee1449384fad20eb8f89",
+      "topic": "Android beta test 0307"
+    },
+    "MASTG:MASTG-TEST-0308": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0308",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0308.md",
+      "source_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0308.md",
+      "source_blob_sha": "e1bd7c84b9609e942d3f5da04b100d5cbfecd526",
+      "topic": "Android beta test 0308"
+    },
+    "MASTG:MASTG-TEST-0309": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0309",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0309.md",
+      "source_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0309.md",
+      "source_blob_sha": "080d4cd13c14e92c7e3a0de57e6e9a68ced2689a",
+      "topic": "Android beta test 0309"
+    },
+    "MASTG:MASTG-TEST-0310": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0310",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0310.md",
+      "source_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0310.md",
+      "source_blob_sha": "a81ec237f27f730c433d31aa6830d4a58036982e",
+      "topic": "Android beta test 0310"
+    },
+    "MASTG:MASTG-TEST-0312": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0312",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0312.md",
+      "source_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0312.md",
+      "source_blob_sha": "4509c97aa82068bfd5783f5be3350b4ab5308927",
+      "topic": "Android beta test 0312"
+    },
+    "MASTG:MASTG-TEST-0350": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0350",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0350.md",
+      "source_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0350.md",
+      "source_blob_sha": "002a6dc1bda196a6877f0cb8d47cbb990d43e9a4",
+      "topic": "Android beta test 0350"
+    },
+    "MASTG:MASTG-TEST-0236": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0236",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0236.md",
+      "source_path": "tests-beta/android/MASVS-NETWORK/MASTG-TEST-0236.md",
+      "source_blob_sha": "4003ded3287044b51e3726b8c298fbaa357cedb2",
+      "topic": "Android beta test 0236"
+    },
+    "MASTG:MASTG-TEST-0243": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0243",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0243.md",
+      "source_path": "tests-beta/android/MASVS-NETWORK/MASTG-TEST-0243.md",
+      "source_blob_sha": "85db7f45a6e741252a19e26b1aa6e6c26fcf4e78",
+      "topic": "Android beta test 0243"
+    },
+    "MASTG:MASTG-TEST-0244": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0244",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0244.md",
+      "source_path": "tests-beta/android/MASVS-NETWORK/MASTG-TEST-0244.md",
+      "source_blob_sha": "bd76a80200065bd30058dbda5d7d8949ccf46d7c",
+      "topic": "Android beta test 0244"
+    },
+    "MASTG:MASTG-TEST-0282": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0282",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0282.md",
+      "source_path": "tests-beta/android/MASVS-NETWORK/MASTG-TEST-0282.md",
+      "source_blob_sha": "8d8bd772dc08b1107ac3d5dfb39346b40d549f93",
+      "topic": "Android beta test 0282"
+    },
+    "MASTG:MASTG-TEST-0283": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0283",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0283.md",
+      "source_path": "tests-beta/android/MASVS-NETWORK/MASTG-TEST-0283.md",
+      "source_blob_sha": "3bd72a57a1f4642a395b98b8faaaf7dfc7b6653e",
+      "topic": "Android beta test 0283"
+    },
+    "MASTG:MASTG-TEST-0284": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0284",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0284.md",
+      "source_path": "tests-beta/android/MASVS-NETWORK/MASTG-TEST-0284.md",
+      "source_blob_sha": "a9affe6e23c01f595f3d26099c81c57cfdd0428a",
+      "topic": "Android beta test 0284"
+    },
+    "MASTG:MASTG-TEST-0285": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0285",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0285.md",
+      "source_path": "tests-beta/android/MASVS-NETWORK/MASTG-TEST-0285.md",
+      "source_blob_sha": "2f7c9f46ccef36676a4000d733e29f8575cad486",
+      "topic": "Android beta test 0285"
+    },
+    "MASTG:MASTG-TEST-0286": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0286",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0286.md",
+      "source_path": "tests-beta/android/MASVS-NETWORK/MASTG-TEST-0286.md",
+      "source_blob_sha": "9a053b885e6ae084e424588d262937268ba6e83e",
+      "topic": "Android beta test 0286"
+    },
+    "MASTG:MASTG-TEST-0295": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0295",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0295.md",
+      "source_path": "tests-beta/android/MASVS-NETWORK/MASTG-TEST-0295.md",
+      "source_blob_sha": "b1613175f90bbfc1f88515d117f620dfa594ce67",
+      "topic": "Android beta test 0295"
+    },
+    "MASTG:MASTG-TEST-0258": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0258",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0258.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0258.md",
+      "source_blob_sha": "ad7f15b1f8d4e9f7b58f2fce08b59de80a6d2430",
+      "topic": "Android beta test 0258"
+    },
+    "MASTG:MASTG-TEST-0289": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0289",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0289.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0289.md",
+      "source_blob_sha": "e6bb4aeb77e21565cf2665b8935dd0782042f741",
+      "topic": "Android beta test 0289"
+    },
+    "MASTG:MASTG-TEST-0291": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0291",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0291.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0291.md",
+      "source_blob_sha": "4b31108a66a9b7e99248c1dce84900b8515b1323",
+      "topic": "Android beta test 0291"
+    },
+    "MASTG:MASTG-TEST-0292": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0292",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0292.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0292.md",
+      "source_blob_sha": "123efb47c399cc90a6d06a6ed529af676ec83773",
+      "topic": "Android beta test 0292"
+    },
+    "MASTG:MASTG-TEST-0293": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0293",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0293.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0293.md",
+      "source_blob_sha": "f6ed6a579eb0edc92ab6794b8b8ff0f4553d6153",
+      "topic": "Android beta test 0293"
+    },
+    "MASTG:MASTG-TEST-0294": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0294",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0294.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0294.md",
+      "source_blob_sha": "d02ff83c04a92a17ec929df1b77cd697a8ad5dfc",
+      "topic": "Android beta test 0294"
+    },
+    "MASTG:MASTG-TEST-0316": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0316",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0316.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0316.md",
+      "source_blob_sha": "6d86f53fa02ff2cbaf106275e10fc7a2673a00fe",
+      "topic": "Android beta test 0316"
+    },
+    "MASTG:MASTG-TEST-0320": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0320",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0320.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0320.md",
+      "source_blob_sha": "7766a246817dae8998b55ef2cde10a7a0c967867",
+      "topic": "Android beta test 0320"
+    },
+    "MASTG:MASTG-TEST-0334": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0334",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0334.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0334.md",
+      "source_blob_sha": "08f916deb9aa74ac318e6100d3bf7a805b63118b",
+      "topic": "Android beta test 0334"
+    },
+    "MASTG:MASTG-TEST-0340": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0340",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0340.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0340.md",
+      "source_blob_sha": "188b32eded38a5df4901900501326a06ec8076df",
+      "topic": "Android beta test 0340"
+    },
+    "MASTG:MASTG-TEST-0355": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0355",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0355.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0355.md",
+      "source_blob_sha": "6d623791e69391fb3f1a0c4c83179a5cbfb1aa8d",
+      "topic": "Android beta test 0355"
+    },
+    "MASTG:MASTG-TEST-0356": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0356",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0356.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0356.md",
+      "source_blob_sha": "a43db855f8a61eee93f4647b0a2d30a69d494777",
+      "topic": "Android beta test 0356"
+    },
+    "MASTG:MASTG-TEST-0357": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0357",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0357.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0357.md",
+      "source_blob_sha": "71e2b4d166d6051270cee4c0e37cf8731a8d8eba",
+      "topic": "Android beta test 0357"
+    },
+    "MASTG:MASTG-TEST-0364": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0364",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0364.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0364.md",
+      "source_blob_sha": "147baef4e62a10d9d3440c934b6900c2f5c99558",
+      "topic": "Android beta test 0364"
+    },
+    "MASTG:MASTG-TEST-0365": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0365",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0365.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0365.md",
+      "source_blob_sha": "5b945c9cbbf5f077ad0cdfd922bbaed8105565b4",
+      "topic": "Android beta test 0365"
+    },
+    "MASTG:MASTG-TEST-0366": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0366",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0366.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0366.md",
+      "source_blob_sha": "3af5177e6f1d1da24305fb9c9ed8edb706214dd1",
+      "topic": "Android beta test 0366"
+    },
+    "MASTG:MASTG-TEST-0381": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0381",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0381.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0381.md",
+      "source_blob_sha": "b798d37de845a9e60b91cdde5174084ce7e0f02e",
+      "topic": "Android beta test 0381"
+    },
+    "MASTG:MASTG-TEST-0393": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0393",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0393.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0393.md",
+      "source_blob_sha": "18b78aa97f42aa9733c0a4d0da4fa357db449d47",
+      "topic": "Android beta test 0393"
+    },
+    "MASTG:MASTG-TEST-0394": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0394",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0394.md",
+      "source_path": "tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0394.md",
+      "source_blob_sha": "e44ae7d6296e8e265c27010352238caea0436e59",
+      "topic": "Android beta test 0394"
+    },
+    "MASTG:MASTG-TEST-0206": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0206",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0206.md",
+      "source_path": "tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0206.md",
+      "source_blob_sha": "b9c57c4a64625ca079b62ef956a5fb4d9be594bb",
+      "topic": "Android beta test 0206"
+    },
+    "MASTG:MASTG-TEST-0254": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0254",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0254.md",
+      "source_path": "tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0254.md",
+      "source_blob_sha": "04fc4f71f449dcb5b08d4dfb2d41b7b64ebae76b",
+      "topic": "Android beta test 0254"
+    },
+    "MASTG:MASTG-TEST-0255": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0255",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0255.md",
+      "source_path": "tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0255.md",
+      "source_blob_sha": "515ad48d5c3c525ca08441b05d40cdc0ded87b14",
+      "topic": "Android beta test 0255"
+    },
+    "MASTG:MASTG-TEST-0256": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0256",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0256.md",
+      "source_path": "tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0256.md",
+      "source_blob_sha": "b5356a2593da2f9c4f0f23b68bfdcdbab6ece282",
+      "topic": "Android beta test 0256"
+    },
+    "MASTG:MASTG-TEST-0257": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0257",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0257.md",
+      "source_path": "tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0257.md",
+      "source_blob_sha": "299b317632f1bb4b70604e221d318fb8bf5211d7",
+      "topic": "Android beta test 0257"
+    },
+    "MASTG:MASTG-TEST-0318": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0318",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0318.md",
+      "source_path": "tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0318.md",
+      "source_blob_sha": "0e2a2b2d3c801c6336f38660d3e384a1416bf26f",
+      "topic": "Android beta test 0318"
+    },
+    "MASTG:MASTG-TEST-0319": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0319",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0319.md",
+      "source_path": "tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0319.md",
+      "source_blob_sha": "763f3ca5534dfff4418aacf3c5586c6e55bc39c1",
+      "topic": "Android beta test 0319"
+    },
+    "MASTG:MASTG-TEST-0224": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0224",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0224.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0224.md",
+      "source_blob_sha": "70bad7e70744e96954374f396dc1ebaa64a5377e",
+      "topic": "Android beta test 0224"
+    },
+    "MASTG:MASTG-TEST-0225": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0225",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0225.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0225.md",
+      "source_blob_sha": "34d58b39ba2c54e928d189822d4d1779acbffb66",
+      "topic": "Android beta test 0225"
+    },
+    "MASTG:MASTG-TEST-0226": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0226",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0226.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0226.md",
+      "source_blob_sha": "a31004598aa5192bbb2ffcd1d0618205435b8e91",
+      "topic": "Android beta test 0226"
+    },
+    "MASTG:MASTG-TEST-0227": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0227",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0227.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0227.md",
+      "source_blob_sha": "beb2fb2307e5953b1964e6d69b9990ccb04bb4d8",
+      "topic": "Android beta test 0227"
+    },
+    "MASTG:MASTG-TEST-0247": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0247",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0247.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0247.md",
+      "source_blob_sha": "f5b91a76b811f4c10924241f2c58aa4bc51e79ff",
+      "topic": "Android beta test 0247"
+    },
+    "MASTG:MASTG-TEST-0249": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0249",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0249.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0249.md",
+      "source_blob_sha": "892483286dcfd6ebdbf72241034cfe6b9f396240",
+      "topic": "Android beta test 0249"
+    },
+    "MASTG:MASTG-TEST-0263": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0263",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0263.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0263.md",
+      "source_blob_sha": "8a632079bb4e60bbfede7d902d9a45ad565731dd",
+      "topic": "Android beta test 0263"
+    },
+    "MASTG:MASTG-TEST-0264": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0264",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0264.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0264.md",
+      "source_blob_sha": "36dd2f4307e391aed22c1f05254b39732c0e7387",
+      "topic": "Android beta test 0264"
+    },
+    "MASTG:MASTG-TEST-0265": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0265",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0265.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0265.md",
+      "source_blob_sha": "514f6f326daa3b132de6d25572697fe39ffa1de9",
+      "topic": "Android beta test 0265"
+    },
+    "MASTG:MASTG-TEST-0288": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0288",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0288.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0288.md",
+      "source_blob_sha": "4fc81d4f9cb1b7f388a639a72cd3cebbfc78ae55",
+      "topic": "Android beta test 0288"
+    },
+    "MASTG:MASTG-TEST-0324": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0324",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0324.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0324.md",
+      "source_blob_sha": "0e8880b885d6db159dbe7373dbcee2114edf46ba",
+      "topic": "Android beta test 0324"
+    },
+    "MASTG:MASTG-TEST-0325": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0325",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0325.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0325.md",
+      "source_blob_sha": "92216ec41eeb5fbede975311f02b044ceb7f27fd",
+      "topic": "Android beta test 0325"
+    },
+    "MASTG:MASTG-TEST-0341": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0341",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0341.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0341.md",
+      "source_blob_sha": "9ce630f8e4014d4cbeefb076fdc6d34f0f23813e",
+      "topic": "Android beta test 0341"
+    },
+    "MASTG:MASTG-TEST-0351": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0351",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0351.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0351.md",
+      "source_blob_sha": "7f254135a3db9dc6e17e7834e9a799559dd65e04",
+      "topic": "Android beta test 0351"
+    },
+    "MASTG:MASTG-TEST-0352": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0352",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0352.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0352.md",
+      "source_blob_sha": "e9d9f7f62ea4e0079d0bb1e5a1d15641aca797f7",
+      "topic": "Android beta test 0352"
+    },
+    "MASTG:MASTG-TEST-0353": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0353",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0353.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0353.md",
+      "source_blob_sha": "2419dcab71e96e7a40909bb24d0be47d5b6a26b5",
+      "topic": "Android beta test 0353"
+    },
+    "MASTG:MASTG-TEST-0368": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0368",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0368.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0368.md",
+      "source_blob_sha": "7a5482962e6c03bdeb718397b341d05ded1c24de",
+      "topic": "Android beta test 0368"
+    },
+    "MASTG:MASTG-TEST-0369": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0369",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0369.md",
+      "source_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0369.md",
+      "source_blob_sha": "711d8a7d49570d6735754cd8c8c6b49e85523aa3",
+      "topic": "Android beta test 0369"
+    },
+    "MASTG:MASTG-TEST-0200": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0200",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-STORAGE/MASTG-TEST-0200.md",
+      "source_path": "tests-beta/android/MASVS-STORAGE/MASTG-TEST-0200.md",
+      "source_blob_sha": "e3bf8ad5eed9f0347f290e905071fe01b6a80438",
+      "topic": "Android beta test 0200"
+    },
+    "MASTG:MASTG-TEST-0201": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0201",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-STORAGE/MASTG-TEST-0201.md",
+      "source_path": "tests-beta/android/MASVS-STORAGE/MASTG-TEST-0201.md",
+      "source_blob_sha": "ddf2ed8b1d4f1bcfeec2179915e319b201647047",
+      "topic": "Android beta test 0201"
+    },
+    "MASTG:MASTG-TEST-0202": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0202",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-STORAGE/MASTG-TEST-0202.md",
+      "source_path": "tests-beta/android/MASVS-STORAGE/MASTG-TEST-0202.md",
+      "source_blob_sha": "2367341145eb525c62c6ea8bf02d7e5fc6eada59",
+      "topic": "Android beta test 0202"
+    },
+    "MASTG:MASTG-TEST-0216": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0216",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-STORAGE/MASTG-TEST-0216.md",
+      "source_path": "tests-beta/android/MASVS-STORAGE/MASTG-TEST-0216.md",
+      "source_blob_sha": "9ec37b1764b1490c002269bf1160770bcb40981c",
+      "topic": "Android beta test 0216"
+    },
+    "MASTG:MASTG-TEST-0262": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0262",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-STORAGE/MASTG-TEST-0262.md",
+      "source_path": "tests-beta/android/MASVS-STORAGE/MASTG-TEST-0262.md",
+      "source_blob_sha": "50d8a4213f9efdaaadc6ea5e1da723f02de126c9",
+      "topic": "Android beta test 0262"
+    },
+    "MASTG:MASTG-TEST-0287": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0287",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-STORAGE/MASTG-TEST-0287.md",
+      "source_path": "tests-beta/android/MASVS-STORAGE/MASTG-TEST-0287.md",
+      "source_blob_sha": "a3078e55c20bcc3ff7a98fd306e4ee2acfc9a85f",
+      "topic": "Android beta test 0287"
+    },
+    "MASTG:MASTG-TEST-0304": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0304",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-STORAGE/MASTG-TEST-0304.md",
+      "source_path": "tests-beta/android/MASVS-STORAGE/MASTG-TEST-0304.md",
+      "source_blob_sha": "d813cc82371b0af85acb42b35d6fbaa61254eaa6",
+      "topic": "Android beta test 0304"
+    },
+    "MASTG:MASTG-TEST-0305": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0305",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-STORAGE/MASTG-TEST-0305.md",
+      "source_path": "tests-beta/android/MASVS-STORAGE/MASTG-TEST-0305.md",
+      "source_blob_sha": "27216f0ee1097a0687a8fb08b72ab05c38ea5cdd",
+      "topic": "Android beta test 0305"
+    },
+    "MASTG:MASTG-TEST-0306": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0306",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/android/MASVS-STORAGE/MASTG-TEST-0306.md",
+      "source_path": "tests-beta/android/MASVS-STORAGE/MASTG-TEST-0306.md",
+      "source_blob_sha": "fe554fd1a444008af1fe7c9d161e1704e62ae3f0",
+      "topic": "Android beta test 0306"
+    },
+    "MASTG:MASTG-TEST-0266": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0266",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-AUTH/MASTG-TEST-0266.md",
+      "source_path": "tests-beta/ios/MASVS-AUTH/MASTG-TEST-0266.md",
+      "source_blob_sha": "823249cf7ebc1f24c71004ab20c3b2a7a43af427",
+      "topic": "iOS beta test 0266"
+    },
+    "MASTG:MASTG-TEST-0267": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0267",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-AUTH/MASTG-TEST-0267.md",
+      "source_path": "tests-beta/ios/MASVS-AUTH/MASTG-TEST-0267.md",
+      "source_blob_sha": "8a0bdc4d158054b3e4ddec9e948866eac70c806c",
+      "topic": "iOS beta test 0267"
+    },
+    "MASTG:MASTG-TEST-0268": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0268",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-AUTH/MASTG-TEST-0268.md",
+      "source_path": "tests-beta/ios/MASVS-AUTH/MASTG-TEST-0268.md",
+      "source_blob_sha": "658c2d9b4a063892eb03650b5edda98a7f00e5f2",
+      "topic": "iOS beta test 0268"
+    },
+    "MASTG:MASTG-TEST-0269": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0269",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-AUTH/MASTG-TEST-0269.md",
+      "source_path": "tests-beta/ios/MASVS-AUTH/MASTG-TEST-0269.md",
+      "source_blob_sha": "f27f38621e03852af52c801b442d6d6c5adf72a7",
+      "topic": "iOS beta test 0269"
+    },
+    "MASTG:MASTG-TEST-0270": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0270",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-AUTH/MASTG-TEST-0270.md",
+      "source_path": "tests-beta/ios/MASVS-AUTH/MASTG-TEST-0270.md",
+      "source_blob_sha": "6c4f04deb1cae924cd63d8c57c5e71dab577cd2f",
+      "topic": "iOS beta test 0270"
+    },
+    "MASTG:MASTG-TEST-0271": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0271",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-AUTH/MASTG-TEST-0271.md",
+      "source_path": "tests-beta/ios/MASVS-AUTH/MASTG-TEST-0271.md",
+      "source_blob_sha": "c0044fbca8512c7d57131cf804e5557830e52a2d",
+      "topic": "iOS beta test 0271"
+    },
+    "MASTG:MASTG-TEST-0228": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0228",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CODE/MASTG-TEST-0228.md",
+      "source_path": "tests-beta/ios/MASVS-CODE/MASTG-TEST-0228.md",
+      "source_blob_sha": "21837108e4c0f6659981e50eff224dc670dbf25a",
+      "topic": "iOS beta test 0228"
+    },
+    "MASTG:MASTG-TEST-0229": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0229",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CODE/MASTG-TEST-0229.md",
+      "source_path": "tests-beta/ios/MASVS-CODE/MASTG-TEST-0229.md",
+      "source_blob_sha": "89fa4d1049588d52d21900be0a2722630c534c58",
+      "topic": "iOS beta test 0229"
+    },
+    "MASTG:MASTG-TEST-0230": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0230",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CODE/MASTG-TEST-0230.md",
+      "source_path": "tests-beta/ios/MASVS-CODE/MASTG-TEST-0230.md",
+      "source_blob_sha": "dd19d25c7cf5d189f0ead00a3eadc1c31278745c",
+      "topic": "iOS beta test 0230"
+    },
+    "MASTG:MASTG-TEST-0273": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0273",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CODE/MASTG-TEST-0273.md",
+      "source_path": "tests-beta/ios/MASVS-CODE/MASTG-TEST-0273.md",
+      "source_blob_sha": "f2b350755c3cba5373d48c5d4abfce0281f76045",
+      "topic": "iOS beta test 0273"
+    },
+    "MASTG:MASTG-TEST-0275": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0275",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CODE/MASTG-TEST-0275.md",
+      "source_path": "tests-beta/ios/MASVS-CODE/MASTG-TEST-0275.md",
+      "source_blob_sha": "177b48b134a340ee8caf9247fce4ae8ac6793598",
+      "topic": "iOS beta test 0275"
+    },
+    "MASTG:MASTG-TEST-0383": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0383",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CODE/MASTG-TEST-0383.md",
+      "source_path": "tests-beta/ios/MASVS-CODE/MASTG-TEST-0383.md",
+      "source_blob_sha": "aed71c73a77f4359838a11aca2a7bf5bec2e1f2e",
+      "topic": "iOS beta test 0383"
+    },
+    "MASTG:MASTG-TEST-0384": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0384",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CODE/MASTG-TEST-0384.md",
+      "source_path": "tests-beta/ios/MASVS-CODE/MASTG-TEST-0384.md",
+      "source_blob_sha": "34a06d04b6e181452a47cbc7ee53f323c79ef117",
+      "topic": "iOS beta test 0384"
+    },
+    "MASTG:MASTG-TEST-0386": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0386",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CODE/MASTG-TEST-0386.md",
+      "source_path": "tests-beta/ios/MASVS-CODE/MASTG-TEST-0386.md",
+      "source_blob_sha": "6c1cc60d255c8e7fcd82c0eb182a6f98b78076a1",
+      "topic": "iOS beta test 0386"
+    },
+    "MASTG:MASTG-TEST-0209": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0209",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0209.md",
+      "source_path": "tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0209.md",
+      "source_blob_sha": "7d103732be7b5b92797ab00c1f8d273787a9b72b",
+      "topic": "iOS beta test 0209"
+    },
+    "MASTG:MASTG-TEST-0210": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0210",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0210.md",
+      "source_path": "tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0210.md",
+      "source_blob_sha": "c6adf53f6f917329163d4bfe5767e5a6837b6bf9",
+      "topic": "iOS beta test 0210"
+    },
+    "MASTG:MASTG-TEST-0211": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0211",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0211.md",
+      "source_path": "tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0211.md",
+      "source_blob_sha": "a6908b9c12a36b734f6a8b7414f53c1fd62730f4",
+      "topic": "iOS beta test 0211"
+    },
+    "MASTG:MASTG-TEST-0213": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0213",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0213.md",
+      "source_path": "tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0213.md",
+      "source_blob_sha": "12f98f772915b51829089c623d004511baaf5c81",
+      "topic": "iOS beta test 0213"
+    },
+    "MASTG:MASTG-TEST-0214": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0214",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0214.md",
+      "source_path": "tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0214.md",
+      "source_blob_sha": "e081ae458a0e2626ffe700904c8eb288be0d3c08",
+      "topic": "iOS beta test 0214"
+    },
+    "MASTG:MASTG-TEST-0311": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0311",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0311.md",
+      "source_path": "tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0311.md",
+      "source_blob_sha": "6c83c86e2eb669e2d864bd14cb03e4b8d768957a",
+      "topic": "iOS beta test 0311"
+    },
+    "MASTG:MASTG-TEST-0317": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0317",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0317.md",
+      "source_path": "tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0317.md",
+      "source_blob_sha": "3dea380540915b3d055acf8c7c07fffb2209b86d",
+      "topic": "iOS beta test 0317"
+    },
+    "MASTG:MASTG-TEST-0349": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0349",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0349.md",
+      "source_path": "tests-beta/ios/MASVS-CRYPTO/MASTG-TEST-0349.md",
+      "source_blob_sha": "7b40549e1f3ffe63f4c6ed88ceb393170c9b25be",
+      "topic": "iOS beta test 0349"
+    },
+    "MASTG:MASTG-TEST-0321": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0321",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0321.md",
+      "source_path": "tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0321.md",
+      "source_blob_sha": "673cf71f4d6222a7e512e6dda0ce0f3b510564c8",
+      "topic": "iOS beta test 0321"
+    },
+    "MASTG:MASTG-TEST-0322": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0322",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0322.md",
+      "source_path": "tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0322.md",
+      "source_blob_sha": "79feb89b4bbcede76044aa5fd5641680621487b9",
+      "topic": "iOS beta test 0322"
+    },
+    "MASTG:MASTG-TEST-0323": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0323",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0323.md",
+      "source_path": "tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0323.md",
+      "source_blob_sha": "142dca24f68ce3d722aab8088e5b03bc491577c2",
+      "topic": "iOS beta test 0323"
+    },
+    "MASTG:MASTG-TEST-0342": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0342",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0342.md",
+      "source_path": "tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0342.md",
+      "source_blob_sha": "0d47bb2013d23227ca449a5e313a1269c840247d",
+      "topic": "iOS beta test 0342"
+    },
+    "MASTG:MASTG-TEST-0343": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0343",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0343.md",
+      "source_path": "tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0343.md",
+      "source_blob_sha": "9e0fd409b8dfc5e522826fe4c062b066252cf2b9",
+      "topic": "iOS beta test 0343"
+    },
+    "MASTG:MASTG-TEST-0344": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0344",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0344.md",
+      "source_path": "tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0344.md",
+      "source_blob_sha": "d9a0262c5d9cd38ec3cd3f5222c75470f1e295d7",
+      "topic": "iOS beta test 0344"
+    },
+    "MASTG:MASTG-TEST-0345": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0345",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0345.md",
+      "source_path": "tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0345.md",
+      "source_blob_sha": "8ea26d3252286f2150084a56a05628af18db9cf9",
+      "topic": "iOS beta test 0345"
+    },
+    "MASTG:MASTG-TEST-0348": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0348",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0348.md",
+      "source_path": "tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0348.md",
+      "source_blob_sha": "89a01bded3fe3953aa7f4307ef57e972c675eea0",
+      "topic": "iOS beta test 0348"
+    },
+    "MASTG:MASTG-TEST-0385": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0385",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0385.md",
+      "source_path": "tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0385.md",
+      "source_blob_sha": "9f338188980a2b78351b8faba9d757cfaaa1497b",
+      "topic": "iOS beta test 0385"
+    },
+    "MASTG:MASTG-TEST-0396": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0396",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0396.md",
+      "source_path": "tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0396.md",
+      "source_blob_sha": "89b1fa72a082126d0078c85b2a161ad21d321637",
+      "topic": "iOS beta test 0396"
+    },
+    "MASTG:MASTG-TEST-0397": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0397",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0397.md",
+      "source_path": "tests-beta/ios/MASVS-NETWORK/MASTG-TEST-0397.md",
+      "source_blob_sha": "1f866ca96e8078023af21234d153a670d76d3db3",
+      "topic": "iOS beta test 0397"
+    },
+    "MASTG:MASTG-TEST-0276": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0276",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0276.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0276.md",
+      "source_blob_sha": "edb321c50fa9b7f6ebc8a0845b0c54102875fe08",
+      "topic": "iOS beta test 0276"
+    },
+    "MASTG:MASTG-TEST-0277": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0277",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0277.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0277.md",
+      "source_blob_sha": "b2942275362e3faa2a4f2b9ad5233399e9042c08",
+      "topic": "iOS beta test 0277"
+    },
+    "MASTG:MASTG-TEST-0278": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0278",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0278.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0278.md",
+      "source_blob_sha": "a4d718981c158c4c8ce3946d0c9290204d3808de",
+      "topic": "iOS beta test 0278"
+    },
+    "MASTG:MASTG-TEST-0279": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0279",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0279.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0279.md",
+      "source_blob_sha": "77a5e88477c50d241a21ff64cb199b534a031e40",
+      "topic": "iOS beta test 0279"
+    },
+    "MASTG:MASTG-TEST-0280": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0280",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0280.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0280.md",
+      "source_blob_sha": "9fbfeaead11d99919358c527c125f90cedadcfab",
+      "topic": "iOS beta test 0280"
+    },
+    "MASTG:MASTG-TEST-0290": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0290",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0290.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0290.md",
+      "source_blob_sha": "ed13255d265ace5cafae10abb1c0767c5672ce65",
+      "topic": "iOS beta test 0290"
+    },
+    "MASTG:MASTG-TEST-0331": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0331",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0331.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0331.md",
+      "source_blob_sha": "bcf2e5fa4997cc5e962850036237e915eef355a9",
+      "topic": "iOS beta test 0331"
+    },
+    "MASTG:MASTG-TEST-0332": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0332",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0332.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0332.md",
+      "source_blob_sha": "0e14c3d3247eb445697121b2b14f56b89d9eccfe",
+      "topic": "iOS beta test 0332"
+    },
+    "MASTG:MASTG-TEST-0333": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0333",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0333.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0333.md",
+      "source_blob_sha": "066a1cb41c2ef96309081d60bda53e07975edd69",
+      "topic": "iOS beta test 0333"
+    },
+    "MASTG:MASTG-TEST-0335": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0335",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0335.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0335.md",
+      "source_blob_sha": "745075ca3b16d6a819d0132dd6ab1186ad7e3809",
+      "topic": "iOS beta test 0335"
+    },
+    "MASTG:MASTG-TEST-0336": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0336",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0336.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0336.md",
+      "source_blob_sha": "bf760fe6f1a6d547e15e75263f66f867298df7c6",
+      "topic": "iOS beta test 0336"
+    },
+    "MASTG:MASTG-TEST-0346": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0346",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0346.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0346.md",
+      "source_blob_sha": "c0a021114a3aa2d04609c0bbea0e9166c93c7e70",
+      "topic": "iOS beta test 0346"
+    },
+    "MASTG:MASTG-TEST-0347": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0347",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0347.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0347.md",
+      "source_blob_sha": "6f73599fbf33e96100ab378af6bd50c01dd895a1",
+      "topic": "iOS beta test 0347"
+    },
+    "MASTG:MASTG-TEST-0370": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0370",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0370.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0370.md",
+      "source_blob_sha": "e2a4775898218d6e9737ac8209243e5cc001f70e",
+      "topic": "iOS beta test 0370"
+    },
+    "MASTG:MASTG-TEST-0371": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0371",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0371.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0371.md",
+      "source_blob_sha": "5b53a11aecfd1740410f0c6a30137706d50157a1",
+      "topic": "iOS beta test 0371"
+    },
+    "MASTG:MASTG-TEST-0376": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0376",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0376.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0376.md",
+      "source_blob_sha": "877e55f2c017cdb67242bf57674c22bc658b9f9f",
+      "topic": "iOS beta test 0376"
+    },
+    "MASTG:MASTG-TEST-0377": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0377",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0377.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0377.md",
+      "source_blob_sha": "93d7a4c2a0199f11089175b6c184021bc48db11c",
+      "topic": "iOS beta test 0377"
+    },
+    "MASTG:MASTG-TEST-0378": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0378",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0378.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0378.md",
+      "source_blob_sha": "dbb9dbbfea25aa173ea003e4ff3c1ffc28826fec",
+      "topic": "iOS beta test 0378"
+    },
+    "MASTG:MASTG-TEST-0379": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0379",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0379.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0379.md",
+      "source_blob_sha": "7bdfc4dc79d7d6ec9be2ea743d916c6051efc1fd",
+      "topic": "iOS beta test 0379"
+    },
+    "MASTG:MASTG-TEST-0380": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0380",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0380.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0380.md",
+      "source_blob_sha": "28a8850605db39fdfd68bc89f8142b5f27333f32",
+      "topic": "iOS beta test 0380"
+    },
+    "MASTG:MASTG-TEST-0389": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0389",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0389.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0389.md",
+      "source_blob_sha": "1dcc13e4e7e66e9d5ef5c54b9cd68fc139b1cfb4",
+      "topic": "iOS beta test 0389"
+    },
+    "MASTG:MASTG-TEST-0390": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0390",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0390.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0390.md",
+      "source_blob_sha": "3eba211c97237a099583cef40d67b327d2e07359",
+      "topic": "iOS beta test 0390"
+    },
+    "MASTG:MASTG-TEST-0395": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0395",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0395.md",
+      "source_path": "tests-beta/ios/MASVS-PLATFORM/MASTG-TEST-0395.md",
+      "source_blob_sha": "310b4031656541ea24c28ca0996207828354f94f",
+      "topic": "iOS beta test 0395"
+    },
+    "MASTG:MASTG-TEST-0281": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0281",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PRIVACY/MASTG-TEST-0281.md",
+      "source_path": "tests-beta/ios/MASVS-PRIVACY/MASTG-TEST-0281.md",
+      "source_blob_sha": "8105ee4c6136af788c530e06a537d413c114e6d3",
+      "topic": "iOS beta test 0281"
+    },
+    "MASTG:MASTG-TEST-0360": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0360",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PRIVACY/MASTG-TEST-0360.md",
+      "source_path": "tests-beta/ios/MASVS-PRIVACY/MASTG-TEST-0360.md",
+      "source_blob_sha": "3a22151d2c136240f3d07d31784b0a1ee097670f",
+      "topic": "iOS beta test 0360"
+    },
+    "MASTG:MASTG-TEST-0361": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0361",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PRIVACY/MASTG-TEST-0361.md",
+      "source_path": "tests-beta/ios/MASVS-PRIVACY/MASTG-TEST-0361.md",
+      "source_blob_sha": "3412285141f022dd7dbb3102f05576b00bafe9f6",
+      "topic": "iOS beta test 0361"
+    },
+    "MASTG:MASTG-TEST-0362": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0362",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PRIVACY/MASTG-TEST-0362.md",
+      "source_path": "tests-beta/ios/MASVS-PRIVACY/MASTG-TEST-0362.md",
+      "source_blob_sha": "3be8d381f01df82ca0f4b6b2f67d14af4a3e43dc",
+      "topic": "iOS beta test 0362"
+    },
+    "MASTG:MASTG-TEST-0363": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0363",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-PRIVACY/MASTG-TEST-0363.md",
+      "source_path": "tests-beta/ios/MASVS-PRIVACY/MASTG-TEST-0363.md",
+      "source_blob_sha": "b3ca6126b7dfda91ba21991359092989681f659e",
+      "topic": "iOS beta test 0363"
+    },
+    "MASTG:MASTG-TEST-0219": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0219",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0219.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0219.md",
+      "source_blob_sha": "1142553e3001857508d52fccd9f289d46e651a42",
+      "topic": "iOS beta test 0219"
+    },
+    "MASTG:MASTG-TEST-0220": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0220",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0220.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0220.md",
+      "source_blob_sha": "6d94bed22c18afc96fb3aee160f62efd8331bac8",
+      "topic": "iOS beta test 0220"
+    },
+    "MASTG:MASTG-TEST-0240": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0240",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0240.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0240.md",
+      "source_blob_sha": "eb535baa24f901637fe98f1cad235a3a08cb096d",
+      "topic": "iOS beta test 0240"
+    },
+    "MASTG:MASTG-TEST-0241": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0241",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0241.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0241.md",
+      "source_blob_sha": "3a5ca4f3f187f1f663bb297d46f6a0ad060171f5",
+      "topic": "iOS beta test 0241"
+    },
+    "MASTG:MASTG-TEST-0246": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0246",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0246.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0246.md",
+      "source_blob_sha": "b059dbd53b526926ecd6b11b5b115590860e8a45",
+      "topic": "iOS beta test 0246"
+    },
+    "MASTG:MASTG-TEST-0248": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0248",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0248.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0248.md",
+      "source_blob_sha": "80a76b92751bc34a1ab9ecf9e7c150c58205d897",
+      "topic": "iOS beta test 0248"
+    },
+    "MASTG:MASTG-TEST-0261": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0261",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0261.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0261.md",
+      "source_blob_sha": "6c3edc24bb54a615c22a499b8a6c887c3c6ff376",
+      "topic": "iOS beta test 0261"
+    },
+    "MASTG:MASTG-TEST-0354": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0354",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0354.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0354.md",
+      "source_blob_sha": "3feb7e1ef1fbde5d984b8e6eea92fcc453fc667e",
+      "topic": "iOS beta test 0354"
+    },
+    "MASTG:MASTG-TEST-0358": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0358",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0358.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0358.md",
+      "source_blob_sha": "72012de7c432284d9108e16499b9066595a741a7",
+      "topic": "iOS beta test 0358"
+    },
+    "MASTG:MASTG-TEST-0359": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0359",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0359.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0359.md",
+      "source_blob_sha": "2796191c979722a18368ba7deebc2ccdf613ae8b",
+      "topic": "iOS beta test 0359"
+    },
+    "MASTG:MASTG-TEST-0367": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0367",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0367.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0367.md",
+      "source_blob_sha": "38d8a7c6dce99b0338f89a8fa035e5e1de6009da",
+      "topic": "iOS beta test 0367"
+    },
+    "MASTG:MASTG-TEST-0387": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0387",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0387.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0387.md",
+      "source_blob_sha": "0d082b289dfacfc0a9f9928ff74ac464cc33b59a",
+      "topic": "iOS beta test 0387"
+    },
+    "MASTG:MASTG-TEST-0391": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0391",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0391.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0391.md",
+      "source_blob_sha": "e0d7efd072ab64f04475d523f052b4e7b5da92b9",
+      "topic": "iOS beta test 0391"
+    },
+    "MASTG:MASTG-TEST-0401": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0401",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0401.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0401.md",
+      "source_blob_sha": "722b99746fa027f38409f80680cb2b143682bad0",
+      "topic": "iOS beta test 0401"
+    },
+    "MASTG:MASTG-TEST-0402": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0402",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0402.md",
+      "source_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0402.md",
+      "source_blob_sha": "a214c3f610f9a4ec7c5c8b7275b9ced251d23db9",
+      "topic": "iOS beta test 0402"
+    },
+    "MASTG:MASTG-TEST-0215": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0215",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0215.md",
+      "source_path": "tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0215.md",
+      "source_blob_sha": "4e0213cfd7e68279f66021846096878064d792dd",
+      "topic": "iOS beta test 0215"
+    },
+    "MASTG:MASTG-TEST-0296": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0296",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0296.md",
+      "source_path": "tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0296.md",
+      "source_blob_sha": "01b5ec27abb0688083bd35c603298fd321006d13",
+      "topic": "iOS beta test 0296"
+    },
+    "MASTG:MASTG-TEST-0297": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0297",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0297.md",
+      "source_path": "tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0297.md",
+      "source_blob_sha": "e583a714f62027f2d86c92e4608247c6b5538f4c",
+      "topic": "iOS beta test 0297"
+    },
+    "MASTG:MASTG-TEST-0298": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0298",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0298.md",
+      "source_path": "tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0298.md",
+      "source_blob_sha": "834e09c0e8f8b50c6b47cb0c6ec690844e2030f9",
+      "topic": "iOS beta test 0298"
+    },
+    "MASTG:MASTG-TEST-0299": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0299",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0299.md",
+      "source_path": "tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0299.md",
+      "source_blob_sha": "ad604d931192ca500ef3dfcf97d6dad6d1dad16a",
+      "topic": "iOS beta test 0299"
+    },
+    "MASTG:MASTG-TEST-0300": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0300",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0300.md",
+      "source_path": "tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0300.md",
+      "source_blob_sha": "71003b6e71791f566910f5400f6d1e86b7025742",
+      "topic": "iOS beta test 0300"
+    },
+    "MASTG:MASTG-TEST-0301": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0301",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0301.md",
+      "source_path": "tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0301.md",
+      "source_blob_sha": "3f4dd31dae5c92623cf1810a82974e3dbed8ef48",
+      "topic": "iOS beta test 0301"
+    },
+    "MASTG:MASTG-TEST-0302": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0302",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0302.md",
+      "source_path": "tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0302.md",
+      "source_blob_sha": "c604f89f99590f79afe8d2c80417015095a3297c",
+      "topic": "iOS beta test 0302"
+    },
+    "MASTG:MASTG-TEST-0303": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0303",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0303.md",
+      "source_path": "tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0303.md",
+      "source_blob_sha": "1631d12d955362637841c4600493f25f153258a9",
+      "topic": "iOS beta test 0303"
+    },
+    "MASTG:MASTG-TEST-0313": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0313",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0313.md",
+      "source_path": "tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0313.md",
+      "source_blob_sha": "e6bca86576a79fc6b43dc6ce97c6e67dac1f22cf",
+      "topic": "iOS beta test 0313"
+    },
+    "MASTG:MASTG-TEST-0314": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0314",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0314.md",
+      "source_path": "tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0314.md",
+      "source_blob_sha": "c69145cabd1eec175063f9fe7f22ac135fb93cd6",
+      "topic": "iOS beta test 0314"
+    },
+    "MASTG:MASTG-TEST-0388": {
+      "standard": "MASTG",
+      "id": "MASTG-TEST-0388",
+      "version": "2.0.0",
+      "source_url": "https://github.com/OWASP/mastg/blob/990472dbcffe126f5556045d60270c4ffdfdde72/tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0388.md",
+      "source_path": "tests-beta/ios/MASVS-STORAGE/MASTG-TEST-0388.md",
+      "source_blob_sha": "bafd31284809cb9ae6c72a4d9f9b0bb6d7873991",
+      "topic": "iOS beta test 0388"
     }
   },
   "controls": [
@@ -4182,6 +5820,132 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Cleartext storage of secrets overlaps secure storage policy.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0200",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this Android MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0201",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this Android MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0202",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this Android MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0216",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this Android MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0262",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this Android MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0287",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this Android MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0304",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this Android MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0305",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this Android MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0306",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this Android MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0215",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this iOS MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0296",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this iOS MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0297",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this iOS MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0298",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this iOS MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0299",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this iOS MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0300",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this iOS MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0301",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this iOS MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0302",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this iOS MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0303",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this iOS MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0313",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this iOS MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0314",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this iOS MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0388",
+          "relationship": "RELATED_TEST",
+          "rationale": "Secure storage for keys and tokens partially covers this iOS MASVS-STORAGE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4255,6 +6019,126 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Review verification of endpoint identity separately from chain validation.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0236",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this Android MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0243",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this Android MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0244",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this Android MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0282",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this Android MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0283",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this Android MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0284",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this Android MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0285",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this Android MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0286",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this Android MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0295",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this Android MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0321",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this iOS MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0322",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this iOS MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0323",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this iOS MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0342",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this iOS MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0343",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this iOS MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0344",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this iOS MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0345",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this iOS MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0348",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this iOS MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0385",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this iOS MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0396",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this iOS MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0397",
+          "relationship": "RELATED_TEST",
+          "rationale": "TLS and platform network-security policy partially covers this iOS MASVS-NETWORK test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4305,6 +6189,258 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Relate exported-component authorization and validated intent data to this weakness.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0258",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0289",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0291",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0292",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0293",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0294",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0316",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0320",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0334",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0340",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0355",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0356",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0357",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0364",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0365",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0366",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0381",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0393",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0394",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this Android MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0276",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0277",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0278",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0279",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0280",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0290",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0331",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0332",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0333",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0335",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0336",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0346",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0347",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0370",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0371",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0376",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0377",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0378",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0379",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0380",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0389",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0390",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0395",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exported-component, deep-link, WebView, and UI-protection controls partially cover this iOS MASVS-PLATFORM test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4429,6 +6565,126 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Native bridge input validation addresses one mobile input boundary; UI, files, IPC and network paths remain separate.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0204",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this Android MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0205",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this Android MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0208",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this Android MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0212",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this Android MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0221",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this Android MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0232",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this Android MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0307",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this Android MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0308",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this Android MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0309",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this Android MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0310",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this Android MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0312",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this Android MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0350",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this Android MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0209",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this iOS MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0210",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this iOS MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0211",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this iOS MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0213",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this iOS MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0214",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this iOS MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0311",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this iOS MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0317",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this iOS MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0349",
+          "relationship": "RELATED_TEST",
+          "rationale": "Native crypto boundary and approved primitive rules partially cover this iOS MASVS-CRYPTO test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4454,6 +6710,72 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Hardcoded cryptographic keys conflict with generated non-exportable key handling.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0326",
+          "relationship": "RELATED_TEST",
+          "rationale": "Hardware-backed keystore and local-auth binding partially covers this Android MASVS-AUTH test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0327",
+          "relationship": "RELATED_TEST",
+          "rationale": "Hardware-backed keystore and local-auth binding partially covers this Android MASVS-AUTH test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0328",
+          "relationship": "RELATED_TEST",
+          "rationale": "Hardware-backed keystore and local-auth binding partially covers this Android MASVS-AUTH test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0329",
+          "relationship": "RELATED_TEST",
+          "rationale": "Hardware-backed keystore and local-auth binding partially covers this Android MASVS-AUTH test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0330",
+          "relationship": "RELATED_TEST",
+          "rationale": "Hardware-backed keystore and local-auth binding partially covers this Android MASVS-AUTH test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0266",
+          "relationship": "RELATED_TEST",
+          "rationale": "Hardware-backed keystore and local-auth binding partially covers this iOS MASVS-AUTH test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0267",
+          "relationship": "RELATED_TEST",
+          "rationale": "Hardware-backed keystore and local-auth binding partially covers this iOS MASVS-AUTH test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0268",
+          "relationship": "RELATED_TEST",
+          "rationale": "Hardware-backed keystore and local-auth binding partially covers this iOS MASVS-AUTH test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0269",
+          "relationship": "RELATED_TEST",
+          "rationale": "Hardware-backed keystore and local-auth binding partially covers this iOS MASVS-AUTH test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0270",
+          "relationship": "RELATED_TEST",
+          "rationale": "Hardware-backed keystore and local-auth binding partially covers this iOS MASVS-AUTH test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0271",
+          "relationship": "RELATED_TEST",
+          "rationale": "Hardware-backed keystore and local-auth binding partially covers this iOS MASVS-AUTH test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4503,6 +6825,342 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Sensitive mobile logs overlap release log hygiene.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0222",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0223",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0245",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0272",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0274",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0337",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0339",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0372",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0374",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0375",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0382",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0392",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0398",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0399",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0400",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this Android MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0224",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0225",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0226",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0227",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0247",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0249",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0263",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0264",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0265",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0288",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0324",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0325",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0341",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0351",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0352",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0353",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0368",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0369",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this Android MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0228",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this iOS MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0229",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this iOS MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0230",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this iOS MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0273",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this iOS MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0275",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this iOS MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0383",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this iOS MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0384",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this iOS MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0386",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening, dependency hygiene, and static checks partially cover this iOS MASVS-CODE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0219",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0220",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0240",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0241",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0246",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0248",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0261",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0354",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0358",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0359",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0367",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0387",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0391",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0401",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0402",
+          "relationship": "RELATED_TEST",
+          "rationale": "Release hardening and anti-tamper signals partially cover this iOS MASVS-RESILIENCE test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4573,6 +7231,78 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Permission minimization and SDK tracking review address data minimization; consent and third-party enforcement remain separate.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0206",
+          "relationship": "RELATED_TEST",
+          "rationale": "Permission and SDK-tracking minimization partially covers this Android MASVS-PRIVACY test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0254",
+          "relationship": "RELATED_TEST",
+          "rationale": "Permission and SDK-tracking minimization partially covers this Android MASVS-PRIVACY test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0255",
+          "relationship": "RELATED_TEST",
+          "rationale": "Permission and SDK-tracking minimization partially covers this Android MASVS-PRIVACY test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0256",
+          "relationship": "RELATED_TEST",
+          "rationale": "Permission and SDK-tracking minimization partially covers this Android MASVS-PRIVACY test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0257",
+          "relationship": "RELATED_TEST",
+          "rationale": "Permission and SDK-tracking minimization partially covers this Android MASVS-PRIVACY test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0318",
+          "relationship": "RELATED_TEST",
+          "rationale": "Permission and SDK-tracking minimization partially covers this Android MASVS-PRIVACY test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0319",
+          "relationship": "RELATED_TEST",
+          "rationale": "Permission and SDK-tracking minimization partially covers this Android MASVS-PRIVACY test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0281",
+          "relationship": "RELATED_TEST",
+          "rationale": "Permission and SDK-tracking minimization partially covers this iOS MASVS-PRIVACY test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0360",
+          "relationship": "RELATED_TEST",
+          "rationale": "Permission and SDK-tracking minimization partially covers this iOS MASVS-PRIVACY test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0361",
+          "relationship": "RELATED_TEST",
+          "rationale": "Permission and SDK-tracking minimization partially covers this iOS MASVS-PRIVACY test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0362",
+          "relationship": "RELATED_TEST",
+          "rationale": "Permission and SDK-tracking minimization partially covers this iOS MASVS-PRIVACY test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASTG:MASTG-TEST-0363",
+          "relationship": "RELATED_TEST",
+          "rationale": "Permission and SDK-tracking minimization partially covers this iOS MASVS-PRIVACY test procedure.",
+          "applicability": "ANDROID_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,

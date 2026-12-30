@@ -1,0 +1,58 @@
+rules:
+  - id: security-guardian.android-webview-js-enabled
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "WebView enables JavaScript; verify origin allowlists and bridge exposure (MASVS-PLATFORM-2 / MASTG)."
+    pattern: $SETTINGS.setJavaScriptEnabled(true)
+
+  - id: security-guardian.android-webview-file-access
+    languages: [java, kotlin]
+    severity: ERROR
+    message: "WebView enables file URL access; verify untrusted content cannot read local files (MASVS-PLATFORM-2 / MASTG)."
+    pattern-either:
+      - pattern: $SETTINGS.setAllowFileAccessFromFileURLs(true)
+      - pattern: $SETTINGS.setAllowUniversalAccessFromFileURLs(true)
+
+  - id: security-guardian.android-world-readable-prefs
+    languages: [java, kotlin]
+    severity: ERROR
+    message: "Deprecated world-readable/writable SharedPreferences mode exposes app data (MASVS-STORAGE-1 / MASTG)."
+    pattern-either:
+      - pattern: $CTX.getSharedPreferences($NAME, Context.MODE_WORLD_READABLE)
+      - pattern: $CTX.getSharedPreferences($NAME, Context.MODE_WORLD_WRITEABLE)
+
+  - id: security-guardian.ios-ats-allows-arbitrary-loads
+    languages: [generic]
+    severity: ERROR
+    message: "iOS ATS NSAllowsArbitraryLoads enabled; restrict to explicit TLS exceptions if justified (MASVS-NETWORK-1 / MASTG)."
+    pattern: |
+      <key>NSAllowsArbitraryLoads</key>
+      <true/>
+
+  - id: security-guardian.node-weak-hash-md5-sha1
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Weak hash algorithm (MD5/SHA-1) detected; use SHA-256+ or Argon2id/scrypt for passwords (ASVS 11.4.1)."
+    pattern-either:
+      - pattern: crypto.createHash("md5")
+      - pattern: crypto.createHash('md5')
+      - pattern: crypto.createHash("sha1")
+      - pattern: crypto.createHash('sha1')
+
+  - id: security-guardian.node-math-random-crypto
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Math.random() is not cryptographically secure; verify it is not used for tokens, nonces, or OTPs (ASVS 11.5.1)."
+    pattern: Math.random()
+
+  - id: security-guardian.node-ecb-cipher-mode
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Insecure ECB cipher mode detected; use AEAD such as aes-256-gcm (ASVS 11.3.1 / 11.3.2)."
+    pattern-regex: 'createCipheriv\([^,]+[''"]aes-(128|192|256)-ecb[''"]'
+
+  - id: security-guardian.dart-insecure-random
+    languages: [dart]
+    severity: WARNING
+    message: "Use Random.secure() instead of Random() for security-sensitive tokens or nonces (MASVS-CRYPTO-1 / MASTG)."
+    pattern: Random()
