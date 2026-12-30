@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "crosswalk_version": 5,
+  "crosswalk_version": 6,
   "catalog_blob_sha": "7d939ce0b3d83250b6eb47adf172e16a98f5f1f2",
   "review_status": "AUTHOR_REVIEWED_NOT_INDEPENDENTLY_APPROVED",
   "sources": {
@@ -2418,6 +2418,411 @@
       "source_path": null,
       "source_blob_sha": null,
       "topic": "Improper Session Invalidation"
+    },
+    "ASVS:2.1.2": {
+      "standard": "ASVS",
+      "id": "2.1.2",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 2.1.2"
+    },
+    "ASVS:2.3.5": {
+      "standard": "ASVS",
+      "id": "2.3.5",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 2.3.5"
+    },
+    "ASVS:4.1.1": {
+      "standard": "ASVS",
+      "id": "4.1.1",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 4.1.1"
+    },
+    "ASVS:4.1.2": {
+      "standard": "ASVS",
+      "id": "4.1.2",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 4.1.2"
+    },
+    "ASVS:4.1.4": {
+      "standard": "ASVS",
+      "id": "4.1.4",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 4.1.4"
+    },
+    "ASVS:4.2.5": {
+      "standard": "ASVS",
+      "id": "4.2.5",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 4.2.5"
+    },
+    "ASVS:4.4.4": {
+      "standard": "ASVS",
+      "id": "4.4.4",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 4.4.4"
+    },
+    "ASVS:5.2.5": {
+      "standard": "ASVS",
+      "id": "5.2.5",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 5.2.5"
+    },
+    "ASVS:5.2.6": {
+      "standard": "ASVS",
+      "id": "5.2.6",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 5.2.6"
+    },
+    "ASVS:5.4.2": {
+      "standard": "ASVS",
+      "id": "5.4.2",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 5.4.2"
+    },
+    "ASVS:7.1.3": {
+      "standard": "ASVS",
+      "id": "7.1.3",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 7.1.3"
+    },
+    "ASVS:7.2.2": {
+      "standard": "ASVS",
+      "id": "7.2.2",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 7.2.2"
+    },
+    "ASVS:7.2.3": {
+      "standard": "ASVS",
+      "id": "7.2.3",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 7.2.3"
+    },
+    "ASVS:7.2.4": {
+      "standard": "ASVS",
+      "id": "7.2.4",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 7.2.4"
+    },
+    "ASVS:7.4.4": {
+      "standard": "ASVS",
+      "id": "7.4.4",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 7.4.4"
+    },
+    "ASVS:7.6.1": {
+      "standard": "ASVS",
+      "id": "7.6.1",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 7.6.1"
+    },
+    "ASVS:7.6.2": {
+      "standard": "ASVS",
+      "id": "7.6.2",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 7.6.2"
+    },
+    "ASVS:9.2.2": {
+      "standard": "ASVS",
+      "id": "9.2.2",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 9.2.2"
+    },
+    "ASVS:9.2.4": {
+      "standard": "ASVS",
+      "id": "9.2.4",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 9.2.4"
+    },
+    "ASVS:12.1.3": {
+      "standard": "ASVS",
+      "id": "12.1.3",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 12.1.3"
+    },
+    "ASVS:12.1.4": {
+      "standard": "ASVS",
+      "id": "12.1.4",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 12.1.4"
+    },
+    "ASVS:12.3.4": {
+      "standard": "ASVS",
+      "id": "12.3.4",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 12.3.4"
+    },
+    "ASVS:13.1.1": {
+      "standard": "ASVS",
+      "id": "13.1.1",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 13.1.1"
+    },
+    "ASVS:13.1.3": {
+      "standard": "ASVS",
+      "id": "13.1.3",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 13.1.3"
+    },
+    "ASVS:13.1.4": {
+      "standard": "ASVS",
+      "id": "13.1.4",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 13.1.4"
+    },
+    "ASVS:13.2.3": {
+      "standard": "ASVS",
+      "id": "13.2.3",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 13.2.3"
+    },
+    "ASVS:13.4.1": {
+      "standard": "ASVS",
+      "id": "13.4.1",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 13.4.1"
+    },
+    "ASVS:13.4.3": {
+      "standard": "ASVS",
+      "id": "13.4.3",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 13.4.3"
+    },
+    "ASVS:13.4.4": {
+      "standard": "ASVS",
+      "id": "13.4.4",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 13.4.4"
+    },
+    "ASVS:13.4.6": {
+      "standard": "ASVS",
+      "id": "13.4.6",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 13.4.6"
+    },
+    "ASVS:14.2.1": {
+      "standard": "ASVS",
+      "id": "14.2.1",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 14.2.1"
+    },
+    "ASVS:14.2.3": {
+      "standard": "ASVS",
+      "id": "14.2.3",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 14.2.3"
+    },
+    "ASVS:14.2.8": {
+      "standard": "ASVS",
+      "id": "14.2.8",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 14.2.8"
+    },
+    "ASVS:15.1.3": {
+      "standard": "ASVS",
+      "id": "15.1.3",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 15.1.3"
+    },
+    "ASVS:15.1.4": {
+      "standard": "ASVS",
+      "id": "15.1.4",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 15.1.4"
+    },
+    "ASVS:15.1.5": {
+      "standard": "ASVS",
+      "id": "15.1.5",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 15.1.5"
+    },
+    "ASVS:15.2.3": {
+      "standard": "ASVS",
+      "id": "15.2.3",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 15.2.3"
+    },
+    "ASVS:15.3.5": {
+      "standard": "ASVS",
+      "id": "15.3.5",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 15.3.5"
+    },
+    "ASVS:15.3.6": {
+      "standard": "ASVS",
+      "id": "15.3.6",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 15.3.6"
+    },
+    "ASVS:15.3.7": {
+      "standard": "ASVS",
+      "id": "15.3.7",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 15.3.7"
+    },
+    "ASVS:16.1.1": {
+      "standard": "ASVS",
+      "id": "16.1.1",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 16.1.1"
+    },
+    "ASVS:16.2.2": {
+      "standard": "ASVS",
+      "id": "16.2.2",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 16.2.2"
+    },
+    "ASVS:16.2.3": {
+      "standard": "ASVS",
+      "id": "16.2.3",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 16.2.3"
+    },
+    "ASVS:16.2.4": {
+      "standard": "ASVS",
+      "id": "16.2.4",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 16.2.4"
+    },
+    "ASVS:16.3.4": {
+      "standard": "ASVS",
+      "id": "16.3.4",
+      "version": "5.0.0",
+      "source_url": "https://github.com/OWASP/ASVS/blob/180622b1329ee7ed349c9f5ce5e14fa91f42c359/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_path": "5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "source_blob_sha": "16a314527781b79f2e499ac8f1e33eaf76234d22",
+      "topic": "Requirement 16.3.4"
     }
   },
   "controls": [
@@ -2429,9 +2834,16 @@
     },
     {
       "control_id": "GOV-02",
-      "mappings": [],
-      "unmapped_reason": "No sufficiently specific reviewed relationship established in this edition; retain handbook control and manual review.",
-      "status": "UNMAPPED"
+      "mappings": [
+        {
+          "reference": "ASVS:13.1.1",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Asset inventory and attack-surface mapping partially covers documenting external service communication dependencies.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        }
+      ],
+      "unmapped_reason": null,
+      "status": "PARTIAL"
     },
     {
       "control_id": "GOV-03",
@@ -2464,6 +2876,12 @@
           "reference": "ASVS:14.1.2",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Classification and retention support part of the protection policy; other data-handling requirements remain separate.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:14.2.3",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Data classification and minimization covers preventing defined sensitive data from leaking to untrusted third-party trackers.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
@@ -2621,6 +3039,30 @@
           "relationship": "RELATED_TEST",
           "rationale": "Review session cookie attributes against configured policy.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:7.2.2",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Secure web sessions require dynamically generated session tokens rather than static identifiers.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:7.2.3",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Secure web sessions require unique, CSPRNG-generated reference session tokens.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:7.2.4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Secure web sessions include rotating session tokens on authentication and re-authentication while terminating the old token.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:7.6.2",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Session management controls cover requiring explicit user action or consent before creating a new application session.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -2681,6 +3123,12 @@
           "reference": "ASVS:10.3.1",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "JWT audience validation addresses service audience checks; opaque access token introspection requires separate review.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:9.2.2",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "JWT verification controls cover validating token type and intended purpose before accepting claims.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
@@ -2878,6 +3326,12 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Idle and absolute expiry are related; documented justification and assurance-specific policy need separate review.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:7.4.4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Session revocation and logout controls partially address providing visible logout access on authenticated pages.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -2896,6 +3350,12 @@
           "reference": "ASVS:13.2.1",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Internal service identity",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:13.2.3",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Service-to-service identity controls cover eliminating default credentials for service authentication.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
@@ -2951,6 +3411,18 @@
           "reference": "ASVS:10.2.3",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Tight OAuth scopes address least-privilege requests; client-specific scope review required.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:7.1.3",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "OAuth 2.0 / OIDC hardening partially covers documenting and coordinating federated SSO session management systems.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:7.6.1",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "OAuth/OIDC lifecycle controls partially cover RP/IdP session lifetime alignment and re-authentication.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
@@ -3382,6 +3854,12 @@
           "relationship": "RELATED_TEST",
           "rationale": "Review browser origin policy, credentials and allowed origins.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:4.1.4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Strict CORS and preflight handling partially restricts allowed HTTP methods to those explicitly supported by the API.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -3431,6 +3909,18 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Content type and nosniff hardening cover one browser rendering defense, not every embedding context.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:4.1.1",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Security headers at edge and application include setting accurate Content-Type headers matching response payloads.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:13.4.4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "HTTP edge/application hardening covers disabling unnecessary methods such as HTTP TRACE in production.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -3462,6 +3952,12 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Resource consumption; taxonomy association only",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "ASVS:15.1.3",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Layered rate and resource limits partially address identifying and bounding resource-demanding operations.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -3505,6 +4001,12 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Token signature, claims and rotation",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:9.2.4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "JWT verification and key-rotation controls cover audience (aud) restriction checks when signing keys are shared.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -3535,6 +4037,24 @@
           "reference": "ASVS:2.1.1",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Input shape constraints address validation design; formal documentation and format-specific rules need separate evidence.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:2.1.2",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Input validation and output shaping covers combined-field consistency checks; full cross-item documentation remains application-specific.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:15.3.5",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Strict input validation and DTO typing partially addresses explicit type checks and strict equality.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:15.3.7",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Strict input validation partially addresses handling duplicate/ambiguous HTTP parameters.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
@@ -3591,6 +4111,12 @@
           "reference": "WSTG:WSTG-v42-INPV-19",
           "relationship": "RELATED_TEST",
           "rationale": "Check outbound destination restrictions in authorized fetcher tests; no full runtime assessment.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:4.2.5",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "SSRF defense and outbound request validation reduce risk of malformed or injected outbound requests.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
@@ -3677,6 +4203,24 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Relate safe upload filenames and isolated storage to path traversal; other file paths need review.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "ASVS:5.2.5",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Secure file upload and archive processing guards against symlink uploads in compressed archives.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:5.2.6",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Secure file upload processing includes image dimension/pixel limits to prevent pixel-flood resource exhaustion.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:14.2.8",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "File upload processing partially covers stripping sensitive metadata from user-submitted files.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -3714,6 +4258,12 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Relate sanitized error responses to disclosure through error messages.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "ASVS:13.4.6",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Safe error handling and response hardening reduces exposure of detailed backend component versions.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -3750,6 +4300,12 @@
           "reference": "WSTG:WSTG-v42-CLNT-10",
           "relationship": "RELATED_TEST",
           "rationale": "Review handshake identity and origin plus message-level authorization; full protocol testing remains separate.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:4.4.4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "WebSocket authentication controls cover obtaining or validating session tokens via the prior authenticated HTTPS session.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
@@ -4051,6 +4607,12 @@
           "relationship": "RELATED_TEST",
           "rationale": "Object reference authorization; related aspect only",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:5.4.2",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "File download and export controls cover encoding or sanitizing served filenames (e.g., RFC 6266) in response headers.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4126,6 +4688,12 @@
           "reference": "ASVS:8.3.2",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Sensitive changes and immediate authorization",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:2.3.5",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Privileged lifecycle and ownership-transfer controls partially address multi-user approval for high-value business flows.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
@@ -4637,9 +5205,16 @@
     },
     {
       "control_id": "PKI-05",
-      "mappings": [],
-      "unmapped_reason": "No sufficiently specific reviewed relationship established in this edition; retain handbook control and manual review.",
-      "status": "UNMAPPED"
+      "mappings": [
+        {
+          "reference": "ASVS:12.1.4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Certificate issuance and revocation invariants partially address revocation checking such as OCSP Stapling.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        }
+      ],
+      "unmapped_reason": null,
+      "status": "PARTIAL"
     },
     {
       "control_id": "PKI-06",
@@ -4648,6 +5223,12 @@
           "reference": "ASVS:12.3.2",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "TLS certificate validation only",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:12.1.3",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Certificate chain and intended-usage validation covers verifying mTLS client certificate trust before auth/authz.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
@@ -4718,6 +5299,12 @@
           "reference": "ASVS:12.3.3",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Transport encryption across service boundaries is related; internal HTTP coverage and no-fallback behavior need verification.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:12.3.4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Encryption in transit covers trusted TLS certificates for internal service-to-service connections.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
@@ -4881,6 +5468,12 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Certificate deployment relates to public trust; actual trust chain and endpoint configuration require verification.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:4.1.2",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Modern TLS and HSTS policy guides restricting automatic HTTP-to-HTTPS redirects to user-facing browser endpoints.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4949,6 +5542,24 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Admin and monitoring exposure",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:13.4.1",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Restricting exposed admin/debug/repo endpoints covers preventing deployment or exposure of .git/.svn metadata.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:13.4.3",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Restricting extraneous endpoints covers disabling unintended web server directory listings.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:15.2.3",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Production hardening and endpoint restriction covers removing extraneous non-production functionality.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4967,6 +5578,12 @@
           "reference": "ASVS:16.5.2",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Availability and dependency failure",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:13.1.3",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Resilience and quota controls partially cover resource-management limits for external systems and services.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
@@ -5118,6 +5735,12 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Hardcoded credentials overlap secret detection and rotation.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "ASVS:13.1.4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Secret detection and verified rotation covers identifying critical secrets and maintaining rotation schedules.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -5125,9 +5748,22 @@
     },
     {
       "control_id": "SDLC-04",
-      "mappings": [],
-      "unmapped_reason": "No sufficiently specific reviewed relationship established in this edition; retain handbook control and manual review.",
-      "status": "UNMAPPED"
+      "mappings": [
+        {
+          "reference": "ASVS:15.1.5",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "SAST controls partially cover flagging dangerous functionality and sink patterns in code.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:15.3.6",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "TypeScript/JavaScript SAST partially covers detecting prototype-pollution patterns.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        }
+      ],
+      "unmapped_reason": null,
+      "status": "PARTIAL"
     },
     {
       "control_id": "SDLC-05",
@@ -5149,6 +5785,12 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Mobile dependency vulnerability monitoring addresses known-component weaknesses; actual app inventory and advisories need evidence.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:15.1.4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Dependency vulnerability management partially covers tracking risky third-party libraries.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -5262,6 +5904,36 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Sensitive logging overlaps token, PIN and key redaction policy.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "ASVS:14.2.1",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Log/data redaction and sensitive-data hygiene partially cover keeping secrets and PII out of URLs and query strings.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:16.1.1",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Structured security logging partially covers maintaining an inventory of logged events across stack layers.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:16.2.2",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Structured security logs cover UTC/explicit-timezone timestamps; NTP synchronization remains infrastructure-level.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:16.2.4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Structured security logs use a common format for correlation and ingestion by log processors.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:16.3.4",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Security event logging covers recording unexpected errors and security control failures.",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -5311,6 +5983,12 @@
           "reference": "ASVS:16.4.3",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Log integrity and separate collection",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "ASVS:16.2.3",
+          "relationship": "PARTIAL_REQUIREMENT",
+          "rationale": "Off-host immutable-ish log retention partially covers restricting log writes to approved destinations.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
