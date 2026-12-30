@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "crosswalk_version": 5,
+  "crosswalk_version": 6,
   "catalog_blob_sha": "7d939ce0b3d83250b6eb47adf172e16a98f5f1f2",
   "review_status": "AUTHOR_REVIEWED_NOT_INDEPENDENTLY_APPROVED",
   "sources": {
@@ -2418,6 +2418,537 @@
       "source_path": null,
       "source_blob_sha": null,
       "topic": "Improper Session Invalidation"
+    },
+    "MASWE:MASWE-0018": {
+      "standard": "MASWE",
+      "id": "MASWE-0018",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-AUTH/MASWE-0018.md",
+      "source_path": "weaknesses/MASVS-AUTH/MASWE-0018.md",
+      "source_blob_sha": "3ef4c0e8a2f0928d64f1f688fcd23098502a9d72",
+      "topic": "Mobile weakness 0018"
+    },
+    "MASWE:MASWE-0020": {
+      "standard": "MASWE",
+      "id": "MASWE-0020",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-AUTH/MASWE-0020.md",
+      "source_path": "weaknesses/MASVS-AUTH/MASWE-0020.md",
+      "source_blob_sha": "5ebb9092132d3b35f5635e1596eea901ee60c9fc",
+      "topic": "Mobile weakness 0020"
+    },
+    "MASWE:MASWE-0021": {
+      "standard": "MASWE",
+      "id": "MASWE-0021",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-AUTH/MASWE-0021.md",
+      "source_path": "weaknesses/MASVS-AUTH/MASWE-0021.md",
+      "source_blob_sha": "23117412d2a3d471a5e5e661b0dd0d7c463cb9ef",
+      "topic": "Mobile weakness 0021"
+    },
+    "MASWE:MASWE-0022": {
+      "standard": "MASWE",
+      "id": "MASWE-0022",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-AUTH/MASWE-0022.md",
+      "source_path": "weaknesses/MASVS-AUTH/MASWE-0022.md",
+      "source_blob_sha": "7587da6218b1840b9b91c37e417e220c1c85688a",
+      "topic": "Mobile weakness 0022"
+    },
+    "MASWE:MASWE-0023": {
+      "standard": "MASWE",
+      "id": "MASWE-0023",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-AUTH/MASWE-0023.md",
+      "source_path": "weaknesses/MASVS-AUTH/MASWE-0023.md",
+      "source_blob_sha": "b42349347f2f76c69c23065ae4e0655785a3c0cd",
+      "topic": "Mobile weakness 0023"
+    },
+    "MASWE:MASWE-0024": {
+      "standard": "MASWE",
+      "id": "MASWE-0024",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-AUTH/MASWE-0024.md",
+      "source_path": "weaknesses/MASVS-AUTH/MASWE-0024.md",
+      "source_blob_sha": "82e6d0fbb52f951e3c37b02da3675f5bc46b1428",
+      "topic": "Mobile weakness 0024"
+    },
+    "MASWE:MASWE-0025": {
+      "standard": "MASWE",
+      "id": "MASWE-0025",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-AUTH/MASWE-0025.md",
+      "source_path": "weaknesses/MASVS-AUTH/MASWE-0025.md",
+      "source_blob_sha": "a7c0ec241d099245c8061cdf010613296904df59",
+      "topic": "Mobile weakness 0025"
+    },
+    "MASWE:MASWE-0041": {
+      "standard": "MASWE",
+      "id": "MASWE-0041",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CODE/MASWE-0041.md",
+      "source_path": "weaknesses/MASVS-CODE/MASWE-0041.md",
+      "source_blob_sha": "7ece1bec5a6c3c5ef4f84cbd732a32b397f2cfeb",
+      "topic": "Mobile weakness 0041"
+    },
+    "MASWE:MASWE-0042": {
+      "standard": "MASWE",
+      "id": "MASWE-0042",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CODE/MASWE-0042.md",
+      "source_path": "weaknesses/MASVS-CODE/MASWE-0042.md",
+      "source_blob_sha": "a636e962ba286a1198294055ffab8ee7a9bbd971",
+      "topic": "Mobile weakness 0042"
+    },
+    "MASWE:MASWE-0043": {
+      "standard": "MASWE",
+      "id": "MASWE-0043",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CODE/MASWE-0043.md",
+      "source_path": "weaknesses/MASVS-CODE/MASWE-0043.md",
+      "source_blob_sha": "14ae4a33467128f35df804fc064dbb4b71527592",
+      "topic": "Mobile weakness 0043"
+    },
+    "MASWE:MASWE-0044": {
+      "standard": "MASWE",
+      "id": "MASWE-0044",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CODE/MASWE-0044.md",
+      "source_path": "weaknesses/MASVS-CODE/MASWE-0044.md",
+      "source_blob_sha": "5f7823838957c1d829c95fd857eee92599ac79f5",
+      "topic": "Mobile weakness 0044"
+    },
+    "MASWE:MASWE-0045": {
+      "standard": "MASWE",
+      "id": "MASWE-0045",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CODE/MASWE-0045.md",
+      "source_path": "weaknesses/MASVS-CODE/MASWE-0045.md",
+      "source_blob_sha": "ada076c9c878b495517b3d5ac0334e847877e6d0",
+      "topic": "Mobile weakness 0045"
+    },
+    "MASWE:MASWE-0046": {
+      "standard": "MASWE",
+      "id": "MASWE-0046",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CODE/MASWE-0046.md",
+      "source_path": "weaknesses/MASVS-CODE/MASWE-0046.md",
+      "source_blob_sha": "90b939b92c99316613ff593a8a4429b390600a89",
+      "topic": "Mobile weakness 0046"
+    },
+    "MASWE:MASWE-0047": {
+      "standard": "MASWE",
+      "id": "MASWE-0047",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CODE/MASWE-0047.md",
+      "source_path": "weaknesses/MASVS-CODE/MASWE-0047.md",
+      "source_blob_sha": "55053929cdecfa80918fca0211c9adf01f5f06bc",
+      "topic": "Mobile weakness 0047"
+    },
+    "MASWE:MASWE-0048": {
+      "standard": "MASWE",
+      "id": "MASWE-0048",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CODE/MASWE-0048.md",
+      "source_path": "weaknesses/MASVS-CODE/MASWE-0048.md",
+      "source_blob_sha": "c496ad4d4368bd15693f8d73c1eed1bd943a8689",
+      "topic": "Mobile weakness 0048"
+    },
+    "MASWE:MASWE-0049": {
+      "standard": "MASWE",
+      "id": "MASWE-0049",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CODE/MASWE-0049.md",
+      "source_path": "weaknesses/MASVS-CODE/MASWE-0049.md",
+      "source_blob_sha": "f47545dd75aa3d6a4778a9a213acc3278005c3da",
+      "topic": "Mobile weakness 0049"
+    },
+    "MASWE:MASWE-0050": {
+      "standard": "MASWE",
+      "id": "MASWE-0050",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CODE/MASWE-0050.md",
+      "source_path": "weaknesses/MASVS-CODE/MASWE-0050.md",
+      "source_blob_sha": "b5d06f6e12b7020f81bfaef0fa0cfe3d823d88e8",
+      "topic": "Mobile weakness 0050"
+    },
+    "MASWE:MASWE-0007": {
+      "standard": "MASWE",
+      "id": "MASWE-0007",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CRYPTO/MASWE-0007.md",
+      "source_path": "weaknesses/MASVS-CRYPTO/MASWE-0007.md",
+      "source_blob_sha": "982abe95f7629f01a4d9b05387475af0aa868d81",
+      "topic": "Mobile weakness 0007"
+    },
+    "MASWE:MASWE-0008": {
+      "standard": "MASWE",
+      "id": "MASWE-0008",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CRYPTO/MASWE-0008.md",
+      "source_path": "weaknesses/MASVS-CRYPTO/MASWE-0008.md",
+      "source_blob_sha": "2a6b8aadc534b2afff8ce3cdf2c10cbd821472ee",
+      "topic": "Mobile weakness 0008"
+    },
+    "MASWE:MASWE-0009": {
+      "standard": "MASWE",
+      "id": "MASWE-0009",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CRYPTO/MASWE-0009.md",
+      "source_path": "weaknesses/MASVS-CRYPTO/MASWE-0009.md",
+      "source_blob_sha": "1927321ed74cefedc431805ecb24cd883f4cc3ee",
+      "topic": "Mobile weakness 0009"
+    },
+    "MASWE:MASWE-0010": {
+      "standard": "MASWE",
+      "id": "MASWE-0010",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CRYPTO/MASWE-0010.md",
+      "source_path": "weaknesses/MASVS-CRYPTO/MASWE-0010.md",
+      "source_blob_sha": "1332235a25d4062373bb5d148d821c48b09c5660",
+      "topic": "Mobile weakness 0010"
+    },
+    "MASWE:MASWE-0011": {
+      "standard": "MASWE",
+      "id": "MASWE-0011",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CRYPTO/MASWE-0011.md",
+      "source_path": "weaknesses/MASVS-CRYPTO/MASWE-0011.md",
+      "source_blob_sha": "4d38ec1ce80c3d33c09b8d399494fcafa0652be6",
+      "topic": "Mobile weakness 0011"
+    },
+    "MASWE:MASWE-0012": {
+      "standard": "MASWE",
+      "id": "MASWE-0012",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CRYPTO/MASWE-0012.md",
+      "source_path": "weaknesses/MASVS-CRYPTO/MASWE-0012.md",
+      "source_blob_sha": "a894d2fab39c931c0b85306fdb5fbc9029cc5c33",
+      "topic": "Mobile weakness 0012"
+    },
+    "MASWE:MASWE-0013": {
+      "standard": "MASWE",
+      "id": "MASWE-0013",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CRYPTO/MASWE-0013.md",
+      "source_path": "weaknesses/MASVS-CRYPTO/MASWE-0013.md",
+      "source_blob_sha": "9bdb5febf8b01e92f3dac1009a71d38ea3bcccf9",
+      "topic": "Mobile weakness 0013"
+    },
+    "MASWE:MASWE-0014": {
+      "standard": "MASWE",
+      "id": "MASWE-0014",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CRYPTO/MASWE-0014.md",
+      "source_path": "weaknesses/MASVS-CRYPTO/MASWE-0014.md",
+      "source_blob_sha": "0bfc95ce7347503a5eab09f4b0e55ca9a343b83a",
+      "topic": "Mobile weakness 0014"
+    },
+    "MASWE:MASWE-0015": {
+      "standard": "MASWE",
+      "id": "MASWE-0015",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CRYPTO/MASWE-0015.md",
+      "source_path": "weaknesses/MASVS-CRYPTO/MASWE-0015.md",
+      "source_blob_sha": "55f57b8d0bc190e0bcd4a2505bdc12c7fdabbfa7",
+      "topic": "Mobile weakness 0015"
+    },
+    "MASWE:MASWE-0016": {
+      "standard": "MASWE",
+      "id": "MASWE-0016",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CRYPTO/MASWE-0016.md",
+      "source_path": "weaknesses/MASVS-CRYPTO/MASWE-0016.md",
+      "source_blob_sha": "1b3e517b681e4598c73d1104105980ef7ec59535",
+      "topic": "Mobile weakness 0016"
+    },
+    "MASWE:MASWE-0017": {
+      "standard": "MASWE",
+      "id": "MASWE-0017",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-CRYPTO/MASWE-0017.md",
+      "source_path": "weaknesses/MASVS-CRYPTO/MASWE-0017.md",
+      "source_blob_sha": "b240032d281d153700291797676c92c11b700ecd",
+      "topic": "Mobile weakness 0017"
+    },
+    "MASWE:MASWE-0031": {
+      "standard": "MASWE",
+      "id": "MASWE-0031",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PLATFORM/MASWE-0031.md",
+      "source_path": "weaknesses/MASVS-PLATFORM/MASWE-0031.md",
+      "source_blob_sha": "f41bafb9aea50c64f4ba7448a9ab922a80e91904",
+      "topic": "Mobile weakness 0031"
+    },
+    "MASWE:MASWE-0036": {
+      "standard": "MASWE",
+      "id": "MASWE-0036",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PLATFORM/MASWE-0036.md",
+      "source_path": "weaknesses/MASVS-PLATFORM/MASWE-0036.md",
+      "source_blob_sha": "b2505c96fe3661c4e99ae9c71d491beca8e95630",
+      "topic": "Mobile weakness 0036"
+    },
+    "MASWE:MASWE-0037": {
+      "standard": "MASWE",
+      "id": "MASWE-0037",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PLATFORM/MASWE-0037.md",
+      "source_path": "weaknesses/MASVS-PLATFORM/MASWE-0037.md",
+      "source_blob_sha": "1313e80ae7aad1d87d16584df6d3a178affca00e",
+      "topic": "Mobile weakness 0037"
+    },
+    "MASWE:MASWE-0038": {
+      "standard": "MASWE",
+      "id": "MASWE-0038",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PLATFORM/MASWE-0038.md",
+      "source_path": "weaknesses/MASVS-PLATFORM/MASWE-0038.md",
+      "source_blob_sha": "75dc160de9d1074c6b34688893ee6fd428aa2904",
+      "topic": "Mobile weakness 0038"
+    },
+    "MASWE:MASWE-0039": {
+      "standard": "MASWE",
+      "id": "MASWE-0039",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PLATFORM/MASWE-0039.md",
+      "source_path": "weaknesses/MASVS-PLATFORM/MASWE-0039.md",
+      "source_blob_sha": "15e14a39f565720bea29b2f4cacb20631ffd03d0",
+      "topic": "Mobile weakness 0039"
+    },
+    "MASWE:MASWE-0040": {
+      "standard": "MASWE",
+      "id": "MASWE-0040",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PLATFORM/MASWE-0040.md",
+      "source_path": "weaknesses/MASVS-PLATFORM/MASWE-0040.md",
+      "source_blob_sha": "c93e07b13ead61114391b5643f521ea796a4d0aa",
+      "topic": "Mobile weakness 0040"
+    },
+    "MASWE:MASWE-0066": {
+      "standard": "MASWE",
+      "id": "MASWE-0066",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PRIVACY/MASWE-0066.md",
+      "source_path": "weaknesses/MASVS-PRIVACY/MASWE-0066.md",
+      "source_blob_sha": "1278ccabba53ec0c9250e1d9f57ab221b9c0aebf",
+      "topic": "Mobile weakness 0066"
+    },
+    "MASWE:MASWE-0067": {
+      "standard": "MASWE",
+      "id": "MASWE-0067",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PRIVACY/MASWE-0067.md",
+      "source_path": "weaknesses/MASVS-PRIVACY/MASWE-0067.md",
+      "source_blob_sha": "208cefe48ce5e1d0bea6c58e34e5caa48d4f4cdd",
+      "topic": "Mobile weakness 0067"
+    },
+    "MASWE:MASWE-0068": {
+      "standard": "MASWE",
+      "id": "MASWE-0068",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PRIVACY/MASWE-0068.md",
+      "source_path": "weaknesses/MASVS-PRIVACY/MASWE-0068.md",
+      "source_blob_sha": "97bed7856298ec3b917b030983dae5fde356aedb",
+      "topic": "Mobile weakness 0068"
+    },
+    "MASWE:MASWE-0069": {
+      "standard": "MASWE",
+      "id": "MASWE-0069",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PRIVACY/MASWE-0069.md",
+      "source_path": "weaknesses/MASVS-PRIVACY/MASWE-0069.md",
+      "source_blob_sha": "fbb8aaa6e9cfcbffc163f7b8c44e8f8055282015",
+      "topic": "Mobile weakness 0069"
+    },
+    "MASWE:MASWE-0070": {
+      "standard": "MASWE",
+      "id": "MASWE-0070",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PRIVACY/MASWE-0070.md",
+      "source_path": "weaknesses/MASVS-PRIVACY/MASWE-0070.md",
+      "source_blob_sha": "21a1162410688143627856cfc360c50d1efba3e4",
+      "topic": "Mobile weakness 0070"
+    },
+    "MASWE:MASWE-0071": {
+      "standard": "MASWE",
+      "id": "MASWE-0071",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PRIVACY/MASWE-0071.md",
+      "source_path": "weaknesses/MASVS-PRIVACY/MASWE-0071.md",
+      "source_blob_sha": "22ea2b4a62840ec82b2339b3fe9592daf2ede673",
+      "topic": "Mobile weakness 0071"
+    },
+    "MASWE:MASWE-0073": {
+      "standard": "MASWE",
+      "id": "MASWE-0073",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PRIVACY/MASWE-0073.md",
+      "source_path": "weaknesses/MASVS-PRIVACY/MASWE-0073.md",
+      "source_blob_sha": "59a062607392f506e6297f9832393760a88e590d",
+      "topic": "Mobile weakness 0073"
+    },
+    "MASWE:MASWE-0074": {
+      "standard": "MASWE",
+      "id": "MASWE-0074",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PRIVACY/MASWE-0074.md",
+      "source_path": "weaknesses/MASVS-PRIVACY/MASWE-0074.md",
+      "source_blob_sha": "d746199ccea908e99a5fe77385ba21840fff331d",
+      "topic": "Mobile weakness 0074"
+    },
+    "MASWE:MASWE-0075": {
+      "standard": "MASWE",
+      "id": "MASWE-0075",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PRIVACY/MASWE-0075.md",
+      "source_path": "weaknesses/MASVS-PRIVACY/MASWE-0075.md",
+      "source_blob_sha": "3cab24189ead2e2c2e5362962f6df7ea2df06d51",
+      "topic": "Mobile weakness 0075"
+    },
+    "MASWE:MASWE-0076": {
+      "standard": "MASWE",
+      "id": "MASWE-0076",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PRIVACY/MASWE-0076.md",
+      "source_path": "weaknesses/MASVS-PRIVACY/MASWE-0076.md",
+      "source_blob_sha": "82e4046fb49ac959df6f3745fa724aa4860f3bba",
+      "topic": "Mobile weakness 0076"
+    },
+    "MASWE:MASWE-0077": {
+      "standard": "MASWE",
+      "id": "MASWE-0077",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PRIVACY/MASWE-0077.md",
+      "source_path": "weaknesses/MASVS-PRIVACY/MASWE-0077.md",
+      "source_blob_sha": "1e716d91022742c1f40d420e13115164fc67cd57",
+      "topic": "Mobile weakness 0077"
+    },
+    "MASWE:MASWE-0078": {
+      "standard": "MASWE",
+      "id": "MASWE-0078",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-PRIVACY/MASWE-0078.md",
+      "source_path": "weaknesses/MASVS-PRIVACY/MASWE-0078.md",
+      "source_blob_sha": "ea25cb58b4ce4293777a4f4e8e09a63f68ad99c1",
+      "topic": "Mobile weakness 0078"
+    },
+    "MASWE:MASWE-0051": {
+      "standard": "MASWE",
+      "id": "MASWE-0051",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-RESILIENCE/MASWE-0051.md",
+      "source_path": "weaknesses/MASVS-RESILIENCE/MASWE-0051.md",
+      "source_blob_sha": "0089d97798131bd112acf4f58b88f26a49d918ce",
+      "topic": "Mobile weakness 0051"
+    },
+    "MASWE:MASWE-0053": {
+      "standard": "MASWE",
+      "id": "MASWE-0053",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-RESILIENCE/MASWE-0053.md",
+      "source_path": "weaknesses/MASVS-RESILIENCE/MASWE-0053.md",
+      "source_blob_sha": "ac0182d34ec08f967daf70555e8f0576a74120c3",
+      "topic": "Mobile weakness 0053"
+    },
+    "MASWE:MASWE-0054": {
+      "standard": "MASWE",
+      "id": "MASWE-0054",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-RESILIENCE/MASWE-0054.md",
+      "source_path": "weaknesses/MASVS-RESILIENCE/MASWE-0054.md",
+      "source_blob_sha": "128d5379b844316de304ed52751f88a4f8c8864d",
+      "topic": "Mobile weakness 0054"
+    },
+    "MASWE:MASWE-0056": {
+      "standard": "MASWE",
+      "id": "MASWE-0056",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-RESILIENCE/MASWE-0056.md",
+      "source_path": "weaknesses/MASVS-RESILIENCE/MASWE-0056.md",
+      "source_blob_sha": "05b7fc2968b09d85391a6269e1c665004f4ce736",
+      "topic": "Mobile weakness 0056"
+    },
+    "MASWE:MASWE-0057": {
+      "standard": "MASWE",
+      "id": "MASWE-0057",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-RESILIENCE/MASWE-0057.md",
+      "source_path": "weaknesses/MASVS-RESILIENCE/MASWE-0057.md",
+      "source_blob_sha": "90f6265df4a6fdef96d53b978b6eefdec23e3d46",
+      "topic": "Mobile weakness 0057"
+    },
+    "MASWE:MASWE-0058": {
+      "standard": "MASWE",
+      "id": "MASWE-0058",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-RESILIENCE/MASWE-0058.md",
+      "source_path": "weaknesses/MASVS-RESILIENCE/MASWE-0058.md",
+      "source_blob_sha": "5baf1c2f67a4026259aace02a3efa703eeecc3f2",
+      "topic": "Mobile weakness 0058"
+    },
+    "MASWE:MASWE-0059": {
+      "standard": "MASWE",
+      "id": "MASWE-0059",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-RESILIENCE/MASWE-0059.md",
+      "source_path": "weaknesses/MASVS-RESILIENCE/MASWE-0059.md",
+      "source_blob_sha": "9ab96886a1c7e3b2193f0a0e39403cd0a8f06e6f",
+      "topic": "Mobile weakness 0059"
+    },
+    "MASWE:MASWE-0060": {
+      "standard": "MASWE",
+      "id": "MASWE-0060",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-RESILIENCE/MASWE-0060.md",
+      "source_path": "weaknesses/MASVS-RESILIENCE/MASWE-0060.md",
+      "source_blob_sha": "5fe8728b00e409dae66167c83ece7bf9a09c17ec",
+      "topic": "Mobile weakness 0060"
+    },
+    "MASWE:MASWE-0061": {
+      "standard": "MASWE",
+      "id": "MASWE-0061",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-RESILIENCE/MASWE-0061.md",
+      "source_path": "weaknesses/MASVS-RESILIENCE/MASWE-0061.md",
+      "source_blob_sha": "ffed7d5e07eacd86a7a6ca76ceab3d071a8ecb12",
+      "topic": "Mobile weakness 0061"
+    },
+    "MASWE:MASWE-0062": {
+      "standard": "MASWE",
+      "id": "MASWE-0062",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-RESILIENCE/MASWE-0062.md",
+      "source_path": "weaknesses/MASVS-RESILIENCE/MASWE-0062.md",
+      "source_blob_sha": "44ef1cf1224c3597e0c8f09f532cde0b7ac3f9d4",
+      "topic": "Mobile weakness 0062"
+    },
+    "MASWE:MASWE-0063": {
+      "standard": "MASWE",
+      "id": "MASWE-0063",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-RESILIENCE/MASWE-0063.md",
+      "source_path": "weaknesses/MASVS-RESILIENCE/MASWE-0063.md",
+      "source_blob_sha": "a9665ad576c1b02bb27f59f8ee2a7d4931e86bdc",
+      "topic": "Mobile weakness 0063"
+    },
+    "MASWE:MASWE-0064": {
+      "standard": "MASWE",
+      "id": "MASWE-0064",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-RESILIENCE/MASWE-0064.md",
+      "source_path": "weaknesses/MASVS-RESILIENCE/MASWE-0064.md",
+      "source_blob_sha": "975fd35bfa3fc19115809d6914adfe30f306ceeb",
+      "topic": "Mobile weakness 0064"
+    },
+    "MASWE:MASWE-0065": {
+      "standard": "MASWE",
+      "id": "MASWE-0065",
+      "version": "1.0.0",
+      "source_url": "https://github.com/OWASP/maswe/blob/308b82b4bbe29166934fb5a621b40471cfea61db/weaknesses/MASVS-RESILIENCE/MASWE-0065.md",
+      "source_path": "weaknesses/MASVS-RESILIENCE/MASWE-0065.md",
+      "source_blob_sha": "aa33b8c68b76731b838c997cb8f4bb92f44a117c",
+      "topic": "Mobile weakness 0065"
     }
   },
   "controls": [
@@ -2465,6 +2996,18 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Classification and retention support part of the protection policy; other data-handling requirements remain separate.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0067",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Data classification and minimization overlaps anonymization/pseudonymization controls.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0077",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Data classification and minimization overlaps controlling visibility of collected data.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -2804,6 +3347,12 @@
           "reference": "MASVS:MASVS-AUTH-3",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Step-up for sensitive operations addresses part of mobile additional authentication; local platform implementation remains unassessed.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0023",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Step-up authentication control directly overlaps missing step-up checks for sensitive mobile actions.",
           "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
@@ -4182,6 +4731,12 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Cleartext storage of secrets overlaps secure storage policy.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "MASWE:MASWE-0024",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Secure storage and token lifecycle covers clearing sensitive data after session termination.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4255,6 +4810,12 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Review verification of endpoint identity separately from chain validation.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "MASWE:MASWE-0062",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "TLS and network policy overlaps protecting payload confidentiality in transit.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4304,6 +4865,18 @@
           "reference": "MASWE:MASWE-0032",
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Relate exported-component authorization and validated intent data to this weakness.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0050",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Safe handling of untrusted intents, deep links, and external inputs overlaps this weakness.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0031",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Exported-component and extension boundaries overlap allowing untrusted app extensions.",
           "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
@@ -4360,6 +4933,12 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Relate origin and navigation allowlists to untrusted content risk.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0049",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Containment of dynamic script/bridge loading overlaps unsafe dynamic code loading risks.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4385,6 +4964,18 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Server-side authorization remains authoritative when the mobile client is tampered; client protocol security still needs assessment.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0018",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Server-side validation and authorization addresses missing auth/authz on app components.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0020",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Server-side validation prevents relying solely on bypassable local authentication.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4403,6 +4994,18 @@
           "reference": "MASVS:MASVS-RESILIENCE-2",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Tamper resistance; related aspect only",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0054",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "App integrity attestation signals overlap device attestation checks.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0056",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "App integrity attestation signals directly overlap app attestation.",
           "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
@@ -4429,6 +5032,42 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Native bridge input validation addresses one mobile input boundary; UI, files, IPC and network paths remain separate.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0047",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Native crypto boundary guidance discourages non-standard APIs for security-critical functions.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0007",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Native crypto boundary guidance covers avoiding improper encryption primitives and modes.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0008",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Native crypto boundary guidance covers avoiding weak or improper hashing.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0009",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Native crypto boundary guidance covers proper MAC construction and verification.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0012",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Native crypto boundary guidance covers using CSPRNGs rather than weak random generators.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0014",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Native crypto boundary guidance covers proper cryptographic key derivation functions.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4454,6 +5093,36 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Hardcoded cryptographic keys conflict with generated non-exportable key handling.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "MASWE:MASWE-0021",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Hardware-backed key handling restricts fallback to non-biometric credentials for sensitive transactions.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0022",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Hardware-backed keystore policy covers invalidating crypto keys upon new biometric enrollment.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0013",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Hardware-backed key handling covers secure cryptographic key generation.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0016",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Hardware-backed key handling restricts unauthorized access to cryptographic keys.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0017",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Hardware-backed key protection overlaps requiring device secure lock screen.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4503,6 +5172,84 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Sensitive mobile logs overlap release log hygiene.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0041",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Release hardening covers enforcing supported recent OS versions where risk warrants.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0043",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Release hardening overlaps enforcing mandatory updates for critical security fixes.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0045",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Release hardening covers enabling compiler-provided security features.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0051",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Anti-tamper signals overlap root/jailbreak detection as defense-in-depth.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0053",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Anti-tamper signals overlap emulator/virtual-device detection as defense-in-depth.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0057",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Release hardening and anti-tamper signals overlap verifying app resource integrity.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0058",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Anti-tamper signals overlap runtime code integrity verification.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0059",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Release hardening covers code obfuscation for release builds.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0060",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Release hardening overlaps resource obfuscation for release builds.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0061",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Release hardening requires stripping debug artifacts from production builds.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0063",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Release hardening requires disabling debug mechanisms in release builds.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0064",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Anti-tamper signals overlap debugger detection as defense-in-depth.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0065",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Anti-tamper signals overlap dynamic instrumentation/analysis tool detection.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4528,6 +5275,36 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Relate confidential UI and clipboard data exposure; consent needs separate review.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0036",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Protecting sensitive UI directly addresses unnecessary exposure of sensitive data in the UI.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0037",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Protecting sensitive UI covers preventing sensitive data leakage via notifications.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0038",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Protecting sensitive UI directly addresses screenshot and screen-recording exposure.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0039",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Sensitive UI hardening overlaps defending against tapjacking/overlay attacks.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0040",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Sensitive UI hardening overlaps preventing sensitive data leakage via accessibility services.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4540,6 +5317,12 @@
           "reference": "MASVS:MASVS-RESILIENCE-2",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Tamper resistance; related aspect only",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0042",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Release distribution hygiene includes targeting current platform SDK versions.",
           "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
@@ -4573,6 +5356,54 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Permission minimization and SDK tracking review address data minimization; consent and third-party enforcement remain separate.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0066",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Minimizing permissions directly overlaps inadequate permission management.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0068",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Minimizing SDK tracking directly addresses improper use of tracking identifiers.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0069",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Minimizing SDK tracking overlaps avoiding non-privacy-preserving functionality.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0070",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Permission minimization overlaps informing users of privacy-relevant actions.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0071",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Permission minimization overlaps privacy-preserving defaults.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0073",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "SDK tracking minimization overlaps accurate data collection declarations.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0074",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "SDK tracking minimization overlaps declaring third-party tracking domains.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0078",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Permission minimization overlaps clear, unambiguous user consent flows.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4604,6 +5435,12 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Approved signing algorithms address part of cryptographic policy; other cryptographic uses require assessment.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0010",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Approved modern signing algorithms overlap improper cryptographic signature generation.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4617,6 +5454,12 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Message signatures; canonical binding separate",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0025",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Binding canonical request bytes to signatures overlaps non-repudiation for critical actions.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4649,6 +5492,12 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "TLS certificate validation only",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0011",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Signature and certificate-chain verification controls overlap improper signature verification.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -4745,6 +5594,12 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Retention and deletion",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0076",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Retention and verified deletion controls overlap proper user data management.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -5118,6 +5973,12 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Hardcoded credentials overlap secret detection and rotation.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "MASWE:MASWE-0015",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Secret and key rotation practices overlap missing cryptographic key rotation.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -5125,9 +5986,16 @@
     },
     {
       "control_id": "SDLC-04",
-      "mappings": [],
-      "unmapped_reason": "No sufficiently specific reviewed relationship established in this edition; retain handbook control and manual review.",
-      "status": "UNMAPPED"
+      "mappings": [
+        {
+          "reference": "MASWE:MASWE-0046",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Static analysis covers flagging deprecated insecure APIs in Dart and native mobile code.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        }
+      ],
+      "unmapped_reason": null,
+      "status": "PARTIAL"
     },
     {
       "control_id": "SDLC-05",
@@ -5148,6 +6016,12 @@
           "reference": "MASVS:MASVS-CODE-3",
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Mobile dependency vulnerability monitoring addresses known-component weaknesses; actual app inventory and advisories need evidence.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0044",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Dependency vulnerability management directly addresses known-vulnerable third-party dependencies.",
           "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
@@ -5175,6 +6049,12 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Dependency origin only, not build signing",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0075",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Artifact signing and build provenance overlaps reproducible build assurance.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
@@ -5218,6 +6098,12 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Dependency origin only, not AI review",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "MASWE:MASWE-0048",
+          "relationship": "RELATED_WEAKNESS",
+          "rationale": "Code and dependency provenance reduces risk of malicious third-party or generated code.",
+          "applicability": "MOBILE_WHERE_RELEVANT"
         }
       ],
       "unmapped_reason": null,
