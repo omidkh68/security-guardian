@@ -15,16 +15,16 @@ class StandardsTests(unittest.TestCase):
         self.blob=self.data['catalog_blob_sha']
     def test_catalog_complete(self):
         r=s.report(self.data)
-        self.assertEqual(r['mapping_counts'],{'partial':105,'unmapped':40,'selected_controls':145})
-        self.assertEqual(len(r['references']),264)
+        self.assertEqual(r['mapping_counts'],{'partial':110,'unmapped':35,'selected_controls':145})
+        self.assertEqual(len(r['references']),325)
         self.assertEqual(r['verification_status'],'NOT_VERIFIED')
         self.assertTrue(all(x['applicability_status']=='NOT_ASSESSED' and x['verification_status']=='NOT_VERIFIED' for x in r['controls']))
     def test_expanded_reference_edition(self):
         from collections import Counter
-        self.assertEqual(self.data['crosswalk_version'],5)
+        self.assertEqual(self.data['crosswalk_version'],6)
         self.assertEqual(Counter(r['standard'] for r in self.data['references'].values()),
-                         {'ASVS':172,'WSTG':23,'MASVS':17,'MASTG':15,'MASWE':15,'CWE':22})
-        self.assertEqual(sum(len(r['mappings']) for r in self.data['controls']),352)
+                         {'ASVS':172,'WSTG':84,'MASVS':17,'MASTG':15,'MASWE':15,'CWE':22})
+        self.assertEqual(sum(len(r['mappings']) for r in self.data['controls']),413)
         for cid,key in [('IAM-07','ASVS:6.5.1'),('IAM-04','WSTG:WSTG-v42-SESS-02'),
                         ('MOB-11','MASVS:MASVS-PLATFORM-3'),('MOB-10','MASTG:MASTG-TEST-0203'),
                         ('MOB-01','MASWE:MASWE-0001'),('OPS-01','CWE:CWE-532')]:
@@ -46,7 +46,7 @@ class StandardsTests(unittest.TestCase):
                 self.assertEqual(result['assessment_status'],'NOT_ASSESSED')
                 self.assertEqual(result['review_status'],'AUTHOR_REVIEWED_NOT_INDEPENDENTLY_APPROVED')
         previous=copy.deepcopy(self.data)
-        previous['crosswalk_version']=4
+        previous['crosswalk_version']=5
         with self.assertRaises(ValueError):s.validate(previous,self.ids,self.blob)
 
     def test_mobile_and_cwe_acceptance_batch(self):

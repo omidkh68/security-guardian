@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "crosswalk_version": 5,
+  "crosswalk_version": 6,
   "catalog_blob_sha": "7d939ce0b3d83250b6eb47adf172e16a98f5f1f2",
   "review_status": "AUTHOR_REVIEWED_NOT_INDEPENDENTLY_APPROVED",
   "sources": {
@@ -2418,6 +2418,555 @@
       "source_path": null,
       "source_blob_sha": null,
       "topic": "Improper Session Invalidation"
+    },
+    "WSTG:WSTG-v42-CONF-01": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CONF-01",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/01-Test_Network_Infrastructure_Configuration.md",
+      "source_path": "document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/01-Test_Network_Infrastructure_Configuration.md",
+      "source_blob_sha": "c957c26bd19b9742927bcbbbb838f30c8e11de18",
+      "topic": "Network infrastructure configuration"
+    },
+    "WSTG:WSTG-v42-CONF-02": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CONF-02",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/02-Test_Application_Platform_Configuration.md",
+      "source_path": "document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/02-Test_Application_Platform_Configuration.md",
+      "source_blob_sha": "f0fcaf31e5624053600df0963efef0511bc2f88d",
+      "topic": "Application platform configuration"
+    },
+    "WSTG:WSTG-v42-CONF-03": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CONF-03",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/03-Test_File_Extensions_Handling_for_Sensitive_Information.md",
+      "source_path": "document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/03-Test_File_Extensions_Handling_for_Sensitive_Information.md",
+      "source_blob_sha": "fdf8749e121744f8c9442178b56ed1482ff67aff",
+      "topic": "File extension handling"
+    },
+    "WSTG:WSTG-v42-CONF-04": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CONF-04",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information.md",
+      "source_path": "document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information.md",
+      "source_blob_sha": "4a54b7c8b26f82ea2eff68a42dba9da91c6c86c8",
+      "topic": "Backup and unreferenced files"
+    },
+    "WSTG:WSTG-v42-CONF-05": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CONF-05",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/05-Enumerate_Infrastructure_and_Application_Admin_Interfaces.md",
+      "source_path": "document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/05-Enumerate_Infrastructure_and_Application_Admin_Interfaces.md",
+      "source_blob_sha": "510b2a7e12349dc48b367d514abb44c58d77951a",
+      "topic": "Admin interface exposure"
+    },
+    "WSTG:WSTG-v42-CONF-06": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CONF-06",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/06-Test_HTTP_Methods.md",
+      "source_path": "document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/06-Test_HTTP_Methods.md",
+      "source_blob_sha": "354428f59238f7838cde04d8cbdea2aefd811798",
+      "topic": "HTTP methods configuration"
+    },
+    "WSTG:WSTG-v42-CONF-08": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CONF-08",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/08-Test_RIA_Cross_Domain_Policy.md",
+      "source_path": "document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/08-Test_RIA_Cross_Domain_Policy.md",
+      "source_blob_sha": "b57aff2e15c936f4247c9fa41d5efe37f8120504",
+      "topic": "Cross-domain policy files"
+    },
+    "WSTG:WSTG-v42-CONF-09": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CONF-09",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/09-Test_File_Permission.md",
+      "source_path": "document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/09-Test_File_Permission.md",
+      "source_blob_sha": "876aa47c52427438622b64b47b4bf5013c5d8857",
+      "topic": "File permissions"
+    },
+    "WSTG:WSTG-v42-CONF-10": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CONF-10",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/10-Test_for_Subdomain_Takeover.md",
+      "source_path": "document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/10-Test_for_Subdomain_Takeover.md",
+      "source_blob_sha": "a779854bb8e3d8f913ebcdb7dd8c7b4eb571f919",
+      "topic": "Subdomain takeover"
+    },
+    "WSTG:WSTG-v42-IDNT-01": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-IDNT-01",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/03-Identity_Management_Testing/01-Test_Role_Definitions.md",
+      "source_path": "document/4-Web_Application_Security_Testing/03-Identity_Management_Testing/01-Test_Role_Definitions.md",
+      "source_blob_sha": "1b38e2a4493d19ec9afc575cd9abcec9089756ea",
+      "topic": "Role definitions"
+    },
+    "WSTG:WSTG-v42-IDNT-02": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-IDNT-02",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/03-Identity_Management_Testing/02-Test_User_Registration_Process.md",
+      "source_path": "document/4-Web_Application_Security_Testing/03-Identity_Management_Testing/02-Test_User_Registration_Process.md",
+      "source_blob_sha": "d7d12dee8d794c01539bcfcc002cf3c5ae2efd74",
+      "topic": "User registration process"
+    },
+    "WSTG:WSTG-v42-IDNT-03": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-IDNT-03",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/03-Identity_Management_Testing/03-Test_Account_Provisioning_Process.md",
+      "source_path": "document/4-Web_Application_Security_Testing/03-Identity_Management_Testing/03-Test_Account_Provisioning_Process.md",
+      "source_blob_sha": "de6a2b236596993e53ca192758958288da9324e5",
+      "topic": "Account provisioning"
+    },
+    "WSTG:WSTG-v42-IDNT-05": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-IDNT-05",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/03-Identity_Management_Testing/05-Testing_for_Weak_or_Unenforced_Username_Policy.md",
+      "source_path": "document/4-Web_Application_Security_Testing/03-Identity_Management_Testing/05-Testing_for_Weak_or_Unenforced_Username_Policy.md",
+      "source_blob_sha": "3935e4a8a63bd9d4b7007cee77335cfb3f61a5ae",
+      "topic": "Username policy"
+    },
+    "WSTG:WSTG-v42-ATHN-01": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-ATHN-01",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/01-Testing_for_Credentials_Transported_over_an_Encrypted_Channel.md",
+      "source_path": "document/4-Web_Application_Security_Testing/04-Authentication_Testing/01-Testing_for_Credentials_Transported_over_an_Encrypted_Channel.md",
+      "source_blob_sha": "99983e20257d4bed95be7de2bd55e7a7bfef8cae",
+      "topic": "Credentials over encrypted channel"
+    },
+    "WSTG:WSTG-v42-ATHN-02": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-ATHN-02",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/02-Testing_for_Default_Credentials.md",
+      "source_path": "document/4-Web_Application_Security_Testing/04-Authentication_Testing/02-Testing_for_Default_Credentials.md",
+      "source_blob_sha": "0c0ce79a256429dc947f85fbbf15954fd59ef396",
+      "topic": "Default credentials"
+    },
+    "WSTG:WSTG-v42-ATHN-04": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-ATHN-04",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/04-Testing_for_Bypassing_Authentication_Schema.md",
+      "source_path": "document/4-Web_Application_Security_Testing/04-Authentication_Testing/04-Testing_for_Bypassing_Authentication_Schema.md",
+      "source_blob_sha": "8901a6a209d341d011a119b69e9e5ab92af08b4a",
+      "topic": "Authentication bypass"
+    },
+    "WSTG:WSTG-v42-ATHN-05": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-ATHN-05",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/05-Testing_for_Vulnerable_Remember_Password.md",
+      "source_path": "document/4-Web_Application_Security_Testing/04-Authentication_Testing/05-Testing_for_Vulnerable_Remember_Password.md",
+      "source_blob_sha": "fe8460b727ded6fbac6801eb2905ee6b06d1626e",
+      "topic": "Remember-password storage"
+    },
+    "WSTG:WSTG-v42-ATHN-06": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-ATHN-06",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/06-Testing_for_Browser_Cache_Weaknesses.md",
+      "source_path": "document/4-Web_Application_Security_Testing/04-Authentication_Testing/06-Testing_for_Browser_Cache_Weaknesses.md",
+      "source_blob_sha": "222c9c169f1b931a87cc0d7d955abab5c77fb414",
+      "topic": "Browser cache weaknesses"
+    },
+    "WSTG:WSTG-v42-ATHN-07": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-ATHN-07",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/07-Testing_for_Weak_Password_Policy.md",
+      "source_path": "document/4-Web_Application_Security_Testing/04-Authentication_Testing/07-Testing_for_Weak_Password_Policy.md",
+      "source_blob_sha": "ad0ee05bfdd0ef84edbb0c507be73629c6e805e1",
+      "topic": "Password policy strength"
+    },
+    "WSTG:WSTG-v42-ATHN-08": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-ATHN-08",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/08-Testing_for_Weak_Security_Question_Answer.md",
+      "source_path": "document/4-Web_Application_Security_Testing/04-Authentication_Testing/08-Testing_for_Weak_Security_Question_Answer.md",
+      "source_blob_sha": "db073b0bc0f86ccc80c84a9879655ce2b61e48b3",
+      "topic": "Security question recovery"
+    },
+    "WSTG:WSTG-v42-ATHN-09": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-ATHN-09",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/09-Testing_for_Weak_Password_Change_or_Reset_Functionalities.md",
+      "source_path": "document/4-Web_Application_Security_Testing/04-Authentication_Testing/09-Testing_for_Weak_Password_Change_or_Reset_Functionalities.md",
+      "source_blob_sha": "140dc8c467afc987c3208b0d16da0fa5e3c3d98c",
+      "topic": "Password reset integrity"
+    },
+    "WSTG:WSTG-v42-ATHN-10": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-ATHN-10",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/04-Authentication_Testing/10-Testing_for_Weaker_Authentication_in_Alternative_Channel.md",
+      "source_path": "document/4-Web_Application_Security_Testing/04-Authentication_Testing/10-Testing_for_Weaker_Authentication_in_Alternative_Channel.md",
+      "source_blob_sha": "4d1ee5b7eb160d831e2e14209da18e3fdf1d4155",
+      "topic": "Alternative channel auth"
+    },
+    "WSTG:WSTG-v42-ATHZ-01": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-ATHZ-01",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/05-Authorization_Testing/01-Testing_Directory_Traversal_File_Include.md",
+      "source_path": "document/4-Web_Application_Security_Testing/05-Authorization_Testing/01-Testing_Directory_Traversal_File_Include.md",
+      "source_blob_sha": "1017f96ff64d9384695bf76771c2bbf753c6ae73",
+      "topic": "Directory traversal / file include"
+    },
+    "WSTG:WSTG-v42-ATHZ-02": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-ATHZ-02",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/05-Authorization_Testing/02-Testing_for_Bypassing_Authorization_Schema.md",
+      "source_path": "document/4-Web_Application_Security_Testing/05-Authorization_Testing/02-Testing_for_Bypassing_Authorization_Schema.md",
+      "source_blob_sha": "70941967097435e80934b4827657ecd4d2d3d0be",
+      "topic": "Authorization bypass"
+    },
+    "WSTG:WSTG-v42-ATHZ-03": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-ATHZ-03",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/05-Authorization_Testing/03-Testing_for_Privilege_Escalation.md",
+      "source_path": "document/4-Web_Application_Security_Testing/05-Authorization_Testing/03-Testing_for_Privilege_Escalation.md",
+      "source_blob_sha": "cd81cac2eddaa52faf0c95979169be94e9e233da",
+      "topic": "Privilege escalation"
+    },
+    "WSTG:WSTG-v42-SESS-01": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-SESS-01",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/06-Session_Management_Testing/01-Testing_for_Session_Management_Schema.md",
+      "source_path": "document/4-Web_Application_Security_Testing/06-Session_Management_Testing/01-Testing_for_Session_Management_Schema.md",
+      "source_blob_sha": "73c4dc2976fc5f72de836cd1d20f27d31a261171",
+      "topic": "Session management schema"
+    },
+    "WSTG:WSTG-v42-SESS-03": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-SESS-03",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/06-Session_Management_Testing/03-Testing_for_Session_Fixation.md",
+      "source_path": "document/4-Web_Application_Security_Testing/06-Session_Management_Testing/03-Testing_for_Session_Fixation.md",
+      "source_blob_sha": "e1a66ba96b9ef9c0631a7eb9ff52c3c48c863766",
+      "topic": "Session fixation"
+    },
+    "WSTG:WSTG-v42-SESS-04": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-SESS-04",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/06-Session_Management_Testing/04-Testing_for_Exposed_Session_Variables.md",
+      "source_path": "document/4-Web_Application_Security_Testing/06-Session_Management_Testing/04-Testing_for_Exposed_Session_Variables.md",
+      "source_blob_sha": "5b92c8f3b982e837361ecdc2f313464de2ab169b",
+      "topic": "Exposed session variables"
+    },
+    "WSTG:WSTG-v42-SESS-08": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-SESS-08",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/06-Session_Management_Testing/08-Testing_for_Session_Puzzling.md",
+      "source_path": "document/4-Web_Application_Security_Testing/06-Session_Management_Testing/08-Testing_for_Session_Puzzling.md",
+      "source_blob_sha": "ff80d1a5966bfc20c9d0441a19c032c61980379a",
+      "topic": "Session puzzling"
+    },
+    "WSTG:WSTG-v42-SESS-09": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-SESS-09",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/06-Session_Management_Testing/09-Testing_for_Session_Hijacking.md",
+      "source_path": "document/4-Web_Application_Security_Testing/06-Session_Management_Testing/09-Testing_for_Session_Hijacking.md",
+      "source_blob_sha": "1f407c55062c94f4a2a867b7297ddca9e61d7697",
+      "topic": "Session hijacking"
+    },
+    "WSTG:WSTG-v42-INPV-01": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-01",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/01-Testing_for_Reflected_Cross_Site_Scripting.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/01-Testing_for_Reflected_Cross_Site_Scripting.md",
+      "source_blob_sha": "90fa08cc70fb00db2421f50154ab05dd16806271",
+      "topic": "Reflected XSS"
+    },
+    "WSTG:WSTG-v42-INPV-02": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-02",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/02-Testing_for_Stored_Cross_Site_Scripting.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/02-Testing_for_Stored_Cross_Site_Scripting.md",
+      "source_blob_sha": "9758bf7dcdc48e77ffc45f48d381070b2faf4c67",
+      "topic": "Stored XSS"
+    },
+    "WSTG:WSTG-v42-INPV-03": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-03",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/03-Testing_for_HTTP_Verb_Tampering.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/03-Testing_for_HTTP_Verb_Tampering.md",
+      "source_blob_sha": "5c47fbcbc40c1bd9f0320017e91c7b1c56effb0a",
+      "topic": "HTTP verb tampering"
+    },
+    "WSTG:WSTG-v42-INPV-04": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-04",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/04-Testing_for_HTTP_Parameter_Pollution.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/04-Testing_for_HTTP_Parameter_Pollution.md",
+      "source_blob_sha": "1fa845bf23dd759b3675f320c5dded4c9761c1f1",
+      "topic": "HTTP parameter pollution"
+    },
+    "WSTG:WSTG-v42-INPV-06": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-06",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/06-Testing_for_LDAP_Injection.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/06-Testing_for_LDAP_Injection.md",
+      "source_blob_sha": "92117bfdfab95869cad5225b3c50b2966d207080",
+      "topic": "LDAP injection"
+    },
+    "WSTG:WSTG-v42-INPV-07": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-07",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/07-Testing_for_XML_Injection.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/07-Testing_for_XML_Injection.md",
+      "source_blob_sha": "0851f313b14031eb2cb41e29579a3dd0551a9c1b",
+      "topic": "XML injection"
+    },
+    "WSTG:WSTG-v42-INPV-08": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-08",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/08-Testing_for_SSI_Injection.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/08-Testing_for_SSI_Injection.md",
+      "source_blob_sha": "31368ae723496e38cde61f4c751a11674fe57996",
+      "topic": "SSI injection"
+    },
+    "WSTG:WSTG-v42-INPV-09": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-09",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/09-Testing_for_XPath_Injection.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/09-Testing_for_XPath_Injection.md",
+      "source_blob_sha": "03e97236b05c10beea8b45a4e36d5bf3fa7b5d65",
+      "topic": "XPath injection"
+    },
+    "WSTG:WSTG-v42-INPV-10": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-10",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/10-Testing_for_IMAP_SMTP_Injection.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/10-Testing_for_IMAP_SMTP_Injection.md",
+      "source_blob_sha": "0bc5a89a17abad982bc564119fdd43edcb287002",
+      "topic": "IMAP/SMTP injection"
+    },
+    "WSTG:WSTG-v42-INPV-11": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-11",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11-Testing_for_Code_Injection.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11-Testing_for_Code_Injection.md",
+      "source_blob_sha": "6cd3381630c67539566b21770fac48eddef3b46b",
+      "topic": "Code injection"
+    },
+    "WSTG:WSTG-v42-INPV-12": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-12",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/12-Testing_for_Command_Injection.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/12-Testing_for_Command_Injection.md",
+      "source_blob_sha": "0350b908326b44ab0fd94becc9c7bef530da0a44",
+      "topic": "Command injection"
+    },
+    "WSTG:WSTG-v42-INPV-14": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-14",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/14-Testing_for_Incubated_Vulnerability.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/14-Testing_for_Incubated_Vulnerability.md",
+      "source_blob_sha": "1de00e2fea4526dc94bc6f773792d9a946f6831b",
+      "topic": "Incubated vulnerability"
+    },
+    "WSTG:WSTG-v42-INPV-15": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-15",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/15-Testing_for_HTTP_Splitting_Smuggling.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/15-Testing_for_HTTP_Splitting_Smuggling.md",
+      "source_blob_sha": "9e59abd0a67efb9afacb793d3b60611944791227",
+      "topic": "HTTP splitting/smuggling"
+    },
+    "WSTG:WSTG-v42-INPV-16": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-16",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/16-Testing_for_HTTP_Incoming_Requests.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/16-Testing_for_HTTP_Incoming_Requests.md",
+      "source_blob_sha": "4634b437360442c0663bb1a18abbc24a870acf6e",
+      "topic": "HTTP incoming requests"
+    },
+    "WSTG:WSTG-v42-INPV-18": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-INPV-18",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server-side_Template_Injection.md",
+      "source_path": "document/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server-side_Template_Injection.md",
+      "source_blob_sha": "0c19c9406d05684d0f4f07b08a7bf6aa3444a8eb",
+      "topic": "Server-side template injection"
+    },
+    "WSTG:WSTG-v42-CRYP-02": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CRYP-02",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/09-Testing_for_Weak_Cryptography/02-Testing_for_Padding_Oracle.md",
+      "source_path": "document/4-Web_Application_Security_Testing/09-Testing_for_Weak_Cryptography/02-Testing_for_Padding_Oracle.md",
+      "source_blob_sha": "a5ac3754228d3d35481dbd38c236cf240db0f918",
+      "topic": "Padding oracle"
+    },
+    "WSTG:WSTG-v42-CRYP-03": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CRYP-03",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/09-Testing_for_Weak_Cryptography/03-Testing_for_Sensitive_Information_Sent_via_Unencrypted_Channels.md",
+      "source_path": "document/4-Web_Application_Security_Testing/09-Testing_for_Weak_Cryptography/03-Testing_for_Sensitive_Information_Sent_via_Unencrypted_Channels.md",
+      "source_blob_sha": "7076426f44c0ee0387f718efdace891d68f17d7b",
+      "topic": "Unencrypted sensitive channels"
+    },
+    "WSTG:WSTG-v42-CRYP-04": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CRYP-04",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/09-Testing_for_Weak_Cryptography/04-Testing_for_Weak_Encryption.md",
+      "source_path": "document/4-Web_Application_Security_Testing/09-Testing_for_Weak_Cryptography/04-Testing_for_Weak_Encryption.md",
+      "source_blob_sha": "ecf845c48e782d9fcf7058cfdc2ed97909dbbbdb",
+      "topic": "Weak encryption"
+    },
+    "WSTG:WSTG-v42-BUSL-01": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-BUSL-01",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/10-Business_Logic_Testing/01-Test_Business_Logic_Data_Validation.md",
+      "source_path": "document/4-Web_Application_Security_Testing/10-Business_Logic_Testing/01-Test_Business_Logic_Data_Validation.md",
+      "source_blob_sha": "a33cee484b9340f79f4b9a99bc8e934087e24d1b",
+      "topic": "Business logic validation"
+    },
+    "WSTG:WSTG-v42-BUSL-02": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-BUSL-02",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/10-Business_Logic_Testing/02-Test_Ability_to_Forge_Requests.md",
+      "source_path": "document/4-Web_Application_Security_Testing/10-Business_Logic_Testing/02-Test_Ability_to_Forge_Requests.md",
+      "source_blob_sha": "2b879a2ed69293c03335a484935c8cb0622104ce",
+      "topic": "Forged requests"
+    },
+    "WSTG:WSTG-v42-BUSL-03": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-BUSL-03",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/10-Business_Logic_Testing/03-Test_Integrity_Checks.md",
+      "source_path": "document/4-Web_Application_Security_Testing/10-Business_Logic_Testing/03-Test_Integrity_Checks.md",
+      "source_blob_sha": "b1544bdcdbf89e9c9a489a8cb4ebbfc73d59040b",
+      "topic": "Integrity checks"
+    },
+    "WSTG:WSTG-v42-BUSL-04": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-BUSL-04",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/10-Business_Logic_Testing/04-Test_for_Process_Timing.md",
+      "source_path": "document/4-Web_Application_Security_Testing/10-Business_Logic_Testing/04-Test_for_Process_Timing.md",
+      "source_blob_sha": "d57c7a7b1d8fe8ad5bb7e9fd1d48b9b3fb2ab836",
+      "topic": "Process timing / races"
+    },
+    "WSTG:WSTG-v42-BUSL-05": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-BUSL-05",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/10-Business_Logic_Testing/05-Test_Number_of_Times_a_Function_Can_Be_Used_Limits.md",
+      "source_path": "document/4-Web_Application_Security_Testing/10-Business_Logic_Testing/05-Test_Number_of_Times_a_Function_Can_Be_Used_Limits.md",
+      "source_blob_sha": "3ed446d07123e59d78e1207a084fa162b02898a6",
+      "topic": "Function usage limits"
+    },
+    "WSTG:WSTG-v42-BUSL-07": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-BUSL-07",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/10-Business_Logic_Testing/07-Test_Defenses_Against_Application_Misuse.md",
+      "source_path": "document/4-Web_Application_Security_Testing/10-Business_Logic_Testing/07-Test_Defenses_Against_Application_Misuse.md",
+      "source_blob_sha": "7eab30b8e411d2de038ab9e069d290985aa2358b",
+      "topic": "Application misuse defenses"
+    },
+    "WSTG:WSTG-v42-CLNT-02": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CLNT-02",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/11-Client-side_Testing/02-Testing_for_JavaScript_Execution.md",
+      "source_path": "document/4-Web_Application_Security_Testing/11-Client-side_Testing/02-Testing_for_JavaScript_Execution.md",
+      "source_blob_sha": "aaf80deb42d124379b8ec0391479c8aa23d9c1e9",
+      "topic": "JavaScript execution"
+    },
+    "WSTG:WSTG-v42-CLNT-03": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CLNT-03",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/11-Client-side_Testing/03-Testing_for_HTML_Injection.md",
+      "source_path": "document/4-Web_Application_Security_Testing/11-Client-side_Testing/03-Testing_for_HTML_Injection.md",
+      "source_blob_sha": "8ee457c3b798218992475ca84b6e73fea3cdcf21",
+      "topic": "HTML injection"
+    },
+    "WSTG:WSTG-v42-CLNT-05": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CLNT-05",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/11-Client-side_Testing/05-Testing_for_CSS_Injection.md",
+      "source_path": "document/4-Web_Application_Security_Testing/11-Client-side_Testing/05-Testing_for_CSS_Injection.md",
+      "source_blob_sha": "b4ee9d832261ef7dcb2d05134b43284c105d2c72",
+      "topic": "CSS injection"
+    },
+    "WSTG:WSTG-v42-CLNT-06": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CLNT-06",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/11-Client-side_Testing/06-Testing_for_Client-side_Resource_Manipulation.md",
+      "source_path": "document/4-Web_Application_Security_Testing/11-Client-side_Testing/06-Testing_for_Client-side_Resource_Manipulation.md",
+      "source_blob_sha": "3dc6afe4aa3656181e872139f31170d8df062b01",
+      "topic": "Client-side resource manipulation"
+    },
+    "WSTG:WSTG-v42-CLNT-11": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CLNT-11",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/11-Client-side_Testing/11-Testing_Web_Messaging.md",
+      "source_path": "document/4-Web_Application_Security_Testing/11-Client-side_Testing/11-Testing_Web_Messaging.md",
+      "source_blob_sha": "93e18556fe08e10bcf5f9076d0dd347270ca232a",
+      "topic": "Web messaging (postMessage)"
+    },
+    "WSTG:WSTG-v42-CLNT-12": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CLNT-12",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/11-Client-side_Testing/12-Testing_Browser_Storage.md",
+      "source_path": "document/4-Web_Application_Security_Testing/11-Client-side_Testing/12-Testing_Browser_Storage.md",
+      "source_blob_sha": "8ed6d86dcc0c02837e723ea290a6bfe0ac823779",
+      "topic": "Browser storage"
+    },
+    "WSTG:WSTG-v42-CLNT-13": {
+      "standard": "WSTG",
+      "id": "WSTG-v42-CLNT-13",
+      "version": "4.2",
+      "source_url": "https://github.com/OWASP/wstg/blob/dd33419e10edb22b78d89325a6c2aad9f184e3a2/document/4-Web_Application_Security_Testing/11-Client-side_Testing/13-Testing_for_Cross_Site_Script_Inclusion.md",
+      "source_path": "document/4-Web_Application_Security_Testing/11-Client-side_Testing/13-Testing_for_Cross_Site_Script_Inclusion.md",
+      "source_blob_sha": "21bb089a8f921b571214d8e08762a0599b54aa6b",
+      "topic": "Cross-site script inclusion"
     }
   },
   "controls": [
@@ -2522,10 +3071,22 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Missing authorization; taxonomy association only",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-ATHN-04",
+          "relationship": "RELATED_TEST",
+          "rationale": "Server-side authentication enforcement",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-ATHZ-02",
+          "relationship": "RELATED_TEST",
+          "rationale": "Server-side authorization enforcement",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "IAM-02",
@@ -2541,10 +3102,16 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Explicit function and data permissions",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-IDNT-03",
+          "relationship": "RELATED_TEST",
+          "rationale": "Least-privilege provisioning lifecycle",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "IAM-03",
@@ -2566,10 +3133,22 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "MFA and cryptographic authentication aspects, not full phishing resistance",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-ATHN-02",
+          "relationship": "RELATED_TEST",
+          "rationale": "Reject factory or default authentication secrets",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-ATHN-07",
+          "relationship": "RELATED_TEST",
+          "rationale": "Strong authentication and credential policy",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "IAM-04",
@@ -2621,10 +3200,28 @@
           "relationship": "RELATED_TEST",
           "rationale": "Review session cookie attributes against configured policy.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-SESS-01",
+          "relationship": "RELATED_TEST",
+          "rationale": "Session token generation and protection",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-SESS-03",
+          "relationship": "RELATED_TEST",
+          "rationale": "Regenerate session identifiers on privilege change",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-SESS-04",
+          "relationship": "RELATED_TEST",
+          "rationale": "Avoid exposing session identifiers in URLs/logs",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "IAM-05",
@@ -2725,10 +3322,16 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Excessive authentication attempts overlap layered login guessing controls.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-IDNT-05",
+          "relationship": "RELATED_TEST",
+          "rationale": "Account uniqueness and enumeration defense",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "IAM-07",
@@ -2774,10 +3377,22 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Requires cryptographically random codes; seed generation for other authenticators needs additional evidence.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-ATHN-08",
+          "relationship": "RELATED_TEST",
+          "rationale": "Weak knowledge-based account recovery checks",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-ATHN-09",
+          "relationship": "RELATED_TEST",
+          "rationale": "OTP and account recovery token integrity",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "IAM-08",
@@ -2805,10 +3420,16 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Step-up for sensitive operations addresses part of mobile additional authentication; local platform implementation remains unassessed.",
           "applicability": "MOBILE_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-ATHN-10",
+          "relationship": "RELATED_TEST",
+          "rationale": "Consistent step-up and alternate-channel auth",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "IAM-09",
@@ -2878,10 +3499,16 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Idle and absolute expiry are related; documented justification and assurance-specific policy need separate review.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-SESS-08",
+          "relationship": "RELATED_TEST",
+          "rationale": "Session state isolation and lifecycle revocation",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "IAM-10",
@@ -2977,10 +3604,16 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Timeout and adaptive access",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-SESS-09",
+          "relationship": "RELATED_TEST",
+          "rationale": "Risk-based session binding and anomaly controls",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "ANG-01",
@@ -3026,10 +3659,46 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Safe Angular rendering addresses final browser output context; other interpreters remain outside this control.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-01",
+          "relationship": "RELATED_TEST",
+          "rationale": "Contextual output encoding and safe HTML sinks",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-02",
+          "relationship": "RELATED_TEST",
+          "rationale": "Sanitization and encoding of persisted untrusted HTML",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CLNT-02",
+          "relationship": "RELATED_TEST",
+          "rationale": "Prevent untrusted client-side script execution",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CLNT-03",
+          "relationship": "RELATED_TEST",
+          "rationale": "Contextual encoding and safe DOM rendering",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CLNT-06",
+          "relationship": "RELATED_TEST",
+          "rationale": "Validate dynamic client resource URLs/sinks",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CLNT-11",
+          "relationship": "RELATED_TEST",
+          "rationale": "Validate origin and sanitize postMessage handlers",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "ANG-02",
@@ -3051,10 +3720,16 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "CSP; Trusted Types separate",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CLNT-05",
+          "relationship": "RELATED_TEST",
+          "rationale": "CSP style restrictions and CSS sanitization",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "ANG-03",
@@ -3076,10 +3751,16 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Prohibits user-influenced runtime template compilation; other dynamic execution mechanisms require separate review.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-18",
+          "relationship": "RELATED_TEST",
+          "rationale": "Avoid dynamic template compilation from untrusted input",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "ANG-04",
@@ -3101,10 +3782,22 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "BFF and avoidance of persistent browser refresh credentials address token exposure; every token receiver must be assessed.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-ATHN-05",
+          "relationship": "RELATED_TEST",
+          "rationale": "Safer browser credential persistence",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CLNT-12",
+          "relationship": "RELATED_TEST",
+          "rationale": "Avoid storing secrets/tokens in browser storage",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "ANG-05",
@@ -3195,10 +3888,16 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "External assets and dependency origin",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CLNT-13",
+          "relationship": "RELATED_TEST",
+          "rationale": "Third-party script integrity and isolation",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "ANG-09",
@@ -3239,10 +3938,16 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Sensitive response caching",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-ATHN-06",
+          "relationship": "RELATED_TEST",
+          "rationale": "Prevent caching sensitive authenticated responses",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "ANG-11",
@@ -3382,10 +4087,16 @@
           "relationship": "RELATED_TEST",
           "rationale": "Review browser origin policy, credentials and allowed origins.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CONF-08",
+          "relationship": "RELATED_TEST",
+          "rationale": "Legacy cross-domain policy trust review",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "API-03",
@@ -3431,10 +4142,22 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Content type and nosniff hardening cover one browser rendering defense, not every embedding context.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CONF-06",
+          "relationship": "RELATED_TEST",
+          "rationale": "Restrict unexpected HTTP methods at edge and app",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-03",
+          "relationship": "RELATED_TEST",
+          "rationale": "Method-aware edge and handler enforcement",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "API-04",
@@ -3536,10 +4259,70 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Input shape constraints address validation design; formal documentation and format-specific rules need separate evidence.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-04",
+          "relationship": "RELATED_TEST",
+          "rationale": "Deterministic server-side parameter parsing",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-06",
+          "relationship": "RELATED_TEST",
+          "rationale": "Strict input validation and safe directory queries",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-07",
+          "relationship": "RELATED_TEST",
+          "rationale": "Safe XML parsing and strict schema validation",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-08",
+          "relationship": "RELATED_TEST",
+          "rationale": "Input validation and template/SSI isolation",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-09",
+          "relationship": "RELATED_TEST",
+          "rationale": "Parameterized or strictly validated XPath queries",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-10",
+          "relationship": "RELATED_TEST",
+          "rationale": "Reject CRLF and header injection in mail inputs",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-11",
+          "relationship": "RELATED_TEST",
+          "rationale": "Avoid dynamic evaluation of untrusted inputs",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-12",
+          "relationship": "RELATED_TEST",
+          "rationale": "Avoid shell interpolation of untrusted inputs",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-14",
+          "relationship": "RELATED_TEST",
+          "rationale": "Validate inputs across deferred processing stages",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-16",
+          "relationship": "RELATED_TEST",
+          "rationale": "Validate incoming HTTP headers, bodies and encodings",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "API-07",
@@ -3677,10 +4460,16 @@
           "relationship": "RELATED_WEAKNESS",
           "rationale": "Relate safe upload filenames and isolated storage to path traversal; other file paths need review.",
           "applicability": "WHERE_WEAKNESS_APPLIES"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CONF-03",
+          "relationship": "RELATED_TEST",
+          "rationale": "Sensitive file extension exposure and upload handling",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "API-10",
@@ -3932,10 +4721,22 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Contextual authorization evaluates tenant, owner, time and status; risk thresholds and documentation remain separate.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-IDNT-01",
+          "relationship": "RELATED_TEST",
+          "rationale": "Verify RBAC/ABAC role definition boundaries",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-ATHZ-03",
+          "relationship": "RELATED_TEST",
+          "rationale": "Context-aware RBAC/ABAC escalation checks",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "BIZ-04",
@@ -3957,10 +4758,16 @@
           "relationship": "RELATED_TEST",
           "rationale": "Review server-authoritative transition rules and rejection of skipped or invalid steps.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-BUSL-01",
+          "relationship": "RELATED_TEST",
+          "rationale": "Server-authoritative business rule validation",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "BIZ-05",
@@ -3976,10 +4783,22 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Atomic state and locking",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-BUSL-02",
+          "relationship": "RELATED_TEST",
+          "rationale": "Request integrity and double-submit resistance",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-BUSL-04",
+          "relationship": "RELATED_TEST",
+          "rationale": "Race-condition and TOCTOU resistance",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "BIZ-06",
@@ -4026,10 +4845,22 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Periodic workflow budgets limit rapid submissions; human timing and per-flow policy require additional evidence.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-BUSL-05",
+          "relationship": "RELATED_TEST",
+          "rationale": "Business-flow abuse budgets and rate caps",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-BUSL-07",
+          "relationship": "RELATED_TEST",
+          "rationale": "Abuse detection and business-flow misuse controls",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "BIZ-08",
@@ -4051,10 +4882,16 @@
           "relationship": "RELATED_TEST",
           "rationale": "Object reference authorization; related aspect only",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-ATHZ-01",
+          "relationship": "RELATED_TEST",
+          "rationale": "File download path traversal and export authz",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "BIZ-09",
@@ -4070,10 +4907,16 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Activation and ordered binding",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-IDNT-02",
+          "relationship": "RELATED_TEST",
+          "rationale": "Registration and account-binding abuse checks",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "BIZ-10",
@@ -4108,10 +4951,16 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Audit metadata and log integrity",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-BUSL-03",
+          "relationship": "RELATED_TEST",
+          "rationale": "Tamper-evident business state and audit integrity",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "BIZ-12",
@@ -4719,10 +5568,28 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Transport encryption across service boundaries is related; internal HTTP coverage and no-fallback behavior need verification.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-ATHN-01",
+          "relationship": "RELATED_TEST",
+          "rationale": "Credential transport encryption verification",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CRYP-02",
+          "relationship": "RELATED_TEST",
+          "rationale": "Use authenticated encryption without padding oracles",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CRYP-04",
+          "relationship": "RELATED_TEST",
+          "rationale": "Avoid broken ciphers, weak modes and static keys",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "DATA-04",
@@ -4827,9 +5694,16 @@
     },
     {
       "control_id": "HOST-01",
-      "mappings": [],
-      "unmapped_reason": "No sufficiently specific reviewed relationship established in this edition; retain handbook control and manual review.",
-      "status": "UNMAPPED"
+      "mappings": [
+        {
+          "reference": "WSTG:WSTG-v42-CONF-02",
+          "relationship": "RELATED_TEST",
+          "rationale": "Platform hardening and patch configuration checks",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        }
+      ],
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "HOST-02",
@@ -4839,9 +5713,16 @@
     },
     {
       "control_id": "HOST-03",
-      "mappings": [],
-      "unmapped_reason": "No sufficiently specific reviewed relationship established in this edition; retain handbook control and manual review.",
-      "status": "UNMAPPED"
+      "mappings": [
+        {
+          "reference": "WSTG:WSTG-v42-CONF-01",
+          "relationship": "RELATED_TEST",
+          "rationale": "Firewall and exposed service boundary testing",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        }
+      ],
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "HOST-04",
@@ -4881,10 +5762,16 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Certificate deployment relates to public trust; actual trust chain and endpoint configuration require verification.",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CRYP-03",
+          "relationship": "RELATED_TEST",
+          "rationale": "Enforce modern TLS and HSTS for sensitive traffic",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "HOST-05",
@@ -4906,10 +5793,16 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Connection and resource limits",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-INPV-15",
+          "relationship": "RELATED_TEST",
+          "rationale": "Consistent proxy/origin framing and request limits",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "HOST-06",
@@ -4919,9 +5812,16 @@
     },
     {
       "control_id": "HOST-07",
-      "mappings": [],
-      "unmapped_reason": "No sufficiently specific reviewed relationship established in this edition; retain handbook control and manual review.",
-      "status": "UNMAPPED"
+      "mappings": [
+        {
+          "reference": "WSTG:WSTG-v42-CONF-05",
+          "relationship": "RELATED_TEST",
+          "rationale": "Management plane and admin interface separation",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        }
+      ],
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "HOST-08",
@@ -4931,9 +5831,16 @@
     },
     {
       "control_id": "HOST-09",
-      "mappings": [],
-      "unmapped_reason": "No sufficiently specific reviewed relationship established in this edition; retain handbook control and manual review.",
-      "status": "UNMAPPED"
+      "mappings": [
+        {
+          "reference": "WSTG:WSTG-v42-CONF-10",
+          "relationship": "RELATED_TEST",
+          "rationale": "DNS and domain delegation hygiene",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        }
+      ],
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "HOST-10",
@@ -4949,10 +5856,16 @@
           "relationship": "PARTIAL_REQUIREMENT",
           "rationale": "Admin and monitoring exposure",
           "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        },
+        {
+          "reference": "WSTG:WSTG-v42-CONF-04",
+          "relationship": "RELATED_TEST",
+          "rationale": "Exposed backup, debug and unreferenced endpoints",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
         }
       ],
-      "unmapped_reason": null,
-      "status": "PARTIAL"
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "HOST-11",
@@ -4975,9 +5888,16 @@
     },
     {
       "control_id": "CLOUD-01",
-      "mappings": [],
-      "unmapped_reason": "No sufficiently specific reviewed relationship established in this edition; retain handbook control and manual review.",
-      "status": "UNMAPPED"
+      "mappings": [
+        {
+          "reference": "WSTG:WSTG-v42-CONF-09",
+          "relationship": "RELATED_TEST",
+          "rationale": "Least-privilege runtime file permissions",
+          "applicability": "WEB_OR_API_WHERE_RELEVANT"
+        }
+      ],
+      "status": "PARTIAL",
+      "unmapped_reason": null
     },
     {
       "control_id": "CLOUD-02",
