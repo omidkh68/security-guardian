@@ -21,7 +21,7 @@
 
 </div>
 
-> **وضعیت پشتیبانی ایجنت‌ها (۲۰۲۶-۱۲-۱۴):** پشتیبانی Gemini CLI در این پروژه بازنشسته شده است ([#278](https://github.com/omidkh68/security-guardian/issues/278)). گزینه‌های موجود کاندیدا و شواهد قدیمی مربوط به Gemini، سابقه تاریخی هستند و توصیه فعلی پشتیبانی محسوب نمی‌شوند. بررسی جایگزین پیشنهادی Antigravity CLI در [#279](https://github.com/omidkh68/security-guardian/issues/279) ادامه دارد؛ فقط ورود، اتصال و آزمون ساده یک Skill عمومی بی‌خطر مشاهده شده است. پذیرش Native اختصاصی Security Guardian همچنان `NOT_RUN` است. هیچ مجوز انتشار یا تغییری در Release Gate ایجاد نشده است.
+> **وضعیت پشتیبانی ایجنت‌ها (۲۰۲۶-۱۲-۲۸):** پشتیبانی Gemini CLI در این پروژه بازنشسته شده است ([#278](https://github.com/omidkh68/security-guardian/issues/278)). گزینه‌های موجود کاندیدا و شواهد قدیمی مربوط به Gemini (`0.68.0`) صرفاً سابقه تاریخی هستند و به Antigravity منتقل نمی‌شوند. پذیرش بومی (Native) نسخه `v1.3.1` در Antigravity CLI (`agy 1.5.31`) روی `Python 3.13.16` زیر [#279](https://github.com/omidkh68/security-guardian/issues/279) با موفقیت انجام شده است (چرخه کامل `audit -> fix -> verify -> 9/9 exports` و آزمون Adversarial بدون بریدگی `SKILL.md`)؛ سایر موارد یکپارچه‌سازی CLI همچنان در `#279` پیگیری می‌شوند. هیچ مجوز انتشار یا تغییری در Release Gate ایجاد نشده است.
 
 
 ---

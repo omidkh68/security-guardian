@@ -1,6 +1,6 @@
 # Portable Security Guardian Agent Skill
 
-> **Agent support status (2026-12-14):** Gemini CLI is retired for this project ([#278](https://github.com/omidkh68/security-guardian/issues/278)). Existing candidate options and older evidence mentioning Gemini are legacy records, not a current support recommendation. Antigravity CLI is a proposed replacement under [#279](https://github.com/omidkh68/security-guardian/issues/279); only basic sign-in, connectivity and a harmless generic Skill smoke test have been observed. Security Guardian-specific native acceptance remains `NOT_RUN`. No release authorization or change to the release gate.
+> **Agent support status (2026-12-28):** Gemini CLI is retired for this project ([#278](https://github.com/omidkh68/security-guardian/issues/278)). Existing candidate options and older evidence mentioning Gemini (`0.68.0`) are historical records only and do not transfer to Antigravity. Antigravity CLI (`agy 1.5.31`) completed native `v1.3.1` acceptance on `Python 3.13.16` under [#279](https://github.com/omidkh68/security-guardian/issues/279) (`audit -> fix -> verify -> 9/9 exports` and adversarial regression, zero `SKILL.md` truncation); broader CLI/wizard integration remains tracked in `#279`. No release authorization or change to the release gate.
 
 The **Agent Skills** standard uses `SKILL.md` + colocated scripts/references.
 Security Guardian maintains **one canonical package**:
@@ -83,7 +83,7 @@ Offline packaging, install smoke and Linux PTY regression tests run in CI.
 Historical maintainer testing recorded a Codex CLI 0.169.0 audit and Gemini CLI
 0.68.0 skill activation and reading. The retired Gemini CLI never established full
 native acceptance in that evidence; historical results do not transfer to Antigravity.
-Product-specific Antigravity acceptance remains NOT_RUN. Offline packaging tests
+On `v1.3.1` (`795ab6f`), native Antigravity CLI (`agy 1.5.31`) acceptance passed on `Python 3.13.16` (see `#279`), while historical Gemini CLI evidence remains separate and non-transferable. Offline packaging tests
 also do not attest to how hosted agents or model providers handle project data. The malformed-input fix was also
 verified in a real isolated Linux PTY; this does not claim a re-test in every
 desktop terminal. CI without authorized accounts cannot attest to actual agent behavior.
