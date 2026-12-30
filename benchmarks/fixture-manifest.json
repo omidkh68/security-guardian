@@ -1,0 +1,1885 @@
+{
+  "schema_version": 1,
+  "kind": "BENCHMARK_FIXTURE_MANIFEST",
+  "license": "MIT",
+  "safety_claim": "NONE",
+  "non_certification_boundaries": {
+    "fresh_blind_holdout": "NOT_RUN",
+    "independent_human_adjudication": "NOT_RUN",
+    "codeql_comparison": "NOT_RUN",
+    "semgrep_comparison": "NOT_RUN",
+    "pooled_accuracy": null,
+    "limitations": [
+      "All fixtures indexed in this manifest are exposed synthetic regression or post-freeze synthetic holdout corpora, not fresh blind holdout evidence.",
+      "Static candidate detection does not confirm exploitability; positive and partial cases require dynamic or manual confirmation.",
+      "Authorization fixtures measure classification agreement, not vulnerability accuracy.",
+      "Never pool scores across separate benchmark cohorts or treat manifest validation as a compliance certification."
+    ]
+  },
+  "suites": [
+    {
+      "suite_id": "indicator-fixtures",
+      "file": "benchmarks/indicator-fixtures.json",
+      "sha256": "f19eb9954d4583a14aa3f8ff6a0f922baa905a413c71c7be15e32ae25b042427",
+      "kind": "synthetic-indicator-pairs",
+      "evidence_cohort": "SYNTHETIC_INDICATOR_REGRESSION",
+      "license": "MIT",
+      "case_count": 36,
+      "positive_count": 18,
+      "negative_control_count": 18
+    },
+    {
+      "suite_id": "sql-flow-fixtures",
+      "file": "benchmarks/sql-flow-fixtures.json",
+      "sha256": "f53c482554983f907feac0727be4bcd3e70864c21a13babe4467fcc1acdafd42",
+      "kind": "synthetic_sql_construction_ground_truth",
+      "evidence_cohort": "EXPOSED_SYNTHETIC_REGRESSION",
+      "license": "MIT",
+      "case_count": 14,
+      "positive_count": 8,
+      "negative_control_count": 6
+    },
+    {
+      "suite_id": "semantic-holdout-v1",
+      "file": "benchmarks/semantic-holdout-v1.json",
+      "sha256": "0e055b7bacdddabdf3b37fbab8f96e2397f5b8137a9245f0574c7aabe7322b1f",
+      "kind": "POST_FREEZE_SYNTHETIC_HOLDOUT",
+      "evidence_cohort": "EXPOSED_SYNTHETIC_REGRESSION",
+      "engine_freeze": "914f1a0ed7383d6cbdd1f835c0d5446f4416dcc5",
+      "license": "MIT",
+      "case_count": 27,
+      "positive_count": 15,
+      "negative_control_count": 12
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "indicator:WEB.DOM.INNER_HTML:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "WEB.DOM.INNER_HTML#positive",
+      "rule_id": "WEB.DOM.INNER_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "web-core",
+        "framework": "React",
+        "dependency": "react",
+        "file": "app.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Replace raw HTML/DOM injection or unsafe sanitizer bypass with framework-escaped text rendering or an audited strict sanitizer.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for WEB.DOM.INNER_HTML.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:WEB.DOM.INNER_HTML:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "WEB.DOM.INNER_HTML#negative",
+      "rule_id": "WEB.DOM.INNER_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "web-core",
+        "framework": "React",
+        "dependency": "react",
+        "file": "app.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for ANG-01.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for WEB.DOM.INNER_HTML.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:WEB.STORAGE.TOKEN:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "WEB.STORAGE.TOKEN#positive",
+      "rule_id": "WEB.STORAGE.TOKEN",
+      "control_id": "ANG-04",
+      "weakness_ids": [
+        "ASVS:14.3.1",
+        "ASVS:14.3.3"
+      ],
+      "affected_component": {
+        "pack": "web-core",
+        "framework": "Vue",
+        "dependency": "vue",
+        "file": "app.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Move authentication tokens out of persistent browser storage (localStorage/sessionStorage) into HttpOnly, Secure, SameSite cookies or ephemeral server-backed sessions.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for WEB.STORAGE.TOKEN.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:WEB.STORAGE.TOKEN:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "WEB.STORAGE.TOKEN#negative",
+      "rule_id": "WEB.STORAGE.TOKEN",
+      "control_id": "ANG-04",
+      "weakness_ids": [
+        "ASVS:14.3.1",
+        "ASVS:14.3.3"
+      ],
+      "affected_component": {
+        "pack": "web-core",
+        "framework": "Vue",
+        "dependency": "vue",
+        "file": "app.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for ANG-04.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for WEB.STORAGE.TOKEN.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:WEB.NAV.DYNAMIC:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "WEB.NAV.DYNAMIC#positive",
+      "rule_id": "WEB.NAV.DYNAMIC",
+      "control_id": "ANG-11",
+      "weakness_ids": [
+        "CWE-601",
+        "ASVS:1.2.2",
+        "ASVS:3.7.2"
+      ],
+      "affected_component": {
+        "pack": "web-core",
+        "framework": "Angular",
+        "dependency": "@angular/core",
+        "file": "app.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Validate navigation and redirect targets against a strict server- or route-level allowlist of relative paths or trusted origins.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for WEB.NAV.DYNAMIC.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:WEB.NAV.DYNAMIC:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "WEB.NAV.DYNAMIC#negative",
+      "rule_id": "WEB.NAV.DYNAMIC",
+      "control_id": "ANG-11",
+      "weakness_ids": [
+        "CWE-601",
+        "ASVS:1.2.2",
+        "ASVS:3.7.2"
+      ],
+      "affected_component": {
+        "pack": "web-core",
+        "framework": "Angular",
+        "dependency": "@angular/core",
+        "file": "app.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for ANG-11.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for WEB.NAV.DYNAMIC.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:BACKEND.HTTP.CORS_WILDCARD:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "BACKEND.HTTP.CORS_WILDCARD#positive",
+      "rule_id": "BACKEND.HTTP.CORS_WILDCARD",
+      "control_id": "API-02",
+      "weakness_ids": [
+        "ASVS:3.4.2",
+        "ASVS:8.3.1"
+      ],
+      "affected_component": {
+        "pack": "backend-core",
+        "framework": "Express",
+        "dependency": "express",
+        "file": "app.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Replace wildcard CORS with an explicit origin allowlist and never rely on CORS headers as an authentication or authorization boundary.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for BACKEND.HTTP.CORS_WILDCARD.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:BACKEND.HTTP.CORS_WILDCARD:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "BACKEND.HTTP.CORS_WILDCARD#negative",
+      "rule_id": "BACKEND.HTTP.CORS_WILDCARD",
+      "control_id": "API-02",
+      "weakness_ids": [
+        "ASVS:3.4.2",
+        "ASVS:8.3.1"
+      ],
+      "affected_component": {
+        "pack": "backend-core",
+        "framework": "Express",
+        "dependency": "express",
+        "file": "app.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for API-02.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for BACKEND.HTTP.CORS_WILDCARD.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:BACKEND.HTTP.ERROR_DISCLOSURE:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "BACKEND.HTTP.ERROR_DISCLOSURE#positive",
+      "rule_id": "BACKEND.HTTP.ERROR_DISCLOSURE",
+      "control_id": "API-10",
+      "weakness_ids": [
+        "CWE-209",
+        "ASVS:16.5.1",
+        "ASVS:16.5.3"
+      ],
+      "affected_component": {
+        "pack": "backend-core",
+        "framework": "Fastify",
+        "dependency": "fastify",
+        "file": "app.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Return generic client-safe error responses and log stack traces or internal exception details only to restricted server-side telemetry.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for BACKEND.HTTP.ERROR_DISCLOSURE.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:BACKEND.HTTP.ERROR_DISCLOSURE:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "BACKEND.HTTP.ERROR_DISCLOSURE#negative",
+      "rule_id": "BACKEND.HTTP.ERROR_DISCLOSURE",
+      "control_id": "API-10",
+      "weakness_ids": [
+        "CWE-209",
+        "ASVS:16.5.1",
+        "ASVS:16.5.3"
+      ],
+      "affected_component": {
+        "pack": "backend-core",
+        "framework": "Fastify",
+        "dependency": "fastify",
+        "file": "app.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for API-10.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for BACKEND.HTTP.ERROR_DISCLOSURE.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:BACKEND.HTTP.FORWARDED_HEADER:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "BACKEND.HTTP.FORWARDED_HEADER#positive",
+      "rule_id": "BACKEND.HTTP.FORWARDED_HEADER",
+      "control_id": "API-15",
+      "weakness_ids": [
+        "ASVS:4.1.3",
+        "ASVS:15.3.4"
+      ],
+      "affected_component": {
+        "pack": "backend-core",
+        "framework": "Koa",
+        "dependency": "koa",
+        "file": "app.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Configure explicit trusted proxy hops/CIDRs instead of trusting arbitrary X-Forwarded-* headers or wildcard trust-proxy settings.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for BACKEND.HTTP.FORWARDED_HEADER.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:BACKEND.HTTP.FORWARDED_HEADER:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "BACKEND.HTTP.FORWARDED_HEADER#negative",
+      "rule_id": "BACKEND.HTTP.FORWARDED_HEADER",
+      "control_id": "API-15",
+      "weakness_ids": [
+        "ASVS:4.1.3",
+        "ASVS:15.3.4"
+      ],
+      "affected_component": {
+        "pack": "backend-core",
+        "framework": "Koa",
+        "dependency": "koa",
+        "file": "app.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for API-15.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for BACKEND.HTTP.FORWARDED_HEADER.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:BACKEND.API.PRIVILEGED_FIELD:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "BACKEND.API.PRIVILEGED_FIELD#positive",
+      "rule_id": "BACKEND.API.PRIVILEGED_FIELD",
+      "control_id": "BIZ-02",
+      "weakness_ids": [
+        "ASVS:8.1.2",
+        "ASVS:8.2.3"
+      ],
+      "affected_component": {
+        "pack": "backend-core",
+        "framework": "Hono",
+        "dependency": "hono",
+        "file": "app.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Restrict writable request body fields to an explicit allowlist and reject privileged/role fields on untrusted endpoints.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for BACKEND.API.PRIVILEGED_FIELD.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:BACKEND.API.PRIVILEGED_FIELD:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "BACKEND.API.PRIVILEGED_FIELD#negative",
+      "rule_id": "BACKEND.API.PRIVILEGED_FIELD",
+      "control_id": "BIZ-02",
+      "weakness_ids": [
+        "ASVS:8.1.2",
+        "ASVS:8.2.3"
+      ],
+      "affected_component": {
+        "pack": "backend-core",
+        "framework": "Hono",
+        "dependency": "hono",
+        "file": "app.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for BIZ-02.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for BACKEND.API.PRIVILEGED_FIELD.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:BACKEND.AUTHZ.TENANT_ONLY_RETURN:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "BACKEND.AUTHZ.TENANT_ONLY_RETURN#positive",
+      "rule_id": "BACKEND.AUTHZ.TENANT_ONLY_RETURN",
+      "control_id": "BIZ-01",
+      "weakness_ids": [
+        "CWE-639",
+        "ASVS:8.2.2",
+        "ASVS:8.3.3"
+      ],
+      "affected_component": {
+        "pack": "backend-core",
+        "framework": "Express",
+        "dependency": "express",
+        "file": "access.mjs"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Enforce server-side object-level authorization binding every resource lookup to the authenticated principal/tenant rather than caller-supplied identifiers.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for BACKEND.AUTHZ.TENANT_ONLY_RETURN.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:BACKEND.AUTHZ.TENANT_ONLY_RETURN:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "BACKEND.AUTHZ.TENANT_ONLY_RETURN#negative",
+      "rule_id": "BACKEND.AUTHZ.TENANT_ONLY_RETURN",
+      "control_id": "BIZ-01",
+      "weakness_ids": [
+        "CWE-639",
+        "ASVS:8.2.2",
+        "ASVS:8.3.3"
+      ],
+      "affected_component": {
+        "pack": "backend-core",
+        "framework": "Express",
+        "dependency": "express",
+        "file": "access.mjs"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for BIZ-01.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for BACKEND.AUTHZ.TENANT_ONLY_RETURN.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:REACT.DOM.RAW_HTML:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "REACT.DOM.RAW_HTML#positive",
+      "rule_id": "REACT.DOM.RAW_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "react-next",
+        "framework": "React",
+        "dependency": "react",
+        "file": "view.tsx"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Replace raw HTML/DOM injection or unsafe sanitizer bypass with framework-escaped text rendering or an audited strict sanitizer.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for REACT.DOM.RAW_HTML.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:REACT.DOM.RAW_HTML:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "REACT.DOM.RAW_HTML#negative",
+      "rule_id": "REACT.DOM.RAW_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "react-next",
+        "framework": "React",
+        "dependency": "react",
+        "file": "view.tsx"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for ANG-01.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for REACT.DOM.RAW_HTML.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:NEXT.BUILD.PUBLIC_SECRET_NAME:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "NEXT.BUILD.PUBLIC_SECRET_NAME#positive",
+      "rule_id": "NEXT.BUILD.PUBLIC_SECRET_NAME",
+      "control_id": "ANG-12",
+      "weakness_ids": [
+        "ASVS:13.4.2",
+        "ASVS:13.4.7"
+      ],
+      "affected_component": {
+        "pack": "react-next",
+        "framework": "Next.js",
+        "dependency": "next",
+        "file": "app.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Remove sensitive credentials from public client-exposed build env prefixes and disable public browser source-map emission in production builds.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for NEXT.BUILD.PUBLIC_SECRET_NAME.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:NEXT.BUILD.PUBLIC_SECRET_NAME:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "NEXT.BUILD.PUBLIC_SECRET_NAME#negative",
+      "rule_id": "NEXT.BUILD.PUBLIC_SECRET_NAME",
+      "control_id": "ANG-12",
+      "weakness_ids": [
+        "ASVS:13.4.2",
+        "ASVS:13.4.7"
+      ],
+      "affected_component": {
+        "pack": "react-next",
+        "framework": "Next.js",
+        "dependency": "next",
+        "file": "app.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for ANG-12.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for NEXT.BUILD.PUBLIC_SECRET_NAME.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:NEXT.BUILD.BROWSER_SOURCEMAPS:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "NEXT.BUILD.BROWSER_SOURCEMAPS#positive",
+      "rule_id": "NEXT.BUILD.BROWSER_SOURCEMAPS",
+      "control_id": "ANG-12",
+      "weakness_ids": [
+        "ASVS:13.4.2",
+        "ASVS:13.4.7"
+      ],
+      "affected_component": {
+        "pack": "react-next",
+        "framework": "Next.js",
+        "dependency": "next",
+        "file": "next.config.mjs"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Remove sensitive credentials from public client-exposed build env prefixes and disable public browser source-map emission in production builds.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for NEXT.BUILD.BROWSER_SOURCEMAPS.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:NEXT.BUILD.BROWSER_SOURCEMAPS:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "NEXT.BUILD.BROWSER_SOURCEMAPS#negative",
+      "rule_id": "NEXT.BUILD.BROWSER_SOURCEMAPS",
+      "control_id": "ANG-12",
+      "weakness_ids": [
+        "ASVS:13.4.2",
+        "ASVS:13.4.7"
+      ],
+      "affected_component": {
+        "pack": "react-next",
+        "framework": "Next.js",
+        "dependency": "next",
+        "file": "next.config.mjs"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for ANG-12.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for NEXT.BUILD.BROWSER_SOURCEMAPS.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:VUE.DOM.RAW_HTML:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "VUE.DOM.RAW_HTML#positive",
+      "rule_id": "VUE.DOM.RAW_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "vue-nuxt",
+        "framework": "Vue",
+        "dependency": "vue",
+        "file": "View.vue"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Replace raw HTML/DOM injection or unsafe sanitizer bypass with framework-escaped text rendering or an audited strict sanitizer.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for VUE.DOM.RAW_HTML.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:VUE.DOM.RAW_HTML:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "VUE.DOM.RAW_HTML#negative",
+      "rule_id": "VUE.DOM.RAW_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "vue-nuxt",
+        "framework": "Vue",
+        "dependency": "vue",
+        "file": "View.vue"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for ANG-01.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for VUE.DOM.RAW_HTML.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:NUXT.CONFIG.PUBLIC_SECRET_NAME:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "NUXT.CONFIG.PUBLIC_SECRET_NAME#positive",
+      "rule_id": "NUXT.CONFIG.PUBLIC_SECRET_NAME",
+      "control_id": "ANG-12",
+      "weakness_ids": [
+        "ASVS:13.4.2",
+        "ASVS:13.4.7"
+      ],
+      "affected_component": {
+        "pack": "vue-nuxt",
+        "framework": "Nuxt",
+        "dependency": "nuxt",
+        "file": "app.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Remove sensitive credentials from public client-exposed build env prefixes and disable public browser source-map emission in production builds.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for NUXT.CONFIG.PUBLIC_SECRET_NAME.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:NUXT.CONFIG.PUBLIC_SECRET_NAME:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "NUXT.CONFIG.PUBLIC_SECRET_NAME#negative",
+      "rule_id": "NUXT.CONFIG.PUBLIC_SECRET_NAME",
+      "control_id": "ANG-12",
+      "weakness_ids": [
+        "ASVS:13.4.2",
+        "ASVS:13.4.7"
+      ],
+      "affected_component": {
+        "pack": "vue-nuxt",
+        "framework": "Nuxt",
+        "dependency": "nuxt",
+        "file": "app.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for ANG-12.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for NUXT.CONFIG.PUBLIC_SECRET_NAME.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:SVELTE.DOM.RAW_HTML:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "SVELTE.DOM.RAW_HTML#positive",
+      "rule_id": "SVELTE.DOM.RAW_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "svelte-kit",
+        "framework": "Svelte",
+        "dependency": "svelte",
+        "file": "View.svelte"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Replace raw HTML/DOM injection or unsafe sanitizer bypass with framework-escaped text rendering or an audited strict sanitizer.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for SVELTE.DOM.RAW_HTML.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:SVELTE.DOM.RAW_HTML:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "SVELTE.DOM.RAW_HTML#negative",
+      "rule_id": "SVELTE.DOM.RAW_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "svelte-kit",
+        "framework": "Svelte",
+        "dependency": "svelte",
+        "file": "View.svelte"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for ANG-01.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for SVELTE.DOM.RAW_HTML.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:KIT.ENV.PUBLIC_SECRET_NAME:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "KIT.ENV.PUBLIC_SECRET_NAME#positive",
+      "rule_id": "KIT.ENV.PUBLIC_SECRET_NAME",
+      "control_id": "ANG-12",
+      "weakness_ids": [
+        "ASVS:13.4.2",
+        "ASVS:13.4.7"
+      ],
+      "affected_component": {
+        "pack": "svelte-kit",
+        "framework": "SvelteKit",
+        "dependency": "@sveltejs/kit",
+        "file": "env.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Remove sensitive credentials from public client-exposed build env prefixes and disable public browser source-map emission in production builds.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for KIT.ENV.PUBLIC_SECRET_NAME.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:KIT.ENV.PUBLIC_SECRET_NAME:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "KIT.ENV.PUBLIC_SECRET_NAME#negative",
+      "rule_id": "KIT.ENV.PUBLIC_SECRET_NAME",
+      "control_id": "ANG-12",
+      "weakness_ids": [
+        "ASVS:13.4.2",
+        "ASVS:13.4.7"
+      ],
+      "affected_component": {
+        "pack": "svelte-kit",
+        "framework": "SvelteKit",
+        "dependency": "@sveltejs/kit",
+        "file": "env.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for ANG-12.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for KIT.ENV.PUBLIC_SECRET_NAME.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:EXPRESS.PROXY.TRUST_ALL:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "EXPRESS.PROXY.TRUST_ALL#positive",
+      "rule_id": "EXPRESS.PROXY.TRUST_ALL",
+      "control_id": "API-15",
+      "weakness_ids": [
+        "ASVS:4.1.3",
+        "ASVS:15.3.4"
+      ],
+      "affected_component": {
+        "pack": "express-fastify",
+        "framework": "Express",
+        "dependency": "express",
+        "file": "app.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Configure explicit trusted proxy hops/CIDRs instead of trusting arbitrary X-Forwarded-* headers or wildcard trust-proxy settings.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for EXPRESS.PROXY.TRUST_ALL.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:EXPRESS.PROXY.TRUST_ALL:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "EXPRESS.PROXY.TRUST_ALL#negative",
+      "rule_id": "EXPRESS.PROXY.TRUST_ALL",
+      "control_id": "API-15",
+      "weakness_ids": [
+        "ASVS:4.1.3",
+        "ASVS:15.3.4"
+      ],
+      "affected_component": {
+        "pack": "express-fastify",
+        "framework": "Express",
+        "dependency": "express",
+        "file": "app.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for API-15.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for EXPRESS.PROXY.TRUST_ALL.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:FASTIFY.PROXY.TRUST_ALL:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "FASTIFY.PROXY.TRUST_ALL#positive",
+      "rule_id": "FASTIFY.PROXY.TRUST_ALL",
+      "control_id": "API-15",
+      "weakness_ids": [
+        "ASVS:4.1.3",
+        "ASVS:15.3.4"
+      ],
+      "affected_component": {
+        "pack": "express-fastify",
+        "framework": "Fastify",
+        "dependency": "fastify",
+        "file": "app.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Configure explicit trusted proxy hops/CIDRs instead of trusting arbitrary X-Forwarded-* headers or wildcard trust-proxy settings.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for FASTIFY.PROXY.TRUST_ALL.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:FASTIFY.PROXY.TRUST_ALL:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "FASTIFY.PROXY.TRUST_ALL#negative",
+      "rule_id": "FASTIFY.PROXY.TRUST_ALL",
+      "control_id": "API-15",
+      "weakness_ids": [
+        "ASVS:4.1.3",
+        "ASVS:15.3.4"
+      ],
+      "affected_component": {
+        "pack": "express-fastify",
+        "framework": "Fastify",
+        "dependency": "fastify",
+        "file": "app.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for API-15.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for FASTIFY.PROXY.TRUST_ALL.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:FASTIFY.VALIDATION.HANDLER_REVIEW:positive",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "FASTIFY.VALIDATION.HANDLER_REVIEW#positive",
+      "rule_id": "FASTIFY.VALIDATION.HANDLER_REVIEW",
+      "control_id": "API-01",
+      "weakness_ids": [
+        "CWE-915",
+        "ASVS:2.2.1",
+        "ASVS:15.3.3"
+      ],
+      "affected_component": {
+        "pack": "express-fastify",
+        "framework": "Fastify",
+        "dependency": "fastify",
+        "file": "app.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "HEURISTIC_REVIEW_ONLY",
+      "approved_fix_evidence": "Enforce strict schema/DTO validation on route handlers and explicitly allowlist permitted input fields.",
+      "approved_test_evidence": "Verify candidate triggers on vulnerable snippet and clears on paired negative snippet via scripts/benchmark_scanner.py for FASTIFY.VALIDATION.HANDLER_REVIEW.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "indicator:FASTIFY.VALIDATION.HANDLER_REVIEW:negative",
+      "suite_id": "indicator-fixtures",
+      "source_case_ref": "FASTIFY.VALIDATION.HANDLER_REVIEW#negative",
+      "rule_id": "FASTIFY.VALIDATION.HANDLER_REVIEW",
+      "control_id": "API-01",
+      "weakness_ids": [
+        "CWE-915",
+        "ASVS:2.2.1",
+        "ASVS:15.3.3"
+      ],
+      "affected_component": {
+        "pack": "express-fastify",
+        "framework": "Fastify",
+        "dependency": "fastify",
+        "file": "app.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control already implements approved safe pattern for API-01.",
+      "approved_test_evidence": "Verify zero false-positive candidate emission and scope isolation PASS via scripts/benchmark_scanner.py for FASTIFY.VALIDATION.HANDLER_REVIEW.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:direct-http",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "direct-http",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Use parameterized queries or bound placeholders exclusively so untrusted request data is never interpolated into SQL text.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify parameterized query remediation eliminates PY.FLASK.SQL.REQUEST_FLOW candidate for 'direct-http'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:form-alias",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "form-alias",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Use parameterized queries or bound placeholders exclusively so untrusted request data is never interpolated into SQL text.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify parameterized query remediation eliminates PY.FLASK.SQL.REQUEST_FLOW candidate for 'form-alias'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:percent-format",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "percent-format",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Use parameterized queries or bound placeholders exclusively so untrusted request data is never interpolated into SQL text.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify parameterized query remediation eliminates PY.FLASK.SQL.REQUEST_FLOW candidate for 'percent-format'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:literal-format",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "literal-format",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Use parameterized queries or bound placeholders exclusively so untrusted request data is never interpolated into SQL text.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify parameterized query remediation eliminates PY.FLASK.SQL.REQUEST_FLOW candidate for 'literal-format'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:branch-flow",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "branch-flow",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Use parameterized queries or bound placeholders exclusively so untrusted request data is never interpolated into SQL text.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify parameterized query remediation eliminates PY.FLASK.SQL.REQUEST_FLOW candidate for 'branch-flow'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:helper-flow",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "helper-flow",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Use parameterized queries or bound placeholders exclusively so untrusted request data is never interpolated into SQL text.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify parameterized query remediation eliminates PY.FLASK.SQL.REQUEST_FLOW candidate for 'helper-flow'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:context-manager",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "context-manager",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Use parameterized queries or bound placeholders exclusively so untrusted request data is never interpolated into SQL text.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify parameterized query remediation eliminates PY.FLASK.SQL.REQUEST_FLOW candidate for 'context-manager'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:aliased-import",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "aliased-import",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Use parameterized queries or bound placeholders exclusively so untrusted request data is never interpolated into SQL text.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify parameterized query remediation eliminates PY.FLASK.SQL.REQUEST_FLOW candidate for 'aliased-import'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:bound-parameter",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "bound-parameter",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (constant SQL and separate bound value): already conforms to API-07 safe query construction.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify 'bound-parameter' produces no false-positive candidate.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:reassigned",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "reassigned",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (tainted local overwritten by trusted literal): already conforms to API-07 safe query construction.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify 'reassigned' produces no false-positive candidate.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:comment-only",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "comment-only",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (text is not executable syntax): already conforms to API-07 safe query construction.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify 'comment-only' produces no false-positive candidate.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:integer-coercion",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "integer-coercion",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (numeric conversion constrains interpolated value): already conforms to API-07 safe query construction.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify 'integer-coercion' produces no false-positive candidate.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:allowlisted-choice",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "allowlisted-choice",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (only fixed query fragments selected by branch): already conforms to API-07 safe query construction.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify 'allowlisted-choice' produces no false-positive candidate.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "sql-flow:parameter-in-branch",
+      "suite_id": "sql-flow-fixtures",
+      "source_case_ref": "parameter-in-branch",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "app.py"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (parameterized call in unsupported branch): already conforms to API-07 safe query construction.",
+      "approved_test_evidence": "Run scripts/benchmark_sql_flow.py and verify 'parameter-in-branch' produces no false-positive candidate.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:py-format",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "py-format",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "view.py"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Use parameterized queries or bound placeholders exclusively so untrusted request data is never interpolated into SQL text. (Case rationale: HTTP input in formatted query text.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'py-format'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:py-bound",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "py-bound",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "view.py"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (Parameter is passed separately): preserves safe pattern for API-07; do not tune rules on this holdout corpus.",
+      "approved_test_evidence": "Verify non-regression via scripts/benchmark_holdout.py for 'py-bound' without tuning on holdout fixtures.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:py-loop",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "py-loop",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "view.py"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Use parameterized queries or bound placeholders exclusively so untrusted request data is never interpolated into SQL text. (Case rationale: Input in query inside unsupported loop.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'py-loop'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:py-fixed",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "py-fixed",
+      "rule_id": "PY.FLASK.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "python-sql-flow",
+        "framework": "Flask",
+        "dependency": "Flask",
+        "file": "view.py"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (Request read but query literal): preserves safe pattern for API-07; do not tune rules on this holdout corpus.",
+      "approved_test_evidence": "Verify non-regression via scripts/benchmark_holdout.py for 'py-fixed' without tuning on holdout fixtures.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:dom-template",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "dom-template",
+      "rule_id": "JS.DOM.LOCATION_TO_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-dom-flow",
+        "framework": "React",
+        "dependency": "react",
+        "file": "render.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Replace raw HTML/DOM injection or unsafe sanitizer bypass with framework-escaped text rendering or an audited strict sanitizer. (Case rationale: Location data inserted into HTML template.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'dom-template'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:dom-text",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "dom-text",
+      "rule_id": "JS.DOM.LOCATION_TO_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-dom-flow",
+        "framework": "React",
+        "dependency": "react",
+        "file": "render.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (Text sink does not interpret markup): preserves safe pattern for ANG-01; do not tune rules on this holdout corpus.",
+      "approved_test_evidence": "Verify non-regression via scripts/benchmark_holdout.py for 'dom-text' without tuning on holdout fixtures.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:dom-transform",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "dom-transform",
+      "rule_id": "JS.DOM.LOCATION_TO_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-dom-flow",
+        "framework": "React",
+        "dependency": "react",
+        "file": "render.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Replace raw HTML/DOM injection or unsafe sanitizer bypass with framework-escaped text rendering or an audited strict sanitizer. (Case rationale: Decoded location input remains raw markup; unsupported transformation may miss.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'dom-transform'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:dom-fixed",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "dom-fixed",
+      "rule_id": "JS.DOM.LOCATION_TO_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-dom-flow",
+        "framework": "React",
+        "dependency": "react",
+        "file": "render.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (Literal markup unrelated to input): preserves safe pattern for ANG-01; do not tune rules on this holdout corpus.",
+      "approved_test_evidence": "Verify non-regression via scripts/benchmark_holdout.py for 'dom-fixed' without tuning on holdout fixtures.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:sql-template",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "sql-template",
+      "rule_id": "JS.NODE.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "js-sql-flow",
+        "framework": "Express",
+        "dependency": "express",
+        "file": "route.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Use parameterized queries or bound placeholders exclusively so untrusted request data is never interpolated into SQL text. (Case rationale: Query parameter incorporated in text.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'sql-template'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:sql-param",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "sql-param",
+      "rule_id": "JS.NODE.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "js-sql-flow",
+        "framework": "Express",
+        "dependency": "express",
+        "file": "route.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (Driver parameters distinct from SQL text): preserves safe pattern for API-07; do not tune rules on this holdout corpus.",
+      "approved_test_evidence": "Verify non-regression via scripts/benchmark_holdout.py for 'sql-param' without tuning on holdout fixtures.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:sql-helper",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "sql-helper",
+      "rule_id": "JS.NODE.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "js-sql-flow",
+        "framework": "Express",
+        "dependency": "express",
+        "file": "route.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Use parameterized queries or bound placeholders exclusively so untrusted request data is never interpolated into SQL text. (Case rationale: Data reaches SQL through local helper; cross-call analysis may miss.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'sql-helper'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:sql-static",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "sql-static",
+      "rule_id": "JS.NODE.SQL.REQUEST_FLOW",
+      "control_id": "API-07",
+      "weakness_ids": [
+        "CWE-89",
+        "ASVS:1.2.4",
+        "WSTG:WSTG-v42-INPV-05"
+      ],
+      "affected_component": {
+        "pack": "js-sql-flow",
+        "framework": "Express",
+        "dependency": "express",
+        "file": "route.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (Fixed query even when request is read): preserves safe pattern for API-07; do not tune rules on this holdout corpus.",
+      "approved_test_evidence": "Verify non-regression via scripts/benchmark_holdout.py for 'sql-static' without tuning on holdout fixtures.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:pages-template",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "pages-template",
+      "rule_id": "JS.NEXT.SSR.REQUEST_TO_RAW_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-ssr-flow",
+        "framework": "Next.js",
+        "dependency": "next",
+        "file": "pages/item.tsx"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Replace raw HTML/DOM injection or unsafe sanitizer bypass with framework-escaped text rendering or an audited strict sanitizer. (Case rationale: Request-derived prop in raw JSX.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'pages-template'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:pages-text",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "pages-text",
+      "rule_id": "JS.NEXT.SSR.REQUEST_TO_RAW_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-ssr-flow",
+        "framework": "Next.js",
+        "dependency": "next",
+        "file": "pages/item.tsx"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (Ordinary JSX text): preserves safe pattern for ANG-01; do not tune rules on this holdout corpus.",
+      "approved_test_evidence": "Verify non-regression via scripts/benchmark_holdout.py for 'pages-text' without tuning on holdout fixtures.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:app-template",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "app-template",
+      "rule_id": "JS.NEXT.APP.REQUEST_TO_RAW_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-ssr-flow",
+        "framework": "Next.js",
+        "dependency": "next",
+        "file": "app/item/page.tsx"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Replace raw HTML/DOM injection or unsafe sanitizer bypass with framework-escaped text rendering or an audited strict sanitizer. (Case rationale: Awaited params into raw render.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'app-template'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:app-text",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "app-text",
+      "rule_id": "JS.NEXT.APP.REQUEST_TO_RAW_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-ssr-flow",
+        "framework": "Next.js",
+        "dependency": "next",
+        "file": "app/item/page.tsx"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (Normal text child): preserves safe pattern for ANG-01; do not tune rules on this holdout corpus.",
+      "approved_test_evidence": "Verify non-regression via scripts/benchmark_holdout.py for 'app-text' without tuning on holdout fixtures.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:angular-template",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "angular-template",
+      "rule_id": "JS.ANGULAR.SSR.REQUEST_TO_DOCUMENT",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-ssr-flow",
+        "framework": "Angular",
+        "dependency": "@angular/core",
+        "file": "src/server.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Replace raw HTML/DOM injection or unsafe sanitizer bypass with framework-escaped text rendering or an audited strict sanitizer. (Case rationale: Request-derived rendered document.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'angular-template'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:angular-fixed",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "angular-fixed",
+      "rule_id": "JS.ANGULAR.SSR.REQUEST_TO_DOCUMENT",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-ssr-flow",
+        "framework": "Angular",
+        "dependency": "@angular/core",
+        "file": "src/server.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (Static document; request in unrelated option): preserves safe pattern for ANG-01; do not tune rules on this holdout corpus.",
+      "approved_test_evidence": "Verify non-regression via scripts/benchmark_holdout.py for 'angular-fixed' without tuning on holdout fixtures.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:nuxt-template",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "nuxt-template",
+      "rule_id": "JS.NUXT.SSR.REQUEST_TO_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-ssr-flow",
+        "framework": "Nuxt",
+        "dependency": "nuxt",
+        "file": "server/routes/item.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Replace raw HTML/DOM injection or unsafe sanitizer bypass with framework-escaped text rendering or an audited strict sanitizer. (Case rationale: Query data in explicit HTML response.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'nuxt-template'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:nuxt-fixed",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "nuxt-fixed",
+      "rule_id": "JS.NUXT.SSR.REQUEST_TO_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-ssr-flow",
+        "framework": "Nuxt",
+        "dependency": "nuxt",
+        "file": "server/routes/item.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (Static explicit HTML response): preserves safe pattern for ANG-01; do not tune rules on this holdout corpus.",
+      "approved_test_evidence": "Verify non-regression via scripts/benchmark_holdout.py for 'nuxt-fixed' without tuning on holdout fixtures.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:kit-template",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "kit-template",
+      "rule_id": "JS.SVELTEKIT.SSR.REQUEST_TO_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-ssr-flow",
+        "framework": "SvelteKit",
+        "dependency": "@sveltejs/kit",
+        "file": "src/routes/item/+server.ts"
+      },
+      "expected_candidate": true,
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Replace raw HTML/DOM injection or unsafe sanitizer bypass with framework-escaped text rendering or an audited strict sanitizer. (Case rationale: Route param reaches explicit HTML body.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'kit-template'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:kit-fixed",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "kit-fixed",
+      "rule_id": "JS.SVELTEKIT.SSR.REQUEST_TO_HTML",
+      "control_id": "ANG-01",
+      "weakness_ids": [
+        "CWE-79",
+        "ASVS:1.2.1",
+        "ASVS:1.2.3"
+      ],
+      "affected_component": {
+        "pack": "js-ssr-flow",
+        "framework": "SvelteKit",
+        "dependency": "@sveltejs/kit",
+        "file": "src/routes/item/+server.ts"
+      },
+      "expected_candidate": false,
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (Static response body): preserves safe pattern for ANG-01; do not tune rules on this holdout corpus.",
+      "approved_test_evidence": "Verify non-regression via scripts/benchmark_holdout.py for 'kit-fixed' without tuning on holdout fixtures.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:auth-caller",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "auth-caller",
+      "rule_id": "JS.NODE.AUTHZ.RESOURCE_SCOPE",
+      "control_id": "BIZ-01",
+      "weakness_ids": [
+        "CWE-639",
+        "ASVS:8.2.2",
+        "ASVS:8.3.3"
+      ],
+      "affected_component": {
+        "pack": "js-authz-flow",
+        "framework": "Fastify",
+        "dependency": "fastify",
+        "file": "route.ts"
+      },
+      "expected_candidate": "CALLER_SCOPE_REVIEW",
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Enforce server-side object-level authorization binding every resource lookup to the authenticated principal/tenant rather than caller-supplied identifiers. (Case rationale: Caller supplies tenant selector.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'auth-caller'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:auth-owner",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "auth-owner",
+      "rule_id": "JS.NODE.AUTHZ.RESOURCE_SCOPE",
+      "control_id": "BIZ-01",
+      "weakness_ids": [
+        "CWE-639",
+        "ASVS:8.2.2",
+        "ASVS:8.3.3"
+      ],
+      "affected_component": {
+        "pack": "js-authz-flow",
+        "framework": "Fastify",
+        "dependency": "fastify",
+        "file": "route.ts"
+      },
+      "expected_candidate": "PRINCIPAL_SCOPE_EVIDENCE",
+      "expected_confirmation": "SAFE_NEGATIVE",
+      "approved_fix_evidence": "Negative control (Syntactic local owner predicate only): preserves safe pattern for BIZ-01; do not tune rules on this holdout corpus.",
+      "approved_test_evidence": "Verify non-regression via scripts/benchmark_holdout.py for 'auth-owner' without tuning on holdout fixtures.",
+      "is_negative_control": true,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:auth-missing",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "auth-missing",
+      "rule_id": "JS.NODE.AUTHZ.RESOURCE_SCOPE",
+      "control_id": "BIZ-01",
+      "weakness_ids": [
+        "CWE-639",
+        "ASVS:8.2.2",
+        "ASVS:8.3.3"
+      ],
+      "affected_component": {
+        "pack": "js-authz-flow",
+        "framework": "Fastify",
+        "dependency": "fastify",
+        "file": "route.ts"
+      },
+      "expected_candidate": "MISSING_LOCAL_SCOPE_REVIEW",
+      "expected_confirmation": "REQUIRES_DYNAMIC_OR_MANUAL_CONFIRMATION",
+      "approved_fix_evidence": "Enforce server-side object-level authorization binding every resource lookup to the authenticated principal/tenant rather than caller-supplied identifiers. (Case rationale: Object selector without local scope.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'auth-missing'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:auth-unknown",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "auth-unknown",
+      "rule_id": "JS.NODE.AUTHZ.RESOURCE_SCOPE",
+      "control_id": "BIZ-01",
+      "weakness_ids": [
+        "CWE-639",
+        "ASVS:8.2.2",
+        "ASVS:8.3.3"
+      ],
+      "affected_component": {
+        "pack": "js-authz-flow",
+        "framework": "Fastify",
+        "dependency": "fastify",
+        "file": "route.ts"
+      },
+      "expected_candidate": "UNKNOWN_RESOURCE_SCOPE",
+      "expected_confirmation": "PARTIAL_REVIEW",
+      "approved_fix_evidence": "Enforce server-side object-level authorization binding every resource lookup to the authenticated principal/tenant rather than caller-supplied identifiers. (Case rationale: Collection without filter.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'auth-unknown'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    },
+    {
+      "case_id": "semantic-holdout:auth-unsupported",
+      "suite_id": "semantic-holdout-v1",
+      "source_case_ref": "auth-unsupported",
+      "rule_id": "JS.NODE.AUTHZ.RESOURCE_SCOPE",
+      "control_id": "BIZ-01",
+      "weakness_ids": [
+        "CWE-639",
+        "ASVS:8.2.2",
+        "ASVS:8.3.3"
+      ],
+      "affected_component": {
+        "pack": "js-authz-flow",
+        "framework": "Fastify",
+        "dependency": "fastify",
+        "file": "route.ts"
+      },
+      "expected_candidate": "PARTIAL",
+      "expected_confirmation": "PARTIAL_REVIEW",
+      "approved_fix_evidence": "Enforce server-side object-level authorization binding every resource lookup to the authenticated principal/tenant rather than caller-supplied identifiers. (Case rationale: Nested logical predicate needs review.)",
+      "approved_test_evidence": "Verify classification/candidate behavior via scripts/benchmark_holdout.py and pair with dynamic or manual review for 'auth-unsupported'.",
+      "is_negative_control": false,
+      "license": "MIT"
+    }
+  ]
+}
