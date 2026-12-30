@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "kind": "MASTG_EDITION_BRIDGE_AUDIT",
+  "audit_date": "2026-12-30",
+  "issue_ref": "#276",
+  "related_issues": [
+    "#152",
+    "#274",
+    "#275",
+    "#273"
+  ],
+  "pinned_sources": {
+    "MASTG": {
+      "version": "2.0.0",
+      "revision": "990472dbcffe126f5556045d60270c4ffdfdde72",
+      "url": "https://github.com/OWASP/mastg/tree/990472dbcffe126f5556045d60270c4ffdfdde72",
+      "files_inspected": 292
+    },
+    "MASWE": {
+      "version": "1.0.0",
+      "revision": "308b82b4bbe29166934fb5a621b40471cfea61db",
+      "url": "https://github.com/OWASP/maswe/tree/308b82b4bbe29166934fb5a621b40471cfea61db",
+      "files_inspected": 78
+    }
+  },
+  "summary": {
+    "explicit_bridges": 192,
+    "ambiguous_bridges": 4,
+    "unresolved_bridges": 4,
+    "mapped_mastg_tests_affected": 0,
+    "unmapped_mastg_identities": 277,
+    "automated_resolution": "RETAINED_FAIL_CLOSED",
+    "device_execution": "NOT_RUN",
+    "independent_human_review": "NOT_RUN",
+    "safety_claim": "NONE"
+  },
+  "ambiguous_bridges": [
+    {
+      "mastg_id": "MASTG-TEST-0206",
+      "mastg_path": "tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0206.md",
+      "platform": "android",
+      "title": "Undeclared PII in Network Traffic Capture",
+      "beta_weakness": "MASWE-0108",
+      "status": "AMBIGUOUS_BETA_BRIDGE",
+      "publisher_candidates": [
+        "MASWE-0073",
+        "MASWE-0074"
+      ],
+      "advisory_observation": "Topically aligns with MASWE-0073 (Inadequate Data Collection Declarations), but pinned MASWE metadata lists MASWE-0108 on both MASWE-0073 and MASWE-0074. Retain AMBIGUOUS_BETA_BRIDGE until upstream publisher disambiguates.",
+      "resolution_status": "PENDING_UPSTREAM_PUBLISHER_CLARIFICATION"
+    },
+    {
+      "mastg_id": "MASTG-TEST-0281",
+      "mastg_path": "tests-beta/ios/MASVS-PRIVACY/MASTG-TEST-0281.md",
+      "platform": "ios",
+      "title": "Undeclared Known Tracking Domains",
+      "beta_weakness": "MASWE-0108",
+      "status": "AMBIGUOUS_BETA_BRIDGE",
+      "publisher_candidates": [
+        "MASWE-0073",
+        "MASWE-0074"
+      ],
+      "advisory_observation": "Topically aligns with MASWE-0074 (Inadequate Tracking Domains Declarations), but pinned MASWE metadata lists MASWE-0108 on both MASWE-0073 and MASWE-0074. Retain AMBIGUOUS_BETA_BRIDGE until upstream publisher disambiguates.",
+      "resolution_status": "PENDING_UPSTREAM_PUBLISHER_CLARIFICATION"
+    },
+    {
+      "mastg_id": "MASTG-TEST-0307",
+      "mastg_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0307.md",
+      "platform": "android",
+      "title": "References to Asymmetric Key Pairs Used For Multiple Purposes",
+      "beta_weakness": "MASWE-0012",
+      "status": "AMBIGUOUS_BETA_BRIDGE",
+      "publisher_candidates": [
+        "MASWE-0007",
+        "MASWE-0009",
+        "MASWE-0010"
+      ],
+      "advisory_observation": "Multi-purpose asymmetric key reuse spans encryption (MASWE-0007), MAC (MASWE-0009), and signature generation (MASWE-0010); pinned metadata legitimately maps MASWE-0012 to all three. Retain AMBIGUOUS_BETA_BRIDGE.",
+      "resolution_status": "PENDING_UPSTREAM_PUBLISHER_CLARIFICATION"
+    },
+    {
+      "mastg_id": "MASTG-TEST-0308",
+      "mastg_path": "tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0308.md",
+      "platform": "android",
+      "title": "Runtime Use of Asymmetric Key Pairs Used For Multiple Purposes",
+      "beta_weakness": "MASWE-0012",
+      "status": "AMBIGUOUS_BETA_BRIDGE",
+      "publisher_candidates": [
+        "MASWE-0007",
+        "MASWE-0009",
+        "MASWE-0010"
+      ],
+      "advisory_observation": "Multi-purpose asymmetric key reuse spans encryption (MASWE-0007), MAC (MASWE-0009), and signature generation (MASWE-0010); pinned metadata legitimately maps MASWE-0012 to all three. Retain AMBIGUOUS_BETA_BRIDGE.",
+      "resolution_status": "PENDING_UPSTREAM_PUBLISHER_CLARIFICATION"
+    }
+  ],
+  "unresolved_bridges": [
+    {
+      "mastg_id": "MASTG-TEST-0240",
+      "mastg_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0240.md",
+      "platform": "ios",
+      "title": "Jailbreak Detection in Code",
+      "beta_weakness": "MASWE-0097",
+      "status": "UNRESOLVED_BETA_BRIDGE",
+      "publisher_candidates": [],
+      "advisory_observation": "No pinned MASWE file declares maswe-beta: MASWE-0097. MASWE-0051 (Root/Jailbreak Detection Not Implemented) omits the maswe-beta field in the pinned revision. Advisory note only; do not infer or hardcode a numeric bridge without an upstream publisher update.",
+      "resolution_status": "PENDING_UPSTREAM_PUBLISHER_METADATA"
+    },
+    {
+      "mastg_id": "MASTG-TEST-0241",
+      "mastg_path": "tests-beta/ios/MASVS-RESILIENCE/MASTG-TEST-0241.md",
+      "platform": "ios",
+      "title": "Runtime Use of Jailbreak Detection Techniques",
+      "beta_weakness": "MASWE-0097",
+      "status": "UNRESOLVED_BETA_BRIDGE",
+      "publisher_candidates": [],
+      "advisory_observation": "No pinned MASWE file declares maswe-beta: MASWE-0097. MASWE-0051 (Root/Jailbreak Detection Not Implemented) omits the maswe-beta field in the pinned revision. Advisory note only; do not infer or hardcode a numeric bridge without an upstream publisher update.",
+      "resolution_status": "PENDING_UPSTREAM_PUBLISHER_METADATA"
+    },
+    {
+      "mastg_id": "MASTG-TEST-0324",
+      "mastg_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0324.md",
+      "platform": "android",
+      "title": "References to Root Detection Mechanisms",
+      "beta_weakness": "MASWE-0097",
+      "status": "UNRESOLVED_BETA_BRIDGE",
+      "publisher_candidates": [],
+      "advisory_observation": "No pinned MASWE file declares maswe-beta: MASWE-0097. MASWE-0051 (Root/Jailbreak Detection Not Implemented) omits the maswe-beta field in the pinned revision. Advisory note only; do not infer or hardcode a numeric bridge without an upstream publisher update.",
+      "resolution_status": "PENDING_UPSTREAM_PUBLISHER_METADATA"
+    },
+    {
+      "mastg_id": "MASTG-TEST-0325",
+      "mastg_path": "tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0325.md",
+      "platform": "android",
+      "title": "Runtime Use of Root Detection Techniques",
+      "beta_weakness": "MASWE-0097",
+      "status": "UNRESOLVED_BETA_BRIDGE",
+      "publisher_candidates": [],
+      "advisory_observation": "No pinned MASWE file declares maswe-beta: MASWE-0097. MASWE-0051 (Root/Jailbreak Detection Not Implemented) omits the maswe-beta field in the pinned revision. Advisory note only; do not infer or hardcode a numeric bridge without an upstream publisher update.",
+      "resolution_status": "PENDING_UPSTREAM_PUBLISHER_METADATA"
+    }
+  ],
+  "limitations": [
+    "No automated bridge mapping is inferred or hardcoded; standards_inventory.py remains fail-closed.",
+    "None of the 15 mapped MASTG tests in standards-crosswalk.json is affected by the 4 ambiguous or 4 unresolved bridges.",
+    "277 unmapped MASTG identities remain unmapped and require scoped technical review before any new mapping.",
+    "Authorized Android/iOS real-device execution (#275, 72 platform rows) and independent human review (#273) remain NOT_RUN."
+  ]
+}
