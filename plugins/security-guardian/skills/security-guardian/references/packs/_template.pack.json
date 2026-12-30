@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pack_id": "example-pack-template",
+  "pack_version": 1,
+  "display_name": "Example Stack Review Pack Template",
+  "roles": [
+    "frontend"
+  ],
+  "frameworks": [],
+  "package_dependencies": [
+    "example-framework"
+  ],
+  "file_suffixes": [
+    ".ts",
+    ".tsx"
+  ],
+  "rules": [
+    {
+      "rule_id": "EXAMPLE.DOM.RAW_HTML",
+      "legacy_control_id": "ANG-06",
+      "label": "Example raw HTML sink requires manual review",
+      "pattern": "\\bsetRawHtml\\s*\\(",
+      "confidence": "medium",
+      "severity": "high",
+      "file_suffixes": [
+        ".ts",
+        ".tsx"
+      ]
+    }
+  ],
+  "limitations": [
+    "Text indicators only; no AST parser, taint analysis or runtime exploit proof.",
+    "Absence of a match does not certify that the target component is secure."
+  ]
+}

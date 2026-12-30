@@ -14,6 +14,9 @@ import json
 from pathlib import Path
 import re
 import sys
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+import security_packs as custom_packs_mod
 
 EXCLUDE_DIRS = {'.security-guardian', '.git', 'node_modules', '.angular', '.next', '.nx', 'dist', 'build',
  'coverage', '.dart_tool', '.gradle', 'Pods', '.venv', 'venv', '.idea', '.vscode',
@@ -298,7 +301,7 @@ def _multiline_window(line, following):
     return line + '\n' + following
 
 
-def project_files(root:Path, stats=None):
+def project_files(root:Path, stats=None, extra_suffixes=()):
     """Yield bounded source files while making all coverage gaps observable."""
     stats = stats if stats is not None else {}
     stats.update({'visited_files': 0, 'scanned_files': 0, 'skipped': {},
@@ -334,7 +337,7 @@ def project_files(root:Path, stats=None):
                 continue
             p=Path(base)/name
             if p.is_symlink() or not p.is_file(): skipped('symlink_or_nonfile'); continue
-            if p.suffix not in SCAN_SUFFIXES and name not in TEXT_NAMES: skipped('unsupported_file_type'); continue
+            if p.suffix not in SCAN_SUFFIXES and p.suffix not in extra_suffixes and name not in TEXT_NAMES: skipped('unsupported_file_type'); continue
             if name in EXCLUDE_FILES or name in {'package-lock.json','npm-shrinkwrap.json','pnpm-lock.yaml','yarn.lock','pubspec.lock','Cargo.lock'} or name.startswith('.env') or name.endswith(('.lock','.pem','.key','.p12','.pfx','.crt','.der')):
                 skipped('excluded_sensitive_or_lockfile'); continue
             try:
@@ -1957,13 +1960,15 @@ def _sql_interprocedural(files, owner, stats):
             for (path,line),(src,via) in sorted(hits.items())]
 
 
-def process(root:Path, profile=None, components=()):
+def process(root:Path, profile=None, components=(), pack_dirs=None):
     root=Path(root).resolve(strict=True)
     if components and profile is None:
         raise ValueError('--component requires --profile')
     catalog=json.loads((Path(__file__).resolve().parent.parent/'references'/'controls.json').read_text())['controls']
+    loaded_custom_packs = custom_packs_mod.load_packs({c['id'] for c in catalog}, pack_dirs=pack_dirs)
+    extra_pack_suffixes = frozenset().union(*(p['file_suffixes'] for p in loaded_custom_packs)) if (profile and loaded_custom_packs) else frozenset()
     coverage={}
-    files=list(project_files(root, coverage))
+    files=list(project_files(root, coverage, extra_suffixes=extra_pack_suffixes))
     scope = resolve_scope(root,files,coverage,profile,components) if profile else None
     selected_by_root = {}
     if scope:
@@ -2000,6 +2005,10 @@ def process(root:Path, profile=None, components=()):
     express_fastify_roots = express_roots | fastify_roots
     express_fastify_files = 0
     express_fastify_counts = Counter()
+    custom_pack_roots = {cp['pack_id']: {r for r, c in selected_by_root.items() if custom_packs_mod.component_matches_pack(root, c, cp)} for cp in loaded_custom_packs} if profile else {}
+    custom_pack_files = Counter()
+    custom_pack_counts = {cp['pack_id']: Counter() for cp in loaded_custom_packs}
+    custom_pack_versions = {cp['pack_id']: cp['pack_version'] for cp in loaded_custom_packs}
     python_sql_roots = {r for r, c in selected_by_root.items() if 'backend' in c['roles'] and 'Flask' in c['frameworks']}
     python_sql_stats = Counter()
     rels={p.relative_to(root).as_posix():p for p in files}
@@ -2142,6 +2151,17 @@ def process(root:Path, profile=None, components=()):
                                          owner in svelte_roots, owner in kit_roots,
                                          owner in express_roots, owner in fastify_roots,
                                          'javascript_package' in selected_by_root.get(owner, {}).get('capabilities', [])))
+            if profile and loaded_custom_packs:
+                extra_rules = []
+                for cp in loaded_custom_packs:
+                    pid = cp['pack_id']
+                    if owner in custom_pack_roots.get(pid, set()) and p.suffix in cp['file_suffixes']:
+                        custom_pack_files[pid] += 1
+                        for cr in cp['rules']:
+                            if p.suffix in cr['file_suffixes']:
+                                extra_rules.append((cr['legacy_control_id'], cr['label'], cr['regex'], cr['confidence'], cr['severity'], pid, cr['rule_id']))
+                if extra_rules:
+                    rules = rules + tuple(extra_rules)
             if owner in express_fastify_roots and p.suffix in BACKEND_CORE_SUFFIXES:
                 express_fastify_files += 1
             if owner in svelte_roots and (p.suffix == '.svelte' or (owner in kit_roots and p.suffix in WEB_CORE_SUFFIXES)):
@@ -2182,12 +2202,14 @@ def process(root:Path, profile=None, components=()):
                             svelte_counts[pack_rule] += 1
                         elif pack_id == EXPRESS_FASTIFY_PACK:
                             express_fastify_counts[pack_rule] += 1
+                        elif pack_id in custom_pack_counts:
+                            custom_pack_counts[pack_id][pack_rule] += 1
                         if len(evidence) < MAX_SIGNALS or len(control_evidence[cid]) < MAX_CONTROL_SIGNALS:
                             entry={'control_id':cid,'signal':label,'path':fn,'line':lineno,
                                 'confidence':confidence,'suggested_severity':severity,
                                 'status':'HEURISTIC_REVIEW_ONLY'}
                             if pack_rule:
-                                entry.update({'pack_id': pack_id, 'pack_version': {WEB_CORE_PACK: WEB_CORE_VERSION, BACKEND_CORE_PACK: BACKEND_CORE_VERSION, REACT_NEXT_PACK: REACT_NEXT_VERSION, VUE_NUXT_PACK: VUE_NUXT_VERSION, SVELTE_KIT_PACK: SVELTE_KIT_VERSION, EXPRESS_FASTIFY_PACK: EXPRESS_FASTIFY_VERSION}[pack_id],
+                                entry.update({'pack_id': pack_id, 'pack_version': {WEB_CORE_PACK: WEB_CORE_VERSION, BACKEND_CORE_PACK: BACKEND_CORE_VERSION, REACT_NEXT_PACK: REACT_NEXT_VERSION, VUE_NUXT_PACK: VUE_NUXT_VERSION, SVELTE_KIT_PACK: SVELTE_KIT_VERSION, EXPRESS_FASTIFY_PACK: EXPRESS_FASTIFY_VERSION, **custom_pack_versions}[pack_id],
                                               'rule_id': pack_rule, 'control_mapping': 'LEGACY_COMPATIBILITY'})
                             if len(evidence) < MAX_SIGNALS:
                                 evidence.append(entry)
@@ -2348,6 +2370,21 @@ def process(root:Path, profile=None, components=()):
             'limitations': ['Text indicators only; no deployed proxy trust, route schema, handler or authorization proof.',
                             'Literal options and app/server receivers only; computed options and aliases need review.'],
         }
+        if loaded_custom_packs:
+            summary['custom_packs'] = {
+                cp['pack_id']: {
+                    'pack_id': cp['pack_id'], 'pack_version': cp['pack_version'],
+                    'display_name': cp['display_name'],
+                    'selected_roots': sorted(custom_pack_roots.get(cp['pack_id'], set())),
+                    'status': 'HEURISTIC_REVIEW_ONLY' if custom_pack_roots.get(cp['pack_id']) else 'NOT_SELECTED',
+                    'inspected_eligible_files': custom_pack_files[cp['pack_id']],
+                    'rules': [{'rule_id': r['rule_id'], 'legacy_control_id': r['legacy_control_id'],
+                               'matches': custom_pack_counts[cp['pack_id']][r['rule_id']]}
+                              for r in cp['rules']],
+                    'limitations': list(cp['limitations']),
+                }
+                for cp in loaded_custom_packs
+            }
         partial_keys = ('parse_errors','size_limited_files','complexity_limited_files','unmodeled_import_files','unmodeled_module_statements','unsupported_functions','complexity_limited_functions','path_limited_functions','interprocedural_limited_files','interprocedural_limited_calls','unmodeled_exception_paths')
         summary['python_sql_flow'] = {
             'pack_id': PY_SQL_PACK, 'pack_version':PY_SQL_VERSION, 'rule_id':PY_SQL_RULE, 'legacy_control_id':'API-07',
@@ -2452,6 +2489,7 @@ def main():
     p.add_argument('--output',help='Optional report file path; never writes into project by default')
     p.add_argument('--profile',choices=PROFILES,help='Resolve selected security scope; omitted preserves legacy whole-repo scan')
     p.add_argument('--component',action='append',default=[],help='Repeatable repository-relative component root')
+    p.add_argument('--pack-dir',action='append',default=None,help='Optional directory of declarative *.pack.json contributor review packs')
     p.add_argument('--framework',help='Exact framework name; read-only discovery only, cannot combine with profile/components')
     p.add_argument('--discover',action='store_true',help='Read-only scope preview; never scan source or write history')
     p.add_argument('--assert-count',action='store_true',help='Verify full catalog is present and exit')
@@ -2472,7 +2510,7 @@ def main():
                 p.error('--discover prints JSON only; does not write files')
             print(json.dumps(preview_framework(root, opts.framework) if opts.framework is not None else preview_scope(root,opts.profile or 'auto',opts.component),indent=2,ensure_ascii=False))
             return 0
-        data=process(root,opts.profile,opts.component)
+        data=process(root,opts.profile,opts.component,pack_dirs=opts.pack_dir)
     except (ValueError,OSError) as exc:
         print(f'Security Guardian scope error: {exc}',file=sys.stderr)
         return 2

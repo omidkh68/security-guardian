@@ -413,6 +413,7 @@ GitHub Actions runs the offline test suite on three Python versions, checks the 
 | Local verification runner ([EN](docs/verification-runner.md), [FA](docs/verification-runner-FA.md)) | Explicitly authorized Python unittest and Node.js 22/24 node:test execution; receipts are not verified fixes |
 | [Troubleshooting](docs/troubleshooting.md) | Common installation or tracking problems |
 | [Playbook contribution](docs/contributing-playbook.md) | Add or improve controls safely |
+| [Review pack contribution](docs/contributing-pack.md) | Add a scoped review pack without editing core |
 | [Source and provenance](docs/provenance.md) | Standards, baseline and interpretation of difficulty scores |
 | [فارسی](README-FA.md) | Complete Persian translation of this README |
 

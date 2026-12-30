@@ -418,6 +418,7 @@ GitHub Actions مجموعه تست آفلاین را روی سه نسخه Python
 | اجراکننده راستی‌آزمایی محلی ([EN](docs/verification-runner.md)، [FA](docs/verification-runner-FA.md)) | اجرای Python unittest و Node.js 22/24 node:test با مجوز صریح؛ رسید به معنی اصلاح تأییدشده نیست |
 | [رفع اشکال](docs/troubleshooting-FA.md) | مشکلات رایج نصب یا پیگیری |
 | [مشارکت در Playbookها](docs/contributing-playbook-FA.md) | افزودن یا بهبود امن کنترل‌ها |
+| [مشارکت در Review Packها](docs/contributing-pack-FA.md) | افزودن پک بررسی محدود بدون تغییر هسته |
 | [منشأ و منابع](docs/provenance-FA.md) | استانداردها، خط مبنا و تفسیر امتیازهای دشواری |
 | [فارسی](README-FA.md) | ترجمه کامل همین README به فارسی |
 
