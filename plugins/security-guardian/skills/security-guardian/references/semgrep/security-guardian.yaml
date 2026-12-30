@@ -6,16 +6,21 @@ rules:
     pattern-either:
       - pattern: $SANITIZER.bypassSecurityTrustHtml($VALUE)
       - pattern: $SANITIZER.bypassSecurityTrustResourceUrl($VALUE)
+
   - id: security-guardian.javascript-dom-innerhtml
     languages: [javascript, typescript]
     severity: WARNING
-    message: "Review direct HTML assignment for XSS; unconfirmed."
-    pattern: $ELEMENT.innerHTML = $VALUE
+    message: "Review dynamic HTML assignment to innerHTML for DOM XSS; unconfirmed."
+    patterns:
+      - pattern: $ELEMENT.innerHTML = $VALUE
+      - pattern-not: $ELEMENT.innerHTML = "..."
+
   - id: security-guardian.nestjs-validation-whitelist
     languages: [typescript]
     severity: ERROR
     message: "ValidationPipe disables whitelist; trace affected DTOs and routes."
     pattern: "new ValidationPipe({..., whitelist: false, ...})"
+
   - id: security-guardian.prisma-unsafe-query
     languages: [typescript, javascript]
     severity: ERROR
@@ -23,13 +28,73 @@ rules:
     pattern-either:
       - pattern: $DB.$queryRawUnsafe(...)
       - pattern: $DB.$executeRawUnsafe(...)
+
   - id: security-guardian.node-tls-verify-disabled
     languages: [javascript, typescript]
     severity: ERROR
     message: "TLS certificate verification disabled; check deployed configuration."
     pattern: "new https.Agent({..., rejectUnauthorized: false, ...})"
+
   - id: security-guardian.flutter-bad-tls-callback
     languages: [dart]
     severity: WARNING
     message: "Review Flutter badCertificateCallback for invalid certificate acceptance."
     pattern: $CLIENT.badCertificateCallback = $CALLBACK
+
+  - id: security-guardian.python-sql-dynamic-query
+    languages: [python]
+    severity: ERROR
+    message: "Review dynamic SQL string construction in execute() for SQL injection; unconfirmed."
+    patterns:
+      - pattern-either:
+          - pattern: $CUR.execute($SQL.format(...))
+          - pattern: $CUR.execute($SQL + $VAR)
+          - pattern: $CUR.execute($SQL + $VAR + $TAIL)
+          - pattern: $CUR.execute($SQL % $VAR)
+
+  - id: security-guardian.node-sql-dynamic-query
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Review dynamic SQL query passed to db.query() for SQL injection; unconfirmed."
+    patterns:
+      - pattern: $DB.query($ARG)
+      - pattern-not: $DB.query("...")
+      - pattern-not: $DB.query("...", $PARAMS)
+
+  - id: security-guardian.react-dangerously-set-innerhtml
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Review dangerouslySetInnerHTML with dynamic markup for XSS; unconfirmed."
+    patterns:
+      - pattern: '<$EL ... dangerouslySetInnerHTML={{__html: $VALUE}} ... />'
+      - pattern-not: '<$EL ... dangerouslySetInnerHTML={{__html: "..."}} ... />'
+
+  - id: security-guardian.angular-ssr-dynamic-document
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: "Review dynamic HTML document passed to Angular SSR render() for injection; unconfirmed."
+    patterns:
+      - pattern: '$ENGINE.render({..., document: $DOC, ...})'
+      - pattern-not: '$ENGINE.render({..., document: "...", ...})'
+
+  - id: security-guardian.nuxt-h3-dynamic-html-send
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: "Review dynamic HTML response in h3 send() for XSS; unconfirmed."
+    patterns:
+      - pattern: send($EVENT, $BODY, $CT)
+      - pattern-not: send($EVENT, "...", $CT)
+      - metavariable-regex:
+          metavariable: $CT
+          regex: ".*text/html.*"
+
+  - id: security-guardian.sveltekit-dynamic-html-response
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: "Review dynamic HTML in Response() for XSS; unconfirmed."
+    patterns:
+      - pattern: 'new Response($BODY, {..., headers: {..., "Content-Type": $CT, ...}, ...})'
+      - pattern-not: 'new Response("...", {..., headers: {..., "Content-Type": $CT, ...}, ...})'
+      - metavariable-regex:
+          metavariable: $CT
+          regex: ".*text/html.*"
